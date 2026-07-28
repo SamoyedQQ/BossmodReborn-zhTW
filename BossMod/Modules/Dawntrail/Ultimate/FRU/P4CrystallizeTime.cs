@@ -696,7 +696,7 @@ sealed class P4CrystallizeTimeRewind(BossModule module) : Components.GenericKnoc
                 var isFirst = xOrder == 0 || zOrder == 0;
                 var isTank = actor.Role == Role.Tank;
                 if (isFirst != isTank)
-                    hints.Add(isTank ? "Stay in front of the group!" : "Hide behind tank!");
+                    hints.Add(isTank ? "站在隊伍前面！" : "躲到坦克後面！");
                 var isFirstX = xOrder < 4;
                 var isFirstZ = zOrder < 4;
                 if (isFirstX == isFirstZ)

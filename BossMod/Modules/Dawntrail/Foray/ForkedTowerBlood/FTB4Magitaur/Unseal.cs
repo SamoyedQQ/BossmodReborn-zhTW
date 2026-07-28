@@ -225,7 +225,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
                 }
             }
 
-            hints.Add(close ? "Bait close!" : "Bait far!", !isTarget && anyNonTank);
+            hints.Add(close ? "在近處引導！" : "在遠處引導！", !isTarget && anyNonTank);
         }
         else
         {
@@ -234,7 +234,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
             {
                 if (targets[i] == actor)
                 {
-                    hints.Add(close ? "Stay away!" : "Go close!");
+                    hints.Add(close ? "遠離！" : "靠近！");
                 }
             }
         }

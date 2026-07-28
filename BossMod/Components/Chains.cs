@@ -12,7 +12,7 @@ public class Chains(BossModule module, uint tetherID, uint aid = default, float 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_partner[slot] != null)
-            hints.Add(spreadChains ? "Break the chains!" : "Stay with partner!");
+            hints.Add(spreadChains ? "掙脫鎖鏈！" : "跟搭檔待在一起！");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

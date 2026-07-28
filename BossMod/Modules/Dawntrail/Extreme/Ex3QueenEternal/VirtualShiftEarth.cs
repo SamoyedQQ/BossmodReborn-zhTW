@@ -181,7 +181,7 @@ sealed class MeteorImpact(BossModule module) : Components.CastCounter(module, de
 
         var shouldBeAbovePlatform = _numPlacedMeteors < 8;
         if (_meteorsAbovePlatforms[slot] != shouldBeAbovePlatform)
-            hints.Add(shouldBeAbovePlatform ? "Fly above platform!" : "GTFO from platform!");
+            hints.Add(shouldBeAbovePlatform ? "飛到平台上方！" : "快離開平台！");
 
         var showHint = false;
         var origin = actor.Position;

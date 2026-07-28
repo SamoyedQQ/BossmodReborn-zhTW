@@ -638,7 +638,7 @@ public abstract class QuestBattle : ZoneModule
 
     private void DrawObjectives()
     {
-        if (ImGui.Button(Paused ? "Resume" : "Pause"))
+        if (ImGui.Button(Paused ? "繼續" : "暫停"))
             Paused ^= true;
 
         ImGui.SameLine();

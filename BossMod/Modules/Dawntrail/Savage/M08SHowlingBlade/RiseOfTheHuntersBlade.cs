@@ -60,7 +60,7 @@ sealed class LamentOfTheCloseDistant(BossModule module) : BossComponent(module)
     {
         if (Partners[slot] != default)
         {
-            hints.Add(Partners[slot].close ? "Stay close to partner!" : "Stay away from partner!");
+            hints.Add(Partners[slot].close ? "靠近搭檔！" : "遠離搭檔！");
         }
         else if (_config.LoneWolfsLamentHints && !TethersAssigned)
         {

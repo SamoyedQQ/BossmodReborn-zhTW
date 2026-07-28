@@ -179,7 +179,7 @@ sealed class Quicksand(BossModule module) : Components.GenericAOEs(module, warni
             ref var aoe = ref _aoeInv[0];
             if (!aoe.Check(actor.Position))
             {
-                hints.Add(isImminent ? "Go into quicksand to avoid knockback!" : "Prepare to go into quicksand to avoid knockback!");
+                hints.Add(isImminent ? "進到流沙裡擋擊退！" : "準備進到流沙裡擋擊退！");
                 return;
             }
         }

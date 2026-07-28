@@ -9,7 +9,7 @@ public sealed class UIPlanDatabaseEditor
     public static int DrawPlanCombo(PlanDatabase.PlanList list, int selected, string label)
     {
         ImGui.SetNextItemWidth(150);
-        using var combo = ImRaii.Combo(label, selected >= 0 && selected < list.Plans.Count ? list.Plans[selected].Name : "<none>");
+        using var combo = ImRaii.Combo(label, selected >= 0 && selected < list.Plans.Count ? list.Plans[selected].Name : "<無>");
         if (combo)
         {
             if (ImGui.Selectable("<無>", selected < 0))

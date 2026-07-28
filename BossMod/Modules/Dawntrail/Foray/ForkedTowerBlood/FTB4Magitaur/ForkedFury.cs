@@ -180,7 +180,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
             var isNonTankClose = targetClose.Role != Role.Tank;
             var isNonTankFar = targetFar.Role != Role.Tank;
 
-            hints.Add(isNonTankClose ? "Bait close!" : isNonTankFar ? "Bait far!" : "Bait tankbusters!", !isTarget && (isNonTankClose || isNonTankFar));
+            hints.Add(isNonTankClose ? "在近處引導！" : isNonTankFar ? "在遠處引導！" : "引導死刑！", !isTarget && (isNonTankClose || isNonTankFar));
         }
         else
         {

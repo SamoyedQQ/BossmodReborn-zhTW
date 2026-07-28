@@ -837,7 +837,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         ImGui.Checkbox("顯示圖層為 0 的物件", ref _showZeroLayer);
         {
             var shownLayers = _availableLayers & _shownLayers;
-            using var layers = ImRaii.Combo("顯示的圖層", shownLayers == _availableLayers ? "All" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
+            using var layers = ImRaii.Combo("顯示的圖層", shownLayers == _availableLayers ? "全部" : shownLayers.None() ? "無" : string.Join(", ", shownLayers.SetBits()));
             if (layers)
             {
                 foreach (var i in _availableLayers.SetBits())
@@ -851,7 +851,7 @@ public sealed unsafe class DebugCollision() : IDisposable
 
         {
             var matMask = _materialMask & _availableMaterials;
-            using var materials = ImRaii.Combo("材質遮罩", matMask.None() ? "None" : matMask.Raw.ToString("X"));
+            using var materials = ImRaii.Combo("材質遮罩", matMask.None() ? "無" : matMask.Raw.ToString("X"));
             if (materials)
             {
                 foreach (var i in _availableMaterials.SetBits())
@@ -865,7 +865,7 @@ public sealed unsafe class DebugCollision() : IDisposable
 
         {
             var matId = _materialId & _availableMaterials;
-            using var materials = ImRaii.Combo("材質 ID", matId.None() ? "None" : matId.Raw.ToString("X"));
+            using var materials = ImRaii.Combo("材質 ID", matId.None() ? "無" : matId.Raw.ToString("X"));
             if (materials)
             {
                 foreach (var i in _availableMaterials.SetBits())
@@ -878,7 +878,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         }
 
         {
-            using var flags = ImRaii.Combo("旗標篩選", _showOnlyFlagRaycast ? _showOnlyFlagVisit ? "Only when both flags are set" : "Only if raycast flag is set" : _showOnlyFlagVisit ? "Only if global visit flag is set" : "Show everything");
+            using var flags = ImRaii.Combo("旗標篩選", _showOnlyFlagRaycast ? _showOnlyFlagVisit ? "兩個旗標都有設定時才顯示" : "只在有設定 raycast 旗標時" : _showOnlyFlagVisit ? "只在有設定 global visit 旗標時" : "全部顯示");
             if (flags)
             {
                 ImGui.Checkbox("隱藏沒有 raycast 旗標（0x1）的物件", ref _showOnlyFlagRaycast);

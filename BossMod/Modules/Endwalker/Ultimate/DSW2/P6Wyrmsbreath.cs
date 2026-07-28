@@ -36,7 +36,7 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Glows.Any())
-            hints.Add(Glows.Raw == 3ul ? "Tankbuster: shared" : "Tankbuster: solo");
+            hints.Add(Glows.Raw == 3ul ? "死刑：分攤" : "死刑：單吃");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

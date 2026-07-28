@@ -167,7 +167,7 @@ internal sealed unsafe class DebugInput : IDisposable
 
         ImGui.SliderFloat("移動方向", ref _moveDir, -180, 180);
         ImGui.SameLine();
-        if (ImGui.Button(_wannaMove ? "Cancel move" : "Move!"))
+        if (ImGui.Button(_wannaMove ? "取消移動" : "動起來！"))
         {
             _wannaMove ^= true;
             //var toTarget = _navi.NaviTargetPos.Value - curPos;

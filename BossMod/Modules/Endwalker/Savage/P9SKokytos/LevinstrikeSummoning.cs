@@ -112,7 +112,7 @@ class LevinstrikeSummoningShock(BossModule module) : Components.GenericAOEs(modu
             var inTower = actor.Position.InCircle(_explodeOrder[NumTowers], 3f);
             var shouldSoak = _soakerOrder[NumTowers] == actor;
             if (shouldSoak != inTower)
-                hints.Add(shouldSoak ? "Soak the tower!" : "GTFO from tower!");
+                hints.Add(shouldSoak ? "踩塔！" : "快離開塔！");
         }
 
         base.AddHints(slot, actor, hints);

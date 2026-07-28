@@ -34,7 +34,7 @@ class WickedStep(BossModule module) : Components.GenericKnockback(module)
         var soaking = _towers.Any(t => t?.Position.InCircle(actor.Position, _towerRadius) ?? false);
         var shouldSoak = actor.Role == Role.Tank;
         if (soaking != shouldSoak)
-            hints.Add(shouldSoak ? "Soak the tower!" : "GTFO from tower!");
+            hints.Add(shouldSoak ? "踩塔！" : "快離開塔！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

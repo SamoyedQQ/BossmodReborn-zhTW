@@ -87,7 +87,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         ImGui.SameLine();
 
         ImGui.SetNextItemWidth(200);
-        using (var combo = ImRaii.Combo("預設組合", _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? "<new>" : (_selectedPresetDefault ? PresetDB.DefaultPresets : PresetDB.UserPresets)[_selectedPresetIndex].Name))
+        using (var combo = ImRaii.Combo("預設組合", _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? "<新增>" : (_selectedPresetDefault ? PresetDB.DefaultPresets : PresetDB.UserPresets)[_selectedPresetIndex].Name))
         {
             if (combo)
             {

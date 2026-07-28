@@ -56,7 +56,7 @@ sealed class P4WaveCannonStack : BossComponent
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Imminent && Raid.WithSlot(true, true, true).IncludedInMask(_targets).WhereActor(p => _shape.Check(actor.Position, Arena.Center, Angle.FromDirection(p.Position - Arena.Center))).Count() is var clips && clips != 1)
-            hints.Add(clips == 0 ? "Share the stack!" : "GTFO from second stack!");
+            hints.Add(clips == 0 ? "一起分攤集合！" : "快離開第二個集合點！");
     }
 
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)

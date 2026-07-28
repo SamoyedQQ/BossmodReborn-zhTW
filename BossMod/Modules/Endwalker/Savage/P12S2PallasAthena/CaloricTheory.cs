@@ -74,7 +74,7 @@ class CaloricTheory1Part3(BossModule module) : Components.UniformStackSpread(mod
         }
         else
         {
-            hints.Add(IsStackTarget(actor) ? "Stack with non-debuffed!" : "Stack with fire!", false);
+            hints.Add(IsStackTarget(actor) ? "和沒有減益的人集合！" : "和帶火的人集合！", false);
             base.AddHints(slot, actor, hints);
         }
     }

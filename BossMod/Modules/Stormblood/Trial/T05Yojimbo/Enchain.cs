@@ -19,7 +19,7 @@ class Enchain(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_targets.Count > 0)
-            hints.Add(_targets.Contains(actor) ? "You're about to be bound" : "Prepare to free bound players");
+            hints.Add(_targets.Contains(actor) ? "你快要被束縛了" : "準備解救被束縛的隊友");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

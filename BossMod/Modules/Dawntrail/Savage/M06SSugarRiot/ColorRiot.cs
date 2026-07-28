@@ -66,11 +66,11 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
 
         if (isWarm)
         {
-            hints.Add(isWarmClose ? "Bait far!" : "Bait close!", isWarmClose ? !isFurthest : !isClosest);
+            hints.Add(isWarmClose ? "在遠處引導！" : "在近處引導！", isWarmClose ? !isFurthest : !isClosest);
         }
         else if (isCool)
         {
-            hints.Add(isWarmClose ? "Bait close!" : "Bait far!", isWarmClose ? !isClosest : !isFurthest);
+            hints.Add(isWarmClose ? "在近處引導！" : "在遠處引導！", isWarmClose ? !isClosest : !isFurthest);
         }
         else
         {

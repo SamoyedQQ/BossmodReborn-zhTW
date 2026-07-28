@@ -193,7 +193,7 @@ public sealed class ReplayManager : IDisposable
             }
 
             ImGui.TableNextColumn();
-            if (ImGui.Button(e.Replay.IsCompleted ? "Unload" : "Cancel"))
+            if (ImGui.Button(e.Replay.IsCompleted ? "卸載" : "取消"))
             {
                 e.Dispose();
                 foreach (var a in _analysisEntries.Where(a => !a.Disposed && a.Replays.Contains(e)))
@@ -216,7 +216,7 @@ public sealed class ReplayManager : IDisposable
         var dispose = false;
         var numSelected = _replayEntries.Count(e => e.Selected);
         var shouldSelectAll = _replayEntries.Count == 0 || numSelected < _replayEntries.Count;
-        if (ImGui.Button(shouldSelectAll ? "Select all" : "Unselect all"))
+        if (ImGui.Button(shouldSelectAll ? "全選" : "取消全選"))
         {
             foreach (var e in _replayEntries)
                 e.Selected = shouldSelectAll;

@@ -64,7 +64,7 @@ sealed class BitingWindUpdraftVoidzone(BossModule module) : Components.GenericAO
 
         if (activation != DateTime.MaxValue)
         {
-            hints.Add(WorldState.CurrentTime < activation ? "Prepare to walk into updraft!" : "Walk into updraft!");
+            hints.Add(WorldState.CurrentTime < activation ? "準備走進上升氣流！" : "走進上升氣流！");
         }
     }
 

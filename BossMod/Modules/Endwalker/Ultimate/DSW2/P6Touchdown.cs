@@ -41,7 +41,7 @@ class P6TouchdownCauterize(BossModule module) : BossComponent(module)
         bool isClosest = Raid.WithoutSlot(false, true, true).Where(p => NidhoggSide(p) == nidhoggSide).MinBy(p => p.PosRot.Z) == actor;
         bool shouldBeClosest = actor.Role == Role.Tank;
         if (isClosest != shouldBeClosest)
-            hints.Add(shouldBeClosest ? "Move closer to dragons!" : "Move away from dragons!");
+            hints.Add(shouldBeClosest ? "靠近龍！" : "遠離龍！");
     }
 
     private bool NidhoggSide(Actor p) => p.DistanceToHitbox(_nidhogg) < p.DistanceToHitbox(_hraesvelgr);

@@ -42,7 +42,7 @@ class UpliftStompDead : Components.UniformStackSpread
             // custom hints for baiting stomps
             var isBaiting = Stacks.Any(s => actor.Position.InCircle(s.Target.Position, s.Radius));
             var shouldBait = OrderPerSlot[slot] == NumStomps + 1;
-            hints.Add(shouldBait ? "Bait jump!" : "Avoid jump!", isBaiting != shouldBait);
+            hints.Add(shouldBait ? "引導跳躍！" : "避開跳躍！", isBaiting != shouldBait);
         }
     }
 

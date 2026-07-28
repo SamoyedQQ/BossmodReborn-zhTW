@@ -52,7 +52,7 @@ class TetraOctaFlareConceptual(BossModule module) : TetraOctaFlareCommon(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_concept != Concept.None)
-            hints.Add(_concept == Concept.Tetra ? "Prepare to stack in pairs" : "Prepare to spread");
+            hints.Add(_concept == Concept.Tetra ? "準備兩人一組集合" : "準備散開");
     }
 
     public void Show()

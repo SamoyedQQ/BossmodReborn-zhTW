@@ -154,7 +154,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 if (ImGui.Button("儲存"))
                     SaveDatabase();
             ImGui.SameLine();
-            if (ImGui.Button(_dbModified ? "Revert" : "Reload"))
+            if (ImGui.Button(_dbModified ? "還原" : "重新載入"))
                 ReloadDatabase();
         }
 

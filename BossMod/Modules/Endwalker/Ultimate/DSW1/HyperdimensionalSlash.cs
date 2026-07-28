@@ -44,7 +44,7 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
             return;
 
         var tearIndex = _tears.FindIndex(t => t.Source == actor);
-        hints.Add(tearIndex >= 0 ? "Next: laser" : "Next: cone", false);
+        hints.Add(tearIndex >= 0 ? "下一個：雷射" : "下一個：扇形", false);
         if (tearIndex >= 0)
         {
             // make sure actor's tear placement is good

@@ -77,7 +77,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
         var shouldBait = actor.Role == Role.Tank;
         var isBaiting = IsBaitTarget(actor);
         var stayFar = shouldBait == _far;
-        hints.Add(stayFar ? "Stay far!" : "Stay close!", shouldBait != isBaiting);
+        hints.Add(stayFar ? "遠離！" : "靠近！", shouldBait != isBaiting);
 
         if (shouldBait == isBaiting)
         {

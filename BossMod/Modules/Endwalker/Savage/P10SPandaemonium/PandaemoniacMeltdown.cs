@@ -26,7 +26,7 @@ class PandaemoniacMeltdown(BossModule module) : Components.CastCounter(module, (
         {
             var inStack = _shapeStack.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_stackTarget.Position - Module.PrimaryActor.Position));
             if (isSpread == inStack)
-                hints.Add(isSpread ? "GTFO from stack!" : "Stack in line!");
+                hints.Add(isSpread ? "快離開集合點！" : "排成一直線集合！");
         }
     }
 

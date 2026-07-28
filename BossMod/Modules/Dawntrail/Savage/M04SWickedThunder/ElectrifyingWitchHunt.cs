@@ -53,7 +53,7 @@ sealed class ElectrifyingWitchHuntResolve(BossModule module) : Components.Generi
         {
             var wantBait = !ForbidBait[slot];
             var baitNear = CurMechanic == Mechanic.Near;
-            hints.Add(wantBait == baitNear ? "Go near!" : "Go far!", _baits[slot] == ForbidBait[slot]);
+            hints.Add(wantBait == baitNear ? "站近！" : "站遠！", _baits[slot] == ForbidBait[slot]);
         }
         base.AddHints(slot, actor, hints);
     }

@@ -10,7 +10,7 @@ class Flameviper(BossModule module) : Components.CastCounter(module, (uint)AID.F
             return;
 
         if (Module.PrimaryActor.TargetID == _firstTarget)
-            hints.Add(actor.InstanceID == _firstTarget ? "Pass aggro to co-tank" : "Taunt!");
+            hints.Add(actor.InstanceID == _firstTarget ? "把仇恨交給另一位坦克" : "嘲諷！");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

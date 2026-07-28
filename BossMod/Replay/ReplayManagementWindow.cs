@@ -78,7 +78,7 @@ public sealed class ReplayManagementWindow : UIWindow
 
     public override void Draw()
     {
-        if (ImGui.Button(!IsRecording() ? "Start recording" : "Stop recording"))
+        if (ImGui.Button(!IsRecording() ? "開始錄製" : "停止錄製"))
         {
             if (!IsRecording())
             {

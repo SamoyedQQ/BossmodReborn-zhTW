@@ -27,7 +27,7 @@ class FlamespireClaw(BossModule module) : Components.GenericBaitAway(module, (ui
                 _ => NumCasts is 0 or 1,
             };
             if (shouldBeTethered != _tethers[slot])
-                hints.Add(shouldBeTethered ? "Intercept tether!" : "Pass the tether!");
+                hints.Add(shouldBeTethered ? "攔下連線！" : "交接連線！");
         }
     }
 

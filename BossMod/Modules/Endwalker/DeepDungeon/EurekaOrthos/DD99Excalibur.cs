@@ -168,7 +168,7 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
     {
         if (nextRaidwide is bool next)
         {
-            hints.Add(!next ? "Next raidwide: Fire" : "Next raidwide: Ice");
+            hints.Add(!next ? "下一次全體攻擊：火" : "下一次全體攻擊：冰");
         }
     }
 

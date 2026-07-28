@@ -339,7 +339,7 @@ sealed class P3UltimateRelativitySinboundMeltdownBait(BossModule module) : Compo
         var isBaiting = baitIndex >= 0;
         if (isBaiting != shouldBait)
         {
-            hints.Add(shouldBait ? "Bait laser!" : "GTFO from hourglass!");
+            hints.Add(shouldBait ? "引導雷射！" : "快離開沙漏！");
         }
 
         if (ActiveBaitsNotOn(actor).Any(b => IsClippedBy(actor, ref b)))

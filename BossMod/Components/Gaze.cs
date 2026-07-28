@@ -42,7 +42,7 @@ public abstract class GenericGaze(BossModule module, uint aid = default) : CastC
             ref readonly var eye = ref eyes[i];
             if (actor.Position.InCircle(eye.Position, eye.Range) && HitByEye(ref actor, eye) != eye.Inverted)
             {
-                hints.Add(eye.Inverted ? "Face the eye!" : "Turn away from gaze!");
+                hints.Add(eye.Inverted ? "面向眼睛！" : "轉頭避開視線！");
                 break;
             }
         }

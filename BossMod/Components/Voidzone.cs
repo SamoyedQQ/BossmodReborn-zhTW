@@ -207,7 +207,7 @@ public class PersistentInvertibleVoidzone(BossModule module, float radius, Func<
     {
         var inVoidzone = Sources(Module).Any(s => Shape.Check(actor.Position, s));
         if (Inverted)
-            hints.Add(inVoidzone ? "Stay in voidzone" : "Go to voidzone!", !inVoidzone);
+            hints.Add(inVoidzone ? "待在虛無區" : "進到虛無區！", !inVoidzone);
         else if (inVoidzone)
             hints.Add("快離開虛無區！");
     }

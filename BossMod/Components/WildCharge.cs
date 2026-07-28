@@ -54,7 +54,7 @@ public class GenericWildCharge(BossModule module, float halfWidth, uint aid = de
                 else if (numShares > 1)
                     hints.Add("只待在一道衝鋒裡！");
                 else if (badShare)
-                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "Move closer to charge source!" : "Hide behind tank!");
+                    hints.Add(PlayerRoles[slot] == PlayerRole.Share ? "靠近衝鋒起點！" : "躲到坦克後面！");
                 break;
             case PlayerRole.Avoid:
                 if (EnumerateAOEs().Any(aoe => InAOE(aoe, actor)))

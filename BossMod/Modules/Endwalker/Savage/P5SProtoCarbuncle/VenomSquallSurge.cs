@@ -28,7 +28,7 @@ class VenomSquallSurge(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add(_reverse ? "Order: stack -> mid -> spread" : "Order: spread -> mid -> stack");
+        hints.Add(_reverse ? "順序：集合 → 中間 → 散開" : "順序：散開 → 中間 → 集合");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor) => NextMechanic == Mechanic.Pool && player.Role == Role.Healer ? PlayerPriority.Interesting : PlayerPriority.Irrelevant;

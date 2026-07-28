@@ -34,14 +34,14 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
             }
             else
             {
-                hints.Add(close ? "Move further away from boss!" : "Move closer to boss!");
+                hints.Add(close ? "離王遠一點！" : "靠近王！");
             }
         }
         else if (actor.Role == Role.Tank)
         {
             if (Target.Role != Role.Tank)
             {
-                hints.Add(!close ? "Move further away from boss!" : "Move closer to boss!");
+                hints.Add(!close ? "離王遠一點！" : "靠近王！");
             }
             else
                 hints.Add("和坦克集合！", !InAOE(actor));

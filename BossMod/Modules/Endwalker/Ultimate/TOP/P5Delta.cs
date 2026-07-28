@@ -485,14 +485,14 @@ sealed class P5DeltaOversampledWaveCannon(BossModule module) : Components.Unifor
         {
             var hit = _shape.Check(actor.Position, _player.Position, _player.Rotation + _playerAngle);
             if (hit != _playerIntendedTargets[slot])
-                hints.Add(hit ? "GTFO from player monitor!" : "Soak player monitor!");
+                hints.Add(hit ? "快離開玩家監視器！" : "去接玩家監視器！");
         }
 
         if (_boss != null)
         {
             var hit = _shape.Check(actor.Position, _boss.Position, _boss.Rotation + _bossAngle);
             if (hit != _bossIntendedTargets[slot])
-                hints.Add(hit ? "GTFO from boss monitor!" : "Soak boss monitor!");
+                hints.Add(hit ? "快離開首領監視器！" : "去接首領監視器！");
         }
     }
 

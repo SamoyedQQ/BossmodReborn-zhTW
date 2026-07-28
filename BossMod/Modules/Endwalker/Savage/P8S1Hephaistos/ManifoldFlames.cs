@@ -44,7 +44,7 @@ class NestOfFlamevipersBaited(BossModule module) : NestOfFlamevipersCommon(modul
         if (Active)
         {
             var shouldBait = !_forbiddenPlayers[slot];
-            hints.Add(shouldBait ? "Move closer to bait" : "GTFO to avoid baits", shouldBait != BaitingPlayers[slot]);
+            hints.Add(shouldBait ? "靠近一點去引導" : "快離開以免被引導點掃到", shouldBait != BaitingPlayers[slot]);
         }
     }
 

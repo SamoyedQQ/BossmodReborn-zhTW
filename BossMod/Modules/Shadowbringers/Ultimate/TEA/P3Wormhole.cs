@@ -34,7 +34,7 @@ sealed class P3WormholeRepentance(BossModule module) : BossComponent(module)
             // show hints for soaking or avoiding wormhole
             var soakingWormhole = _wormholes.Any(w => actor.Position.InCircle(w, _radiuses[NumSoaks]));
             if (soakingWormhole != shouldSoak)
-                hints.Add(shouldSoak ? "Soak the wormhole!" : "GTFO from wormhole!");
+                hints.Add(shouldSoak ? "去接蟲洞！" : "快離開蟲洞！");
         }
     }
 

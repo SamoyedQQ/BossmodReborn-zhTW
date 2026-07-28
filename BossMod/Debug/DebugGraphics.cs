@@ -304,13 +304,13 @@ sealed class DebugGraphics
         ImGui.TableNextColumn();
         ImGui.TextUnformatted("投影旗標");
         ImGui.TableNextColumn();
-        if (ImGui.Button(camera->RenderCamera->IsOrtho ? $"ortho ({camera->RenderCamera->OrthoHeight})" : "perspective"))
+        if (ImGui.Button(camera->RenderCamera->IsOrtho ? $"正交投影（{camera->RenderCamera->OrthoHeight}）" : "透視投影"))
             camera->RenderCamera->IsOrtho ^= true;
         ImGui.SameLine();
-        if (ImGui.Button(camera->RenderCamera->StandardZ ? "standard-z" : "reverse-z"))
+        if (ImGui.Button(camera->RenderCamera->StandardZ ? "標準 Z" : "反向 Z"))
             camera->RenderCamera->StandardZ ^= true;
         ImGui.SameLine();
-        if (ImGui.Button(camera->RenderCamera->FiniteFarPlane ? "finite-far" : "infinite-far"))
+        if (ImGui.Button(camera->RenderCamera->FiniteFarPlane ? "有限遠平面" : "無限遠平面"))
             camera->RenderCamera->FiniteFarPlane ^= true;
 
         var view = camera->ViewMatrix;

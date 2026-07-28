@@ -162,7 +162,7 @@ public sealed class Minimap(DeepDungeonState state, Angle playerRotation, int cu
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                    ImGui.SetTooltip(i == CurrentDestination ? "Click to clear destination" : "Click to set destination");
+                    ImGui.SetTooltip(i == CurrentDestination ? "點擊清除目的地" : "點擊設定目的地");
                 }
                 if (ImGui.IsItemClicked())
                     dest = i == CurrentDestination ? 0 : i;

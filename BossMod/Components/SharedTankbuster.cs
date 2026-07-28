@@ -34,15 +34,15 @@ public class GenericSharedTankbuster(BossModule module, uint aid, AOEShape shape
                     break;
                 }
             }
-            hints.Add("Stack with other tanks or press invuln!", !otherTanksInAOE);
+            hints.Add("和其他坦克集合，或開無敵！", !otherTanksInAOE);
         }
         else if (actor.Role == Role.Tank)
         {
-            hints.Add("Stack with tank!", !InAOE(actor));
+            hints.Add("和坦克集合！", !InAOE(actor));
         }
         else
         {
-            hints.Add("GTFO from tank!", InAOE(actor));
+            hints.Add("快離開坦克！", InAOE(actor));
         }
     }
 

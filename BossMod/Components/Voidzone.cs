@@ -209,7 +209,7 @@ public class PersistentInvertibleVoidzone(BossModule module, float radius, Func<
         if (Inverted)
             hints.Add(inVoidzone ? "Stay in voidzone" : "Go to voidzone!", !inVoidzone);
         else if (inVoidzone)
-            hints.Add("GTFO from voidzone!");
+            hints.Add("快離開虛無區！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

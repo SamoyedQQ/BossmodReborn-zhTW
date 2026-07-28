@@ -101,7 +101,7 @@ class FrogSong(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Toad) != null)
             {
-                hints.Add("Kill the adds to stop the frog song.");
+                hints.Add("打掉小怪以停止蛙鳴。");
                 return;
             }
         }

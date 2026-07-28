@@ -59,9 +59,9 @@ class ChestThump(BossModule module) : BossComponent(module)
         if (casting)
         {
             if (NumCasts == 0)
-                hints.Add($"Raidwide");
+                hints.Add($"全體攻擊");
             else if (NumCasts > 0)
-                hints.Add($"Raidwide x5");
+                hints.Add($"全體攻擊 ×5");
         }
     }
 

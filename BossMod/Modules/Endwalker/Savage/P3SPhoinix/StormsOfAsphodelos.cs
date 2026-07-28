@@ -66,27 +66,27 @@ class StormsOfAsphodelos(BossModule module) : BossComponent(module)
         {
             if (!_tetherTargets[slot])
             {
-                hints.Add("Intercept tether!");
+                hints.Add("攔下連線！");
             }
             if (_hitByMultipleAOEs[slot])
             {
-                hints.Add("Press invul!");
+                hints.Add("開無敵！");
             }
         }
         else
         {
             if (_tetherTargets[slot])
             {
-                hints.Add("Pass the tether!");
+                hints.Add("交接連線！");
             }
             if (_hitByMultipleAOEs[slot])
             {
-                hints.Add("GTFO from aoes!");
+                hints.Add("快離開範圍！");
             }
         }
         if (_closeToTetherTarget[slot])
         {
-            hints.Add("GTFO from tether!");
+            hints.Add("快離開連線！");
         }
     }
 

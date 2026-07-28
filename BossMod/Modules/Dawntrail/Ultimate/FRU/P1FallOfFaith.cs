@@ -28,12 +28,12 @@ sealed class P1FallOfFaith(BossModule module) : Components.CastCounter(module, d
     {
         var order = _playerOrder[slot];
         if (order > 4)
-            hints.Add($"Help group {(order < 7 ? 1 : 2)}", false);
+            hints.Add($"支援第 {(order < 7 ? 1 : 2)} 組", false);
         else if (order > 0)
-            hints.Add($"Order: {order}", false);
+            hints.Add($"順序：{order}", false);
 
         if (ActiveBaits(slot, actor, true).Any(bait => bait.shape.Check(actor.Position, bait.origin, bait.dir)))
-            hints.Add("GTFO from baited aoe!");
+            hints.Add("快離開被引導的範圍！");
         // TODO: hint if actor is baiter while it's not his turn?
         // TODO: hint if actor is clipping others?
     }

@@ -3,27 +3,27 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class PLDConfig : ConfigNode
 {
-    [PropertyDisplay("Prevent use of 'Holy Spirit' too early when in pre-pull")]
+    [PropertyDisplay("開場前禁止過早使用「神聖之陣」")]
     public bool ForbidEarlyHolySpirit = true;
 
-    [PropertyDisplay("Prevent use of 'Shield Lob' too early when in pre-pull (if Holy Spirit is not unlocked)")]
+    [PropertyDisplay("開場前禁止過早使用「投盾」（尚未解鎖「神聖之陣」時）")]
     public bool ForbidEarlyShieldLob = true;
 
     public enum WingsBehavior : uint
     {
-        [PropertyDisplay("Game default (character-relative, backwards)")]
+        [PropertyDisplay("遊戲預設（以角色為準，向後）")]
         Default = 0,
 
-        [PropertyDisplay("Character-relative, forwards")]
+        [PropertyDisplay("以角色為準，向前")]
         CharacterForward = 1,
 
-        [PropertyDisplay("Camera-relative, backwards")]
+        [PropertyDisplay("以鏡頭為準，向後")]
         CameraBackward = 2,
 
-        [PropertyDisplay("Camera-relative, forwards")]
+        [PropertyDisplay("以鏡頭為準，向前")]
         CameraForward = 3,
     }
 
-    [PropertyDisplay("Passage of Arms direction")]
+    [PropertyDisplay("「武裝戍衛」方向")]
     public WingsBehavior Wings = WingsBehavior.Default;
 }

@@ -20,15 +20,15 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 owner.MarkModified();
             if (ImGui.InputFloat3("Max bounds", ref e.MaxBounds))
                 owner.MarkModified();
-            ImGui.TextUnformatted($"Map area: {e.Origin} + {Bitmap.Width}x{Bitmap.Height} * {Bitmap.PixelSize}");
-            if (ImGui.InputInt("Half-width in cells", ref e.ViewWidth))
+            ImGui.TextUnformatted($"地圖範圍：{e.Origin} + {Bitmap.Width}x{Bitmap.Height} × {Bitmap.PixelSize}");
+            if (ImGui.InputInt("半寬（格）", ref e.ViewWidth))
                 owner.MarkModified();
-            if (ImGui.InputInt("Half-height in cells", ref e.ViewHeight))
+            if (ImGui.InputInt("半高（格）", ref e.ViewHeight))
                 owner.MarkModified();
 
-            ImGui.TextUnformatted($"Change resolution:");
+            ImGui.TextUnformatted($"變更解析度：");
             ImGui.SameLine();
-            if (ImGui.Button("increase"))
+            if (ImGui.Button("增加"))
             {
                 var newBitmap = new Bitmap(Bitmap.Width * 2, Bitmap.Height * 2, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution * 2);
                 Bitmap.FullRegion.UpsampleTo(newBitmap, 0, 0);
@@ -36,7 +36,7 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 --ZoomLevel;
             }
             ImGui.SameLine();
-            if (ImGui.Button("decrease"))
+            if (ImGui.Button("減少"))
             {
                 var newBitmap = new Bitmap(Bitmap.Width / 2, Bitmap.Height / 2, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution / 2);
                 Bitmap.FullRegion.DownsampleTo(newBitmap, 0, 0, true);
@@ -44,12 +44,12 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 ++ZoomLevel;
             }
 
-            if (ImGui.Button("Save"))
+            if (ImGui.Button("儲存"))
             {
                 Bitmap.Save(owner.Obstacles.RootPath + e.Filename);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Reload"))
+            if (ImGui.Button("重新載入"))
             {
                 using var stream = File.OpenRead(owner.Obstacles.RootPath + e.Filename);
                 CheckpointNoClone(new(stream));
@@ -60,28 +60,28 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             using (ImRaii.Disabled(_deltaCells == 0))
             {
                 ImGui.SameLine();
-                if (ImGui.Button("left"))
+                if (ImGui.Button("左"))
                 {
                     var newBitmap = new Bitmap(Bitmap.Width + _deltaCells, Bitmap.Height, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution);
                     Bitmap.FullRegion.CopyTo(newBitmap, _deltaCells, 0);
                     CheckpointNoClone(newBitmap);
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("top"))
+                if (ImGui.Button("上"))
                 {
                     var newBitmap = new Bitmap(Bitmap.Width, Bitmap.Height + _deltaCells, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution);
                     Bitmap.FullRegion.CopyTo(newBitmap, 0, _deltaCells);
                     CheckpointNoClone(newBitmap);
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("right"))
+                if (ImGui.Button("右"))
                 {
                     var newBitmap = new Bitmap(Bitmap.Width + _deltaCells, Bitmap.Height, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution);
                     Bitmap.FullRegion.CopyTo(newBitmap, 0, 0);
                     CheckpointNoClone(newBitmap);
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("bottom"))
+                if (ImGui.Button("下"))
                 {
                     var newBitmap = new Bitmap(Bitmap.Width, Bitmap.Height + _deltaCells, Bitmap.Color0, Bitmap.Color1, Bitmap.Resolution);
                     Bitmap.FullRegion.CopyTo(newBitmap, 0, 0);
@@ -98,11 +98,11 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
                 var playerDeepInObstacle = px >= 0 && py >= 0 && px < Bitmap.Width && py < Bitmap.Height && Bitmap[px, py]
                     && (px == 0 || Bitmap[px - 1, py]) && (py == 0 || Bitmap[px, py - 1]) && (px == (Bitmap.Width - 1) || Bitmap[px + 1, py]) && (py == (Bitmap.Height - 1) || Bitmap[px, py + 1]);
                 using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.TextColor3, playerDeepInObstacle);
-                ImGui.TextUnformatted($"Player cell: {px}x{py}");
+                ImGui.TextUnformatted($"玩家所在格：{px}x{py}");
                 if (playerDeepInObstacle)
                 {
                     ImGui.SameLine();
-                    UIMisc.HelpMarker("Warning: player is deep in the obstacle, pathfinding won't find a good way out...");
+                    UIMisc.HelpMarker("警告：玩家深陷障礙物之中，尋路找不到好的脫身路線……");
                 }
             }
 
@@ -142,24 +142,24 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
 
     public void Draw()
     {
-        ImGui.TextUnformatted($"Database root: {Obstacles.RootPath}");
+        ImGui.TextUnformatted($"資料庫根目錄：{Obstacles.RootPath}");
 
         var curZoneEntries = Obstacles.Database.Entries.GetValueOrDefault(Obstacles.CurrentKey());
         using (ImRaii.Disabled(!Obstacles.CanEditDatabase()))
         {
-            if (ImGui.Button("Create new region"))
+            if (ImGui.Button("建立新區域"))
                 CreateRegion();
             ImGui.SameLine();
             using (ImRaii.Disabled(!_dbModified))
-                if (ImGui.Button("Save"))
+                if (ImGui.Button("儲存"))
                     SaveDatabase();
             ImGui.SameLine();
             if (ImGui.Button(_dbModified ? "Revert" : "Reload"))
                 ReloadDatabase();
         }
 
-        ImGui.DragFloat3("Map min bounds", ref _minBounds, 1, -1024, 1024);
-        ImGui.DragFloat3("Map max bounds", ref _maxBounds, 1, -1024, 1024);
+        ImGui.DragFloat3("地圖下界", ref _minBounds, 1, -1024, 1024);
+        ImGui.DragFloat3("地圖上界", ref _maxBounds, 1, -1024, 1024);
 
         foreach (var n in _tree.Node($"Current zone: {Obstacles.World.CurrentZone}.{Obstacles.World.CurrentCFCID}###curr", curZoneEntries == null || curZoneEntries.Count == 0))
             DrawEntries(curZoneEntries ?? []);
@@ -178,17 +178,17 @@ sealed class DebugObstacles(ObstacleMapManager obstacles, IDalamudPluginInterfac
             using var id = ImRaii.PushId(i);
             var index = i;
             using (ImRaii.Disabled(i == 0))
-                if (ImGui.Button("Move up"))
+                if (ImGui.Button("上移"))
                     modifications += () => (entries[index], entries[index - 1]) = (entries[index - 1], entries[index]);
             ImGui.SameLine();
             using (ImRaii.Disabled(i == entries.Count - 1))
-                if (ImGui.Button("Move down"))
+                if (ImGui.Button("下移"))
                     modifications += () => (entries[index], entries[index + 1]) = (entries[index + 1], entries[index]);
             ImGui.SameLine();
-            if (ImGui.Button("Delete"))
+            if (ImGui.Button("刪除"))
                 modifications += () => DeleteMap(entries, index);
             ImGui.SameLine();
-            if (ImGui.Button("Edit"))
+            if (ImGui.Button("編輯"))
                 OpenEditor(entries[index]);
             ImGui.SameLine();
             ImGui.TextUnformatted($"[{i}] {entries[i]}");

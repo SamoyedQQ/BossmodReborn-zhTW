@@ -24,7 +24,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Use Bomb Toss to stun {Module.PrimaryActor.Name} when he casts Inflammable Fumes.\nUse Ice Spikes to instantly kill roselets once they become aggressive.\n{Module.PrimaryActor.Name} is weak against water and strong against earth spells.");
+        hints.Add($"{Module.PrimaryActor.Name} 施放「易燃氣體」時，用「投擲炸彈」把他暈住。\n玫瑰怪一變得有攻擊性，就用「冰棘」秒掉牠們。\n{Module.PrimaryActor.Name} 怕水、抗土系魔法。");
     }
 }
 

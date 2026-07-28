@@ -151,6 +151,6 @@ sealed class ElementalImpactTemperature(BossModule module) : Components.GenericA
 
         if (isInsideDanger)
             hints.Add(WarningText);
-        hints.Add("Get hit by correct AOE!", !isinsideCorrect);
+        hints.Add("去吃正確的範圍！", !isinsideCorrect);
     }
 }

@@ -154,7 +154,7 @@ public sealed class ReplayManager : IDisposable
             return;
         var dispose = false;
         ImGui.TableSetupColumn("op", ImGuiTableColumnFlags.WidthFixed, 100f);
-        ImGui.TableSetupColumn("unload", ImGuiTableColumnFlags.WidthFixed, 70f);
+        ImGui.TableSetupColumn("卸載", ImGuiTableColumnFlags.WidthFixed, 70f);
 
         foreach (var e in _replayEntries)
         {
@@ -167,27 +167,27 @@ public sealed class ReplayManager : IDisposable
             }
             else if (e.Replay.IsFaulted || e.Replay.Result.Ops.Count == 0)
             {
-                ImGui.TextUnformatted("(failed)");
+                ImGui.TextUnformatted("（失敗）");
             }
             else
             {
-                if (ImGui.Button("Actions...", new(100f, default)))
+                if (ImGui.Button("技能……", new(100f, default)))
                     ImGui.OpenPopup("ctx");
                 using var popup = ImRaii.Popup("ctx");
                 if (popup)
                 {
-                    if (ImGui.MenuItem("Show"))
+                    if (ImGui.MenuItem("顯示"))
                     {
                         e.Show(_rotationDB);
                         SaveHistory();
                     }
-                    if (ImGui.MenuItem("Convert to verbose"))
+                    if (ImGui.MenuItem("轉換為詳細文字"))
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextVerbose);
-                    if (ImGui.MenuItem("Convert to short text"))
+                    if (ImGui.MenuItem("轉換為精簡文字"))
                         ConvertLog(e.Replay.Result, ReplayLogFormat.TextCondensed);
-                    if (ImGui.MenuItem("Convert to uncompressed binary"))
+                    if (ImGui.MenuItem("轉換為未壓縮二進位"))
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryUncompressed);
-                    if (ImGui.MenuItem("Convert to compressed binary"))
+                    if (ImGui.MenuItem("轉換為壓縮二進位"))
                         ConvertLog(e.Replay.Result, ReplayLogFormat.BinaryCompressed);
                 }
             }
@@ -224,12 +224,12 @@ public sealed class ReplayManager : IDisposable
         using (ImRaii.Disabled(numSelected == 0))
         {
             ImGui.SameLine();
-            if (ImGui.Button("Analyze selected"))
+            if (ImGui.Button("分析所選"))
             {
                 _analysisEntries.Add(new((++_nextAnalysisId).ToString(), [.. _replayEntries.Where(e => e.Selected)]));
             }
             ImGui.SameLine();
-            if (ImGui.Button("Unload selected"))
+            if (ImGui.Button("卸載所選"))
             {
                 foreach (var e in _replayEntries.Where(e => e.Selected))
                     e.Dispose();
@@ -239,7 +239,7 @@ public sealed class ReplayManager : IDisposable
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Unload all"))
+        if (ImGui.Button("全部卸載"))
         {
             foreach (var e in _replayEntries)
                 e.Dispose();
@@ -264,7 +264,7 @@ public sealed class ReplayManager : IDisposable
         ImGui.SameLine();
         using (ImRaii.Disabled(_path.Length == 0 || _replayEntries.Any(e => e.Path == _path)))
         {
-            if (ImGui.Button("Open"))
+            if (ImGui.Button("開啟"))
             {
                 CleanPath();
                 _replayEntries.Add(new(_path, true));
@@ -274,7 +274,7 @@ public sealed class ReplayManager : IDisposable
         ImGui.SameLine();
         using (ImRaii.Disabled(_path.Length == 0 || _analysisEntries.Any(e => e.Identifier == _path)))
         {
-            if (ImGui.Button("Analyze all"))
+            if (ImGui.Button("全部分析"))
             {
                 CleanPath();
                 var replays = LoadAll(_path);
@@ -285,7 +285,7 @@ public sealed class ReplayManager : IDisposable
         ImGui.SameLine();
         using (ImRaii.Disabled(_path.Length == 0))
         {
-            if (ImGui.Button("Load all"))
+            if (ImGui.Button("全部載入"))
             {
                 CleanPath();
                 LoadAll(_path);

@@ -23,36 +23,36 @@ class Pinax(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InRect(_acid.Position, new WDir(1, 0), 10, 10, 10))
             {
-                hints.Add("GTFO from acid square!");
+                hints.Add("快離開酸液格！");
             }
-            hints.Add("Spread!", Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _acidAOERadius).Any());
+            hints.Add("散開！", Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _acidAOERadius).Any());
         }
         if (_fire != null)
         {
             if (actor.Position.InRect(_fire.Position, new WDir(1, 0), 10, 10, 10))
             {
-                hints.Add("GTFO from fire square!");
+                hints.Add("快離開火格！");
             }
-            hints.Add("Stack in fours!", Raid.WithoutSlot(false, true, true).Where(x => x.Role == Role.Healer).InRadius(actor.Position, _fireAOERadius).Count() != 1);
+            hints.Add("四人一組集合！", Raid.WithoutSlot(false, true, true).Where(x => x.Role == Role.Healer).InRadius(actor.Position, _fireAOERadius).Count() != 1);
         }
         if (_water != null)
         {
             if (actor.Position.InRect(_water.Position, new WDir(1, 0), 10, 10, 10))
             {
-                hints.Add("GTFO from water square!");
+                hints.Add("快離開水格！");
             }
             if (!Arena.InBounds(Components.GenericKnockback.AwayFromSource(actor.Position, Arena.Center, _knockbackRadius)))
             {
-                hints.Add("About to be knocked into wall!");
+                hints.Add("快被擊退撞牆了！");
             }
         }
         if (_lighting != null)
         {
             if (actor.Position.InRect(_lighting.Position, new WDir(1, 0), 10, 10, 10))
             {
-                hints.Add("GTFO from lighting square!");
+                hints.Add("快離開雷格！");
             }
-            hints.Add("GTFO from center!", actor.Position.InRect(Arena.Center, new WDir(1, 0), _lightingSafeDistance, _lightingSafeDistance, _lightingSafeDistance));
+            hints.Add("快離開中央！", actor.Position.InRect(Arena.Center, new WDir(1, 0), _lightingSafeDistance, _lightingSafeDistance, _lightingSafeDistance));
         }
     }
 
@@ -68,7 +68,7 @@ class Pinax(BossModule module) : BossComponent(module)
             Order.WALF => "Water - Acid - Lightning - Fire",
             _ => "???"
         };
-        hints.Add($"Pinax order: {order}");
+        hints.Add($"石板順序：{order}");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

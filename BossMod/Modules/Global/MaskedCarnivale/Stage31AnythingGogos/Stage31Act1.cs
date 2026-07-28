@@ -53,11 +53,11 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.Mimicry) != null)
         {
-            hints.Add($"Do no damage!");
+            hints.Add($"不要造成傷害！");
         }
         if (Module.PrimaryActor.FindStatus((uint)SID.CriticalStrikes) != null)
         {
-            hints.Add("Dispel buff!");
+            hints.Add("驅散增益！");
         }
     }
 }
@@ -66,12 +66,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"For this fight Diamondback, Exuviation, Flying Sardine and a healing\nability (preferably Pom Cure with healer mimicry) are mandatory.\nEerie Soundwave is also recommended.");
+        hints.Add($"這場戰鬥「鑽石背」、「金蟬脫殼」、「飛翔沙丁魚」與一個治療技\n（最好是搭配治療職模仿的「絨球治療」）都是必備。\n另外也建議帶「詭異音波」。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirements for achievement: Take no optional damage and finish faster\nthan ideal time.", false);
+        hints.Add("成就條件：不吃任何非必要傷害，並在理想時間內完成。", false);
     }
 }
 

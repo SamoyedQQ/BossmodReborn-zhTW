@@ -30,12 +30,12 @@ class P1MistralSongAdds(BossModule module) : Components.CastCounter(module, (uin
     {
         if (actor.Role == Role.Tank && _targets.Count != 0)
         {
-            hints.Add("Intercept charge!", !IsClosest(actor));
+            hints.Add("攔下衝鋒！", !IsClosest(actor));
         }
         else if (_targets.Contains(actor))
         {
             var isClosest = ActiveAOEs().Any(aoe => Raid.WithoutSlot(false, true, true).InShape(_shape, aoe.origin, aoe.rotation).Closest(aoe.origin) == actor);
-            hints.Add("Hide behind tank!", IsClosest(actor));
+            hints.Add("躲到坦克後面！", IsClosest(actor));
         }
     }
 

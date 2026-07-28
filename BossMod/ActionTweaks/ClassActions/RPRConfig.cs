@@ -3,9 +3,9 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class RPRConfig : ConfigNode
 {
-    [PropertyDisplay("Forbid Harpe too early in prepull")]
+    [PropertyDisplay("開場前禁止過早使用「勾鐮」")]
     public bool ForbidEarlyHarpe = true;
 
-    [PropertyDisplay("Align Hell's Egress/Ingress with camera direction")]
+    [PropertyDisplay("讓「地獄退去／襲來」對齊鏡頭方向")]
     public bool AlignDashToCamera = false;
 }

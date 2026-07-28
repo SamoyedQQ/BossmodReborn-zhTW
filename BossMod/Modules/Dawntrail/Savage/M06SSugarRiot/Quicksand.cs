@@ -79,7 +79,7 @@ sealed class QuicksandDoubleStylePaintBomb(BossModule module) : BossComponent(mo
     {
         if (Targets[slot])
         {
-            hints.Add("Place bomb inside quicksand");
+            hints.Add("把炸彈放進流沙");
         }
     }
 }
@@ -118,7 +118,7 @@ sealed class QuicksandDoubleStyleHeavenBomb(BossModule module) : Components.Gene
         if (movements.Length != 0)
         {
             ref var m = ref movements[0];
-            hints.Add("Aim bomb into quicksand!", DestinationUnsafe(slot, actor, m.to));
+            hints.Add("把炸彈丟進流沙！", DestinationUnsafe(slot, actor, m.to));
         }
     }
 

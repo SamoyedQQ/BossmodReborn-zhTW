@@ -11,7 +11,7 @@ sealed class CrypticFlames(BossModule module) : BossComponent(module)
     {
         var order = _playerOrder[slot];
         if (order != 0)
-            hints.Add($"Break order: {order}", order == CurrentBreakOrder);
+            hints.Add($"拉斷順序：{order}", order == CurrentBreakOrder);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

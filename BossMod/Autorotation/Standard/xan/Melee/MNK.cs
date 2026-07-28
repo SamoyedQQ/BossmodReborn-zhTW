@@ -36,9 +36,9 @@ public sealed class MNK(RotationModuleManager manager, Actor player) : Attackxan
     public enum NadiStrategy
     {
         Automatic,
-        [PropertyDisplay("Lunar", 0xFFDB8BCA)]
+        [PropertyDisplay("月亮", 0xFFDB8BCA)]
         Lunar,
-        [PropertyDisplay("Solar", 0xFF8EE6FA)]
+        [PropertyDisplay("太陽", 0xFF8EE6FA)]
         Solar
     }
     public enum RoFStrategy

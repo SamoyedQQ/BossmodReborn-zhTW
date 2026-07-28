@@ -3,31 +3,31 @@
 [ConfigDisplay(Order = 0x130, Parent = typeof(DawntrailConfig))]
 public sealed class M08SHowlingBladeConfig() : ConfigNode()
 {
-    [PropertyDisplay("Show platform numbers")]
+    [PropertyDisplay("顯示平台編號")]
     public bool ShowPlatformNumbers = true;
 
-    [PropertyDisplay("Platform number colors:")]
+    [PropertyDisplay("平台編號顏色：")]
     public Color[] PlatformNumberColors = [new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff), new(0xffffffff)];
 
-    [PropertyDisplay("Platform number font size")]
+    [PropertyDisplay("平台編號文字大小")]
     [PropertySlider(0.1f, 100, Speed = 1)]
     public float PlatformNumberFontSize = 22;
 
     public enum ReignStrategy
     {
-        [PropertyDisplay("Show both safespots for current role")]
+        [PropertyDisplay("顯示目前職能的兩個安全點")]
         Any,
-        [PropertyDisplay("Assume G1 left, G2 right when looking at boss from arena center")]
+        [PropertyDisplay("假設從場地中央看向王時，一隊在左、二隊在右")]
         Standard,
-        [PropertyDisplay("Assume G1 right, G2 left when looking at boss from arena center")]
+        [PropertyDisplay("假設從場地中央看向王時，一隊在右、二隊在左")]
         Inverse,
-        [PropertyDisplay("None")]
+        [PropertyDisplay("無")]
         Disabled
     }
 
-    [PropertyDisplay("Revolutionary/Eminent Reign positioning hints")]
+    [PropertyDisplay("革命／卓越統治的站位提示")]
     public ReignStrategy ReignHints = ReignStrategy.Standard;
 
-    [PropertyDisplay("Show Rinon/Toxic Friends tower spots for Lone Wolf's Lament")]
+    [PropertyDisplay("在「孤狼悲歌」顯示 Rinon／毒友的塔位")]
     public bool LoneWolfsLamentHints = true;
 }

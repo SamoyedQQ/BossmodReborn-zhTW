@@ -42,7 +42,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak against water based spells.\nFlying Sardine is recommended to interrupt raidwide.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕水系魔法。\n建議帶「飛翔沙丁魚」打斷全體攻擊。");
     }
 }
 
@@ -50,7 +50,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak against water based spells.\nEarth based spells are useless against {Module.PrimaryActor.Name}.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕水系魔法。\n土系魔法對 {Module.PrimaryActor.Name} 沒有效果。");
     }
 }
 

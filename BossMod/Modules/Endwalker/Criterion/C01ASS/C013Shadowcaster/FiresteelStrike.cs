@@ -23,9 +23,9 @@ sealed class FiresteelStrike : Components.UniformStackSpread
         else if (NumCleaves < _jumpTargets.Count)
         {
             if (_jumpTargets[NumCleaves] == actor)
-                hints.Add("Hide behind someone!", !TargetIntercepted());
+                hints.Add("躲到別人後面！", !TargetIntercepted());
             else if (_interceptors.Contains(actor))
-                hints.Add("Intercept next cleave!", !TargetIntercepted());
+                hints.Add("攔下下一次橫掃！", !TargetIntercepted());
         }
     }
 

@@ -18,7 +18,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Trivial act. Enemies here are weak to lightning and fire.\nIn Act 2 the Ram's Voice and Ultravibration combo can be useful.\nFlying Sardine for interrupts can be beneficial.");
+        hints.Add("很簡單的一幕。這裡的敵人怕雷與火。\n第 2 幕可以用「白羊之聲」＋「超振動」連段。\n帶「飛翔沙丁魚」打斷也很有幫助。");
     }
 }
 
@@ -26,7 +26,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Bats are weak to lightning.\nThe wolf is weak to fire.");
+        hints.Add("蝙蝠怕雷。\n狼怕火。");
     }
 }
 

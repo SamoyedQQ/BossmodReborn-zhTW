@@ -111,7 +111,7 @@ sealed class Bubble(BossModule module) : Components.GenericBaitAway(module, cent
         }
         else
         {
-            hints.Add("Bait bubble away!");
+            hints.Add("把泡泡引導到遠處！");
         }
     }
 }

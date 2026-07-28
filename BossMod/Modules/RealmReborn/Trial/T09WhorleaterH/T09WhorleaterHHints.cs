@@ -7,7 +7,7 @@ class Hints(BossModule module) : BossComponent(module)
         var converters = Module.Enemies((uint)OID.Converter);
         var converter = converters.Count != 0 ? converters[0] : null;
         if (converter != null && converter.IsTargetable)
-            hints.Add($"Activate the {converter.Name} or wipe!");
+            hints.Add($"啟動 {converter.Name}，否則會滅團！");
 
         var wavetooth = Module.Enemies((uint)OID.WavetoothSahagin);
         var countW = wavetooth.Count;
@@ -16,7 +16,7 @@ class Hints(BossModule module) : BossComponent(module)
             var w = wavetooth[i];
             if (w.IsTargetable && !w.IsDead)
             {
-                hints.Add("Kill Sahagins or lose control!");
+                hints.Add("打掉魚人，否則會失去控制！");
                 break;
             }
         }
@@ -28,7 +28,7 @@ class Hints(BossModule module) : BossComponent(module)
             var s = spumes[i];
             if (s.IsTargetable && !s.IsDead)
             {
-                hints.Add("Destroy the spumes!");
+                hints.Add("打掉泡沫！");
                 return;
             }
         }
@@ -42,9 +42,9 @@ class Hints(BossModule module) : BossComponent(module)
         if (tail != null && tail.FindStatus((uint)SID.Invincibility) == null && tail.FindStatus((uint)SID.MantleOfTheWhorl) != null)
         {
             if ((actor.Class.GetClassCategory() is ClassCategory.Caster or ClassCategory.Healer || actor.Class is Class.BLU && actor.FindStatus(2124u) == null) && actor.TargetID == tail.InstanceID)
-                hints.Add("Attack the head! (Attacking the tail will reflect damage onto you)");
+                hints.Add("打頭！（打尾巴會把傷害反彈到你身上）");
             else if (actor.Class.GetClassCategory() is ClassCategory.PhysRanged && actor.TargetID == Module.PrimaryActor.InstanceID)
-                hints.Add("Attack the tail! (Attacking the head will reflect damage onto you)");
+                hints.Add("打尾巴！（打頭會把傷害反彈到你身上）");
         }
     }
 

@@ -22,7 +22,7 @@ class DaemoniacBonds(BossModule module) : Components.UniformStackSpread(module, 
             return;
         var stackHint = MinStackSize == 2 ? "Pairs" : "Groups";
         var orderHint = _spreadResolve > _stackResolve ? $"{stackHint} -> Spread" : $"Spread -> {stackHint}";
-        hints.Add($"Debuff order: {orderHint}");
+        hints.Add($"減益順序：{orderHint}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

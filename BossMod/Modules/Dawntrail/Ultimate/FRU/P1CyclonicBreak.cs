@@ -13,11 +13,11 @@ sealed class P1CyclonicBreakSpreadStack(BossModule module) : Components.UniformS
         }
         else if (Stacks.Count > 0)
         {
-            hints.Add("Prepare to stack", false);
+            hints.Add("準備集合", false);
         }
         else if (Spreads.Count > 0)
         {
-            hints.Add("Prepare to spread", false);
+            hints.Add("準備散開", false);
         }
     }
 

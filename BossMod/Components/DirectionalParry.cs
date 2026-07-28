@@ -68,7 +68,7 @@ public class DirectionalParry(BossModule module, uint[] actorOID) : AddsMulti(mo
             (attackDir.Dot(facing.OrthoL()) > 0f ? Side.Left : Side.Right);
 
         if ((forbiddenSides & attackSide) != default)
-            hints.Add("Attack target from unshielded side!");
+            hints.Add("從沒有護盾的那一側攻擊目標！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

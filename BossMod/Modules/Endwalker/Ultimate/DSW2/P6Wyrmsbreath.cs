@@ -18,18 +18,18 @@ abstract class P6Wyrmsbreath(BossModule module, bool allowIntersect) : Component
         if (b != null && b.Value.Source == null)
         {
             if (ActiveBaits.Any(b => IsClippedBy(actor, ref b)))
-                hints.Add("GTFO from baits!");
+                hints.Add("快離開引導點！");
         }
         else
         {
             if (_tooClose[slot])
-                hints.Add("Stretch the tether!");
+                hints.Add("拉開連線！");
 
             var partner = IgnoredPartner(slot, actor);
             if (ActiveBaitsOn(actor).Any(b => PlayersClippedBy(ref b).Any(p => p != partner)))
-                hints.Add("Bait away from raid!");
+                hints.Add("引導遠離隊伍！");
             if (ActiveBaitsNotOn(actor).Any(b => b.Target != partner && IsClippedBy(actor, ref b)))
-                hints.Add("GTFO from baited aoe!");
+                hints.Add("快離開被引導的範圍！");
         }
     }
 

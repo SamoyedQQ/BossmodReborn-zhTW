@@ -109,11 +109,11 @@ sealed class DownpourMagitekChakram(BossModule module) : Components.GenericAOEs(
     {
         if (CurrentMechanic == Mechanic.Chakram && !_status[slot] && !avoidSquares)
         {
-            hints.Add("Walk onto purple square!");
+            hints.Add("走到紫色格子！");
         }
         else if (CurrentMechanic == Mechanic.Downpour && _status[slot])
         {
-            hints.Add("Walk onto green square!");
+            hints.Add("走到綠色格子！");
         }
     }
 }

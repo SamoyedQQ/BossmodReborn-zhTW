@@ -179,11 +179,11 @@ sealed class Steelstrike(BossModule module) : Components.GenericAOEs(module)
         {
             if (soulOfIce[slot] && next)
             {
-                hints.Add("Get hit by a fire blade!");
+                hints.Add("去吃火焰劍刃！");
             }
             else if (soulOfFire[slot] && !next)
             {
-                hints.Add("Get hit by a single ice blade!");
+                hints.Add("去吃一道冰刃！");
             }
         }
     }
@@ -379,7 +379,7 @@ sealed class ThermalDivideSides(BossModule module) : Components.GenericAOEs(modu
                 break;
             }
         }
-        hints.Add("Go to safe side!", isRisky);
+        hints.Add("跑到安全的那一側！", isRisky);
     }
 }
 

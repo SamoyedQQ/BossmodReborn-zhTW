@@ -91,7 +91,7 @@ public sealed class ReplayManagementWindow : UIWindow
             }
         }
         ImGui.SameLine();
-        if (ImGui.Button("Select replay folder"))
+        if (ImGui.Button("選擇錄影資料夾"))
         {
             _folderDialog ??= new FileDialog("select_replay_folder", "Select replay folder", "", _config.ReplayFolder, "", "", 1, false, ImGuiFileDialogFlags.SelectOnly);
             _folderDialog.Show();
@@ -111,7 +111,7 @@ public sealed class ReplayManagementWindow : UIWindow
         {
             ImGui.InputText("###msg", ref _message, 1024);
             ImGui.SameLine();
-            if (ImGui.Button("Add log marker") && _message.Length > 0)
+            if (ImGui.Button("加入記錄標記") && _message.Length > 0)
             {
                 _ws.Execute(new WorldState.OpUserMarker(_message));
                 _message = "";
@@ -119,7 +119,7 @@ public sealed class ReplayManagementWindow : UIWindow
         }
 
         ImGui.SameLine();
-        if (ImGui.Button("Open replay folder") && _logDir != null)
+        if (ImGui.Button("開啟錄影資料夾") && _logDir != null)
             _lastErrorMessage = OpenDirectory(_logDir);
 
         if (_lastErrorMessage.Length > 0)

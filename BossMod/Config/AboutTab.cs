@@ -18,11 +18,11 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
     {
         using var wrap = ImRaii.TextWrapPos(0);
 
-        ImGui.TextUnformatted("BossModReborn (BMR) provides boss fight radar, auto-rotation, cooldown planning, and AI. All of its modules can be toggled individually. Support for it can be found in the Discord server linked at the bottom of this tab.");
-        ImGui.TextUnformatted("This is a FORK of the original BossMod (VBM). Only ask for support on the Combat Reborn Discord.");
-        ImGui.TextUnformatted("Please also make sure to not load VBM and this fork at the same time. The consequences of doing that are unexplored and unsupported.");
+        ImGui.TextUnformatted("BossModReborn（BMR）提供王戰雷達、自動循環、冷卻規劃與 AI，各個模組都可以單獨開關。需要協助的話，可以到本頁最下方連結的 Discord 伺服器。");
+        ImGui.TextUnformatted("這是原版 BossMod（VBM）的分支版本。有問題請只到 Combat Reborn Discord 詢問。");
+        ImGui.TextUnformatted("另外請確認不要同時載入 VBM 與本分支版本。同時載入會發生什麼事沒人試過，也不提供支援。");
         ImGui.Spacing();
-        DrawSection("Radar",
+        DrawSection("雷達",
         [
             "Provides an on-screen window that contains an area mini-map showing player positions, boss position(s), various imminent AOEs, and other mechanics.",
             "Useful because you don't have to remember what ability names mean.",
@@ -30,7 +30,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
             "Enabled for supported bosses, visible in the \"Supported bosses\" tab.",
         ]);
         ImGui.Spacing();
-        DrawSection("Autorotation",
+        DrawSection("自動循環",
         [
             "Executes fully optimal rotations to the best of its ability.",
             "Go to the \"Autorotation presets\" tab to create a preset.",
@@ -38,7 +38,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
             "Guide for using this feature can be found on the wiki.",
         ]);
         ImGui.Spacing();
-        DrawSection("Cooldown planner",
+        DrawSection("冷卻規劃器",
         [
             "Creates a CD plan for supported bosses.",
             "Replaces autorotations in specific fights.",
@@ -54,7 +54,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
             "Can be hooked by other plugins to automate entire duties.",
         ]);
         ImGui.Spacing();
-        DrawSection("Replays",
+        DrawSection("戰鬥錄影",
         [
             "Useful for creating boss modules, analyzing problems with them, and making CD plans.",
             "When asking for help, make sure to provide a replay! Please note that replays will contain your player name!",
@@ -74,7 +74,7 @@ public sealed class AboutTab(DirectoryInfo? replayDir)
         if (ImGui.Button("BossMod Wiki", new(130, 0)))
             _lastErrorMessage = OpenLink("https://github.com/awgil/ffxiv_bossmod/wiki");
         ImGui.SameLine();
-        if (ImGui.Button("Open replay folder", new(180, 0)) && replayDir != null)
+        if (ImGui.Button("開啟錄影資料夾", new(180, 0)) && replayDir != null)
             _lastErrorMessage = OpenDirectory(replayDir);
 
         if (_lastErrorMessage.Length > 0)

@@ -137,7 +137,7 @@ sealed class LightAndDark(BossModule module) : Endwalker.DeepDungeon.PilgrimsTra
             }
             else
             {
-                hints.Add($"Target {(darkBuff[slot] ? bossmod.BossEater?.Name : Module.PrimaryActor.Name)}!", false);
+                hints.Add($"打 {(darkBuff[slot] ? bossmod.BossEater?.Name : Module.PrimaryActor.Name)}！", false);
             }
         }
     }

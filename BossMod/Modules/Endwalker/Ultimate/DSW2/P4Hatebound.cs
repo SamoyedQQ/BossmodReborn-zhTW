@@ -17,7 +17,7 @@ sealed class P4Hatebound(BossModule module) : BossComponent(module)
     {
         if (_playerColors[slot] != Color.None)
         {
-            hints.Add($"Color: {_playerColors[slot]}", false);
+            hints.Add($"顏色：{_playerColors[slot]}", false);
         }
     }
 
@@ -83,11 +83,11 @@ sealed class P4MirageDive(BossModule module) : Components.CastCounter(module, (u
             //if (_forbidden[slot])
             //    hints.Add("Pass the tether!");
             if (!_forbidden[slot] && Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _radius).Any())
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
         }
         else if (Raid.WithSlot(true, true, true).IncludedInMask(_baiters).ExcludedFromMask(_forbidden).InRadius(actor.Position, _radius).Any())
         {
-            hints.Add("GTFO from baiters!");
+            hints.Add("快離開引導者！");
         }
     }
 

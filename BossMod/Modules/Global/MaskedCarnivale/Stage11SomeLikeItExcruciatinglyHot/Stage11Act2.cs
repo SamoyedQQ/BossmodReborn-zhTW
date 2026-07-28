@@ -14,7 +14,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Same as last act, but this time there are 4 bombs. Pull them to the\nmiddle with Sticky Tongue and attack them with any AOE to keep them\ninterrupted. They are weak against wind and strong against fire.");
+        hints.Add("和上一幕一樣，但這次有 4 顆炸彈。用「黏舌」把它們拉到中央，\n再用任何範圍攻擊持續打斷。它們怕風、抗火。");
     }
 }
 

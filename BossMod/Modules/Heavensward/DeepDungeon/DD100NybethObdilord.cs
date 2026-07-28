@@ -33,7 +33,7 @@ class EncounterHints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"There is 3 sets of adds that spawn at HP %'s -> (90%, 65%, 40%) \nA resolution can make the adds permanently disappear once they are at 0% HP/the corpse are just laying on the floor.\nResolution is also does high damage to the adds + 0.3% to the Boss\nSolo tip: Either pop a resolution on all add packs, or pop lust -> resolution on 2nd ad pack. Make sure to keep regen up!");
+        hints.Add($"王在 90%、65%、40% 血時各會召喚一批小怪。\n用「決意」可以在小怪血量歸零／屍體倒在地上時讓牠們永久消失。\n「決意」對小怪也造成高傷害，並對王造成 0.3% 傷害。\n單人小技巧：每一批小怪都放「決意」，或在第 2 批時先放「渴望」再放「決意」。記得保持回復狀態！");
     }
 }
 

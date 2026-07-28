@@ -14,7 +14,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("These bombs start self-destruction on combat start. Pull them together\nwith Sticky Tongue and attack them with anything to interrupt them.\nThey are weak against wind and strong against fire.");
+        hints.Add("這些炸彈在戰鬥開始時就會啟動自爆。用「黏舌」把它們拉在一起，\n再用任何攻擊持續打斷。它們怕風、抗火。");
     }
 }
 

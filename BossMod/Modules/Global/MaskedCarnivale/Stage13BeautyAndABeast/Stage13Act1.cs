@@ -18,7 +18,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("The first act is trivial, almost anything will work.\nFor act 2 having Flying Sardine is recommended.");
+        hints.Add("第 1 幕很簡單，幾乎怎麼打都行。\n第 2 幕建議帶「飛翔沙丁魚」。");
     }
 }
 

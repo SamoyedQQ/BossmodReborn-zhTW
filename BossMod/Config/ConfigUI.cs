@@ -100,7 +100,7 @@ public sealed class ConfigUI : IDisposable
 
         ImGui.SameLine();
         using (ImRaii.Disabled(_searchText.Length == 0))
-            if (ImGui.Button("Clear"))
+            if (ImGui.Button("清除"))
             {
                 _searchText = "";
                 FilterNodes();
@@ -166,9 +166,9 @@ public sealed class ConfigUI : IDisposable
 
     private static void DrawAvailableCommands()
     {
-        ImGui.Text("Available Commands:");
+        ImGui.Text("可用指令：");
         ImGui.Separator();
-        ImGui.Text("AI:");
+        ImGui.Text("AI：");
         ImGui.Separator();
         for (var i = 0; i < 28; ++i)
         {
@@ -176,7 +176,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmrai {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Autorotation commands:");
+        ImGui.Text("自動循環指令：");
         ImGui.Separator();
         for (var i = 0; i < 6; ++i)
         {
@@ -184,7 +184,7 @@ public sealed class ConfigUI : IDisposable
             ImGui.Text($"/bmr {text.Item1}: {text.Item2}");
         }
         ImGui.Separator();
-        ImGui.Text("Other commands:");
+        ImGui.Text("其他指令：");
         ImGui.Separator();
         for (var i = 0; i < 7; ++i)
         {
@@ -513,7 +513,7 @@ public sealed class ConfigUI : IDisposable
             foreach (var n in group.Names)
                 ImGui.TableSetupColumn(n);
             ImGui.TableSetupColumn("----");
-            ImGui.TableSetupColumn("Name");
+            ImGui.TableSetupColumn("名稱");
             ImGui.TableHeadersRow();
 
             var assignments = root.Get<PartyRolesConfig>().SlotsPerAssignment(ws.Party);

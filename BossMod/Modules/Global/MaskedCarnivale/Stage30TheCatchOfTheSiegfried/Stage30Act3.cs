@@ -207,7 +207,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.MagitekField) != null)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 會反彈所有魔法傷害！");
         }
     }
 
@@ -215,7 +215,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Bind) != null)
         {
-            hints.Add("You were bound! Cleanse it with Exuviation.");
+            hints.Add("你被束縛了！用「金蟬脫殼」解掉。");
         }
     }
 }

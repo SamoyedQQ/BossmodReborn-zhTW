@@ -45,7 +45,7 @@ sealed class WildCharge(BossModule module) : Components.BaitAwayChargeCast(modul
     {
         if (CurrentBaits.Count != 0 && kegs.Count != 0)
         {
-            hints.Add("Aim charge at a keg!");
+            hints.Add("把衝鋒對準火藥桶！");
         }
     }
 }
@@ -86,7 +86,7 @@ sealed class KegExplosion(BossModule module) : BossComponent(module)
         {
             if (actor.Position.InCircle(kegs[i].Position, 10f))
             {
-                hints.Add("In keg explosion radius!");
+                hints.Add("在火藥桶爆炸範圍內！");
                 return;
             }
         }
@@ -97,7 +97,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Make the manticores run to the kegs and their attacks will make them\nblow up. They take 2500 damage per keg explosion.\nThe Ram's Voice and Ultravibration combo can be used to kill manticores.");
+        hints.Add("把曼提柯爾引到火藥桶旁，牠們的攻擊就會把桶引爆。\n每次火藥桶爆炸造成 2500 傷害。\n也可以用「白羊之聲」＋「超振動」連段直接殺掉曼提柯爾。");
     }
 }
 

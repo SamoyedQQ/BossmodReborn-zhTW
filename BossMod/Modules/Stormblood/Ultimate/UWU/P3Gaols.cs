@@ -55,7 +55,7 @@ class P3Gaols(BossModule module) : Components.GenericAOEs(module)
                     }
                 }
             }
-            hints.Add($"Gaols: {hintBuilder}");
+            hints.Add($"牢籠：{hintBuilder}");
         }
     }
 

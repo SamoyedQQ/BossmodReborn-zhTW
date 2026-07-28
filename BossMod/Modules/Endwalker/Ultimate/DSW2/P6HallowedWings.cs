@@ -84,12 +84,12 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
             if (shouldBait)
             {
                 if (ActiveBaitsOn(actor).Any(b => PlayersClippedBy(ref b).Count != 0))
-                    hints.Add("Bait away from raid!");
+                    hints.Add("引導遠離隊伍！");
             }
             else
             {
                 if (ActiveBaitsNotOn(actor).Any(b => IsClippedBy(actor, ref b)))
-                    hints.Add("GTFO from baited aoe!");
+                    hints.Add("快離開被引導的範圍！");
             }
         }
     }
@@ -103,7 +103,7 @@ abstract class P6HallowedPlume(BossModule module) : Components.GenericBaitAway(m
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_caster != null)
-            hints.Add($"Tankbuster {(_far ? "far" : "near")}");
+            hints.Add($"死刑（{(_far ? "far" : "near")}）");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

@@ -43,19 +43,19 @@ class DirectorsBelone(BossModule module) : BossComponent(module)
             {
                 // debuffs not assigned yet => spread and prepare to grab
                 var stacked = Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _debuffPassRange).Any();
-                hints.Add("Debuffs: spread and prepare to handle!", stacked);
+                hints.Add("減益：散開並準備處理！", stacked);
             }
             else if (_debuffImmune[slot])
             {
-                hints.Add("Debuffs: failed to handle");
+                hints.Add("減益：處理失敗");
             }
             else if (_debuffTargets[slot])
             {
-                hints.Add("Debuffs: OK", false);
+                hints.Add("減益：沒問題", false);
             }
             else
             {
-                hints.Add("Debuffs: grab!");
+                hints.Add("減益：去接！");
             }
         }
         else
@@ -64,15 +64,15 @@ class DirectorsBelone(BossModule module) : BossComponent(module)
             if (_debuffTargets.None())
             {
                 var badStack = Raid.WithSlot(false, true, true).Exclude(slot).IncludedInMask(_debuffForbidden).OutOfRadius(actor.Position, _debuffPassRange).Any();
-                hints.Add("Debuffs: stack and prepare to pass!", badStack);
+                hints.Add("減益：集合並準備交接！", badStack);
             }
             else if (_debuffTargets[slot])
             {
-                hints.Add("Debuffs: pass!");
+                hints.Add("減益：交出去！");
             }
             else
             {
-                hints.Add("Debuffs: avoid", false);
+                hints.Add("減益：避開", false);
             }
         }
     }
@@ -82,7 +82,7 @@ class DirectorsBelone(BossModule module) : BossComponent(module)
         var forbidden = Raid.WithSlot(true, true, true).IncludedInMask(_debuffForbidden).FirstOrDefault().Item2;
         if (forbidden != null)
         {
-            hints.Add($"Stack: {(forbidden.Role is Role.Tank or Role.Healer ? "Tanks/Healers" : "DD")}");
+            hints.Add($"集合：{(forbidden.Role is Role.Tank or Role.Healer ? "Tanks/Healers" : "DD")}");
         }
     }
 

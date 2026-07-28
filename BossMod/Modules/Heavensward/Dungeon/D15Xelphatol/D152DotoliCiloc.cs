@@ -224,7 +224,7 @@ sealed class OnHighHint(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Use safewalls for knockback!", !aoe.Check(actor.Position));
+            hints.Add("利用安全牆擋擊退！", !aoe.Check(actor.Position));
         }
     }
 }

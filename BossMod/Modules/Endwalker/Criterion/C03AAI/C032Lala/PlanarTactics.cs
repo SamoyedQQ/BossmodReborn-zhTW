@@ -106,7 +106,7 @@ class PlanarTacticsForcedMarch : Components.GenericForcedMarch
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_rotation[slot] != default)
-            hints.Add($"Rotation: {(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
+            hints.Add($"旋轉方向：{(_rotation[slot].Rad < 0 ? "CW" : "CCW")}", false);
         base.AddHints(slot, actor, hints);
     }
 

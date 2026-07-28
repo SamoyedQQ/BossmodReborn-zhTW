@@ -153,7 +153,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
         {
             if (IsBaitTarget(actor))
             {
-                hints.Add("Avoid baiting!");
+                hints.Add("不要去引導！");
             }
         }
         else
@@ -183,7 +183,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
                     continue;
                 if (IsClippedBy(actor, ref bait))
                 {
-                    hints.Add("GTFO from baited aoe!");
+                    hints.Add("快離開被引導的範圍！");
                     break;
                 }
             }
@@ -293,7 +293,7 @@ public class GenericBaitAway(BossModule module, uint aid = default, bool alwaysD
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (tankbuster && CurrentBaits.Count != 0)
-            hints.Add("Tankbuster cleave");
+            hints.Add("死刑橫掃");
     }
 }
 

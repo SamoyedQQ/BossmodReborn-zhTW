@@ -190,15 +190,15 @@ public sealed class ColumnPlayerGaugeMNK : ColumnPlayerGauge
         : base(timeline, tree, phaseBranches, replay, enc, player)
     {
         _chakras = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _chakras.Name = "Chakras";
+        _chakras.Name = "脈輪";
         _beast1 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast1.Name = "Beast Chakra 1";
+        _beast1.Name = "獸脈輪 1";
         _beast2 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast2.Name = "Beast Chakra 2";
+        _beast2.Name = "獸脈輪 2";
         _beast3 = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _beast3.Name = "Beast Chakra 3";
+        _beast3.Name = "獸脈輪 3";
         _nadi = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _nadi.Name = "Nadi";
+        _nadi.Name = "輪脈";
         var prevChakras = 0;
         var prevBeast1 = default(BeastChakraType);
         var prevBeast2 = default(BeastChakraType);
@@ -507,9 +507,9 @@ public sealed class ColumnPlayerGaugeMCH : ColumnPlayerGauge
         : base(timeline, tree, phaseBranches, replay, enc, player)
     {
         _heat = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _heat.Name = "Heat";
+        _heat.Name = "熱量";
         _battery = Add(new ColumnGenericHistory(timeline, tree, phaseBranches));
-        _battery.Name = "Battery";
+        _battery.Name = "電池量";
 
         var prevHeat = 0;
         var prevBattery = 0;

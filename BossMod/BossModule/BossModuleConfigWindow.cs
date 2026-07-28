@@ -25,7 +25,7 @@ public sealed class BossModuleConfigWindow : UIWindow
         if (_node != null)
             ConfigUI.DrawNode(_node, Service.Config, _tree, _ws);
         else
-            ImGui.TextUnformatted("This module does not expose any configuration");
+            ImGui.TextUnformatted("此模組沒有可設定的項目");
     }
 
     private void DrawPartyRolesAssignmentsTab()

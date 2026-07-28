@@ -9,7 +9,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("These turtles have very high defenses.\nBring 1000 Needles or Doom to defeat them.\nAlternatively you can remove their buff with Eerie Soundwave.");
+        hints.Add("這些烏龜防禦極高。\n帶「千針」或「死亡宣告」來解決牠們，\n或者用「詭異音波」移除牠們的增益。");
     }
 }
 

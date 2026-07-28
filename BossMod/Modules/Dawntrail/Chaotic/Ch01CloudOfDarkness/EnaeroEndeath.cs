@@ -24,7 +24,7 @@ sealed class EnaeroEndeath(BossModule module) : Components.GenericKnockback(modu
     {
         if (_delayed != Kind.None)
         {
-            hints.Add($"Delayed {(_delayed == Kind.TowardsOrigin ? "attract" : "knockback")}");
+            hints.Add($"延遲的{(_delayed == Kind.TowardsOrigin ? "attract" : "knockback")}");
         }
     }
 

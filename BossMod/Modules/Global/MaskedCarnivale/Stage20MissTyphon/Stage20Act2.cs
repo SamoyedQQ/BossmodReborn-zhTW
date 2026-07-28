@@ -25,7 +25,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak to fire. Interrupt Imp Song.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕火。打斷「小惡魔之歌」。");
     }
 }
 

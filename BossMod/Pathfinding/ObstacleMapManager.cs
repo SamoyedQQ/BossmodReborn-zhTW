@@ -3,13 +3,13 @@ using System.Reflection;
 
 namespace BossMod.Pathfinding;
 
-[ConfigDisplay(Name = "Obstacle map development", Order = 8)]
+[ConfigDisplay(Name = "障礙物地圖開發", Order = 8)]
 public sealed class ObstacleMapConfig : ConfigNode
 {
-    [PropertyDisplay("Developer mode: load obstacle maps from source rather than from plugin distribution")]
+    [PropertyDisplay("開發者模式：從原始碼而非外掛發行版載入障礙物地圖")]
     public bool MapLoadFromSource;
 
-    [PropertyDisplay("Developer mode: source path", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json")]
+    [PropertyDisplay("開發者模式：原始碼路徑", tooltip: "Should be <repo root>/BossModReborn/Pathfinding/ObstacleMaps/maplist.json")]
     public string MapSourcePath = "";
 }
 

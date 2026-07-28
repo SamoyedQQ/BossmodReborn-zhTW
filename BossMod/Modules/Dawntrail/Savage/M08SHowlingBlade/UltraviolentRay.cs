@@ -61,7 +61,7 @@ sealed class UltraviolentRay(BossModule module) : Components.GenericBaitAway(mod
                     {
                         if (occupiedPlatforms[k] == angle && playerPlatform == angle)
                         {
-                            hints.Add("More than 1 defamation on your platform!");
+                            hints.Add("你的平台上有超過 1 個厄運流轉！");
                             return;
                         }
                     }

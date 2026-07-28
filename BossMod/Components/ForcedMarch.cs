@@ -36,7 +36,7 @@ public class GenericForcedMarch(BossModule module, float activationLimit = float
             return;
         var last = movements[count - 1];
         if (last.from != last.to && DestinationUnsafe(slot, actor, last.to))
-            hints.Add("Aim for safe spot!");
+            hints.Add("朝安全點移動！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

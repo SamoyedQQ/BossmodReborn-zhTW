@@ -37,7 +37,7 @@ sealed class TwofoldTempestTetherAOE(BossModule module) : Components.InterceptTe
         }
         if (Tethers[0].Player == actor && vulnerability[slot])
         {
-            hints.Add("Pass tether!");
+            hints.Add("交接連線！");
         }
     }
 
@@ -206,7 +206,7 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
                 }
                 else if (vulnerability[slot])
                 {
-                    hints.Add("Avoid bait!");
+                    hints.Add("避開引導點！");
                     return;
                 }
                 playerPlatform = i;
@@ -230,7 +230,7 @@ sealed class TwofoldTempestRect(BossModule module) : Components.GenericBaitStack
             {
                 if (++countP == 2)
                 {
-                    hints.Add("More than 2 players on your platform!");
+                    hints.Add("你的平台上有超過 2 個人！");
                 }
             }
         }

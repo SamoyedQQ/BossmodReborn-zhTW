@@ -36,7 +36,7 @@ class Lightwave1(BossModule module) : LightwaveCommon(module)
             return;
 
         if (Waves.Any(w => WaveAOE.Check(actor.Position, w)))
-            hints.Add("GTFO from wave!");
+            hints.Add("快離開波浪！");
 
         var safe = NumCasts switch
         {
@@ -46,7 +46,7 @@ class Lightwave1(BossModule module) : LightwaveCommon(module)
             _ => true
         };
         if (!safe)
-            hints.Add("Hide behind crystal!");
+            hints.Add("躲到水晶後面！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

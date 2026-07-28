@@ -5,54 +5,54 @@ using Lumina.Excel.Sheets;
 
 namespace BossMod.Global.DeepDungeon;
 
-[ConfigDisplay(Name = "Auto-DeepDungeon (Experimental)", Parent = typeof(ModuleConfig))]
+[ConfigDisplay(Name = "自動深層迷宮（實驗性）", Parent = typeof(ModuleConfig))]
 public sealed class AutoDDConfig : ConfigNode
 {
     public enum ClearBehavior
     {
-        [PropertyDisplay("Do not auto target")]
+        [PropertyDisplay("不要自動選取目標")]
         None,
-        [PropertyDisplay("Stop when passage opens")]
+        [PropertyDisplay("通道開啟時停止")]
         Passage,
-        [PropertyDisplay("Target everything if not at level cap, otherwise stop when passage opens")]
+        [PropertyDisplay("尚未滿等就打所有東西，滿等後通道開啟即停止")]
         Leveling,
-        [PropertyDisplay("Target everything")]
+        [PropertyDisplay("打所有東西")]
         All,
     }
 
-    [PropertyDisplay("Enable module", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
+    [PropertyDisplay("啟用模組", tooltip: "WARNING: This feature is very experimental and most likely will contain bugs or unintended behavior.\nTo enable this feature in its current state, you must activate 'Work-in-Progress' maturity modules in the `Full Duty Automation` tab.")]
     public bool Enable = true;
-    [PropertyDisplay("Enable minimap")]
+    [PropertyDisplay("啟用小地圖")]
     public bool EnableMinimap = true;
-    [PropertyDisplay("Try to avoid traps", tooltip: "Avoid known trap locations sourced from PalacePal data. Does not need PalacePal installed since data is included in BMR. (Traps revealed by a Pomander of Sight will always be avoided regardless of this setting.)")]
+    [PropertyDisplay("盡量避開陷阱", tooltip: "Avoid known trap locations sourced from PalacePal data. Does not need PalacePal installed since data is included in BMR. (Traps revealed by a Pomander of Sight will always be avoided regardless of this setting.)")]
     public bool TrapHints = true;
-    [PropertyDisplay("Automatically navigate to Cairn of Passage")]
+    [PropertyDisplay("自動前往通行之碑")]
     public bool AutoPassage = true;
 
-    [PropertyDisplay("Automatic mob targeting behavior")]
+    [PropertyDisplay("自動選怪行為")]
     public ClearBehavior AutoClear = ClearBehavior.Leveling;
 
-    [PropertyDisplay("Disable DoTs on non-boss floors (only affects BMR autorotation)")]
+    [PropertyDisplay("非王層不上持續傷害（只影響 BMR 自動循環）")]
     public bool ForbidDOTs = false;
 
-    [PropertyDisplay("Max number of mobs to pull before pausing navigation (0 = do not navigate while in combat)")]
+    [PropertyDisplay("拉到幾隻怪就暫停自動移動（0 ＝戰鬥中不移動）")]
     [PropertySlider(0, 15)]
     public int MaxPull = 0;
-    [PropertyDisplay("Try to use terrain to LOS attacks")]
+    [PropertyDisplay("盡量利用地形卡視線擋攻擊")]
     public bool AutoLOS = false;
 
-    [PropertyDisplay("Automatically navigate to coffers")]
+    [PropertyDisplay("自動前往寶箱")]
     public bool AutoMoveTreasure = true;
-    [PropertyDisplay("Prioritize opening coffers over Cairn of Passage")]
+    [PropertyDisplay("優先開寶箱，其次才是通行之碑")]
     public bool OpenChestsFirst = false;
-    [PropertyDisplay("Open gold coffers")]
+    [PropertyDisplay("開啟金寶箱")]
     public bool GoldCoffer = true;
-    [PropertyDisplay("Open silver coffers")]
+    [PropertyDisplay("開啟銀寶箱")]
     public bool SilverCoffer = true;
-    [PropertyDisplay("Open bronze coffers")]
+    [PropertyDisplay("開啟銅寶箱")]
     public bool BronzeCoffer = true;
 
-    [PropertyDisplay("Reveal all rooms before proceeding to next floor")]
+    [PropertyDisplay("前往下一層前先探索完所有房間")]
     public bool FullClear = false;
 
     public BitMask AutoPoms;
@@ -63,8 +63,8 @@ public sealed class AutoDDConfig : ConfigNode
     {
         foreach (var _ in tree.Node("Automatic pomander usage"))
         {
-            ImGui.TextWrapped("Highlighted pomanders will be used when a gold chest contains one that you can't carry.");
-            ImGui.TextWrapped("This feature is disabled in parties.");
+            ImGui.TextWrapped("當金寶箱裡出現你已經帶不下的魔石時，會使用被標示的魔石。");
+            ImGui.TextWrapped("組隊時此功能會停用。");
 
             for (var i = 1; i < (int)PomanderID.Count; i++)
                 using (ImRaii.PushId($"pom{i}"))

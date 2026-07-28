@@ -35,7 +35,7 @@ sealed class LastSongHint(BossModule module) : BossComponent(module)
     {
         if (Casting)
         {
-            hints.Add("Use the cube to take cover!");
+            hints.Add("用方塊當掩護！");
         }
     }
 }
@@ -44,7 +44,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Same as first act, but the slimes will apply heavy to you.\nUse Loom to get out of line of sight as soon as Final Song gets casted.");
+        hints.Add("和第 1 幕一樣，但史萊姆會附加「加重」。\n一看到「終曲」開始詠唱，就用「浮空移動」脫離視線範圍。");
     }
 }
 

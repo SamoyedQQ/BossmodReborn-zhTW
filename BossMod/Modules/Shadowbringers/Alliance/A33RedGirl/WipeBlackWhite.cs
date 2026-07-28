@@ -122,7 +122,7 @@ sealed class WipeBlackWhite(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Wait in safe area!", !aoe.Check(actor.Position));
+            hints.Add("在安全區等待！", !aoe.Check(actor.Position));
         }
     }
 }

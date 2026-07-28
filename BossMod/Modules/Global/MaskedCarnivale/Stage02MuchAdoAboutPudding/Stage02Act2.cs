@@ -21,7 +21,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Gelato is weak to fire spells.\nFlan is weak to lightning spells.\nLicorice is weak to water spells.");
+        hints.Add("義式冰淇淋怕火系魔法。\n布丁怕雷系魔法。\n甘草糖怕水系魔法。");
     }
 }
 

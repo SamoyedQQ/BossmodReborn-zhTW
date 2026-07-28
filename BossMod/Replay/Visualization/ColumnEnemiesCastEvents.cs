@@ -34,7 +34,7 @@ public sealed class ColumnEnemiesCastEvents : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("Add new!"))
+        if (ImGui.Button("新增！"))
             AddColumn();
 
         var needRebuild = false;

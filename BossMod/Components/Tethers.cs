@@ -49,7 +49,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
         {
             if (!_tetheredPlayers[slot])
             {
-                hints.Add("Grab the tether!");
+                hints.Add("去接連線！");
                 return;
             }
             var party = Raid.WithoutSlot();
@@ -69,7 +69,7 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
                     var enemyPos = t.Enemy.Position;
                     if (Shape.Check(playerPos, centerAtTarget ? playerPos : enemyPos, centerAtTarget ? default : Angle.FromDirection(playerPos - enemyPos)))
                     {
-                        hints.Add("GTFO from raid!");
+                        hints.Add("快離開隊伍！");
                         return;
                     }
                 }
@@ -79,11 +79,11 @@ public class TankbusterTether(BossModule module, uint aid, uint tetherID, AOESha
         {
             if (_tetheredPlayers[slot])
             {
-                hints.Add("Hit by tankbuster");
+                hints.Add("被死刑打到");
             }
             if (_inAnyAOE[slot])
             {
-                hints.Add("GTFO from tankbuster!");
+                hints.Add("快離開死刑！");
             }
         }
     }
@@ -253,7 +253,7 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
             return;
         if (!_tetheredPlayers[slot])
         {
-            hints.Add("Grab the tether!");
+            hints.Add("去接連線！");
             return;
         }
         var party = Raid.WithoutSlot();
@@ -265,18 +265,18 @@ public class InterceptTetherAOE(BossModule module, uint aid, uint tetherID, floa
                 continue;
             if (p.Position.InCircle(actor.Position, Radius))
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
                 break;
             }
         }
 
         if (_tetheredPlayers[slot])
         {
-            hints.Add("Hit by baited AOE");
+            hints.Add("被引導的範圍打到");
         }
         if (_inAnyAOE[slot])
         {
-            hints.Add("GTFO from baited AOE!");
+            hints.Add("快離開被引導的範圍！");
         }
     }
 
@@ -646,7 +646,7 @@ StretchTetherDuo(module, minimumDistance, activationDelay, tetherID, tetherID, s
 
         if (needToKite && TetherOnActor.Contains((actor, TIDBad)))
         {
-            hints.Add("Kite the add!");
+            hints.Add("拉著小怪跑！");
         }
         else
         {

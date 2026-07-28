@@ -57,13 +57,13 @@ class MagitekFlamehookPyretic(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_pyretic[slot])
-            hints.Add("Pyretic on you! STOP everything!");
+            hints.Add("你中了熱病！完全不要動！");
     }
 
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (casting)
-            hints.Add("Applies Pyretic - STOP everything until it runs out!");
+            hints.Add("會附加「熱病」－在效果結束前完全不要動！");
     }
 }
 

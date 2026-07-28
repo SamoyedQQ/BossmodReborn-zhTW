@@ -135,9 +135,9 @@ sealed class Esuna(BossModule module) : BossComponent(module)
         var loashkanaL = Module.Enemies((uint)OID.LoashkanaTheLeal);
         var loashkana = loashkanaL.Count != 0 ? loashkanaL[0] : null;
         if (_affected.Contains(actor))
-            hints.Add("Use Esuna on yourself.");
+            hints.Add("對自己使用「康復」。");
         if (loashkana != null && _affected.Contains(loashkana))
-            hints.Add($"Use Esuna on {loashkana.Name}!");
+            hints.Add($"對 {loashkana.Name} 使用「康復」！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

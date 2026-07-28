@@ -16,13 +16,13 @@ class BrightenedFire(BossModule module) : Components.CastCounter(module, (uint)A
         var pos = PositionForOrder(_playerOrder[slot]);
         if (!actor.Position.InCircle(pos, 5))
         {
-            hints.Add($"Get to correct position {_playerOrder[slot]}!");
+            hints.Add($"跑到正確位置 {_playerOrder[slot]}！");
         }
 
         var numHitAdds = Module.Enemies((uint)OID.DarkenedFire).InRadius(actor.Position, _aoeRange).Count();
         if (numHitAdds < 2)
         {
-            hints.Add("Get closer to adds!");
+            hints.Add("靠近小怪！");
         }
     }
 

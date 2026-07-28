@@ -52,16 +52,16 @@ class WreathOfThorns4(BossModule module) : BossComponent(module)
         {
             if (_playerIcons[slot] == IconID.AkanthaiWater)
             {
-                hints.Add("Break tether!");
+                hints.Add("拉斷連線！");
                 if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _waterExplosionRange).Any())
                 {
-                    hints.Add("GTFO from others!");
+                    hints.Add("快離開其他人！");
                 }
             }
             else if (_playerIcons[slot] == IconID.AkanthaiDark)
             {
                 var soakedTower = _playerTetherSource.Zip(_playerIcons).Where(si => si.First != null && si.Second == IconID.AkanthaiWater).Select(si => si.First!).InRadius(actor.Position, P4S2.WreathTowerRadius).FirstOrDefault();
-                hints.Add("Soak the tower!", soakedTower == null);
+                hints.Add("踩塔！", soakedTower == null);
             }
         }
         else
@@ -71,11 +71,11 @@ class WreathOfThorns4(BossModule module) : BossComponent(module)
             {
                 if (nextAOE.Tether.Target == actor.InstanceID)
                 {
-                    hints.Add("Break tether!");
+                    hints.Add("拉斷連線！");
                 }
                 if (actor.Position.InCircle(nextAOE.Position, P4S2.WreathAOERadius))
                 {
-                    hints.Add("GTFO from AOE!");
+                    hints.Add("快離開範圍！");
                 }
             }
         }
@@ -86,7 +86,7 @@ class WreathOfThorns4(BossModule module) : BossComponent(module)
         if (_darkOrder != null && _activeTethers > 0)
         {
             var skip = 4 - Math.Min(_activeTethers, 4);
-            hints.Add($"Dark order: {string.Join(" -> ", _darkOrder.Skip(skip).Select(src => WorldState.Actors.Find(src.Tether.Target)?.Name ?? "???"))}");
+            hints.Add($"暗屬性順序：{string.Join(" -> ", _darkOrder.Skip(skip).Select(src => WorldState.Actors.Find(src.Tether.Target)?.Name ?? "???"))}");
         }
     }
 

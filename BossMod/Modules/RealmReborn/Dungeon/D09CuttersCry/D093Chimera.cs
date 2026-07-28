@@ -95,7 +95,7 @@ sealed class Cacophony(BossModule module) : Components.GenericAOEs(module)
     {
         if (slot == target)
         {
-            hints.Add("Kite the orb!");
+            hints.Add("拉著球跑！");
         }
     }
 }

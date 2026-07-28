@@ -74,13 +74,13 @@ sealed class AddInterruptHint(BossModule module) : BossComponent(module)
     {
         if (castersDonut.Count != 0)
         {
-            hints.Add("Interrupt donut caster!");
+            hints.Add("打斷中空圓詠唱者！");
             return;
         }
 
         if (castersCross.Count != 0)
         {
-            hints.Add("Interrupt cross caster!");
+            hints.Add("打斷十字詠唱者！");
         }
     }
 }

@@ -12,7 +12,7 @@ sealed class P5DeathOfTheHeavensDooms(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Dooms[slot])
-            hints.Add("Doom", false);
+            hints.Add("死宣", false);
     }
 
     // note: we could also use status, but it appears slightly later
@@ -69,18 +69,18 @@ sealed class P5DeathOfTheHeavensHeavensflame(BossModule module) : Components.Gen
             return;
 
         if (!KnockbackDone && IsImmune(slot, WorldState.CurrentTime))
-            hints.Add("Cancel knockback immunity!");
+            hints.Add("取消防擊退！");
 
         var actorAdjPos = _playerAdjustedPositions[slot];
         if (!Arena.InBounds(actorAdjPos))
-            hints.Add("About to be knocked into wall!");
+            hints.Add("快被擊退撞牆了！");
 
         if (Raid.WithSlot(false, true, true).Exclude(actor).WhereSlot(s => _playerAdjustedPositions[s].InCircle(actorAdjPos, _aoeRadius)).Any())
-            hints.Add("Spread!");
+            hints.Add("散開！");
 
         var partner = FindTetheredPartner(slot);
         if (partner >= 0 && _playerAdjustedPositions[partner].InCircle(actorAdjPos, _tetherBreakDistance))
-            hints.Add("Aim to break tether!");
+            hints.Add("對準以拉斷連線！");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

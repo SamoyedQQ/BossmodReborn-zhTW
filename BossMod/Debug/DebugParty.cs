@@ -13,16 +13,16 @@ sealed class DebugParty
         // also content ID for all alliance members always seems to be 0; this isn't a huge deal, since alliance members are always in the same zone and thus have valid object IDs
         var gm = GroupManager.Instance()->GetGroup(secondary);
         var ui = UIState.Instance();
-        ImGui.TextUnformatted($"Num members: {gm->MemberCount}, alliance={(!gm->IsAlliance ? "no" : gm->IsSmallGroupAlliance ? "small-group" : "yes")}, has-helpers={ui->Buddy.DutyHelperInfo.HasHelpers}");
+        ImGui.TextUnformatted($"成員數：{gm->MemberCount}，團隊={(!gm->IsAlliance ? "no" : gm->IsSmallGroupAlliance ? "small-group" : "yes")}，有支援者={ui->Buddy.DutyHelperInfo.HasHelpers}");
 
         ImGui.BeginTable("party-custom", 7, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Index");
+        ImGui.TableSetupColumn("索引");
         ImGui.TableSetupColumn("ContentId");
         ImGui.TableSetupColumn("EntityId");
-        ImGui.TableSetupColumn("Name");
-        ImGui.TableSetupColumn("Zone");
-        ImGui.TableSetupColumn("World");
-        ImGui.TableSetupColumn("Position");
+        ImGui.TableSetupColumn("名稱");
+        ImGui.TableSetupColumn("地區");
+        ImGui.TableSetupColumn("世界");
+        ImGui.TableSetupColumn("座標");
         ImGui.TableHeadersRow();
         for (var i = 0; i < gm->MemberCount; ++i)
             DrawPartyMember($"P{i}", ref gm->PartyMembers[i]);

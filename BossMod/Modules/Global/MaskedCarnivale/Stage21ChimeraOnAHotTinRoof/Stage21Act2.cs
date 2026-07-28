@@ -51,7 +51,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Interrupt The Rams Keeper with Flying Sardine. You can start the\nFinal Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting).\nThe boss will sometimes spawn an Arena Imp during the fight.");
+        hints.Add("用「飛翔沙丁魚」打斷「白羊守護者」。王剩約 50% 血時\n可以開始自爆連段（「弱化」→「厲齒」→「月笛」→「終極針」）。\n戰鬥中王有時會召喚競技場小惡魔。");
     }
 }
 
@@ -67,7 +67,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
             {
                 if (!imps[i].IsDead)
                 {
-                    hints.Add("The imps are weak to fire spells and strong against ice.\nInterrupt Void Blizzard with Flying Sardine.");
+                    hints.Add("小惡魔怕火系魔法、抗冰系。\n用「飛翔沙丁魚」打斷「虛無冰結」。");
                     return;
                 }
             }

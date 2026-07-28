@@ -17,7 +17,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_initialRoles[slot] != PlayerRole.None && NumCasts < 16)
-            hints.Add($"Next role: {RoleForNextTowers(slot)}", false);
+            hints.Add($"下一輪職能：{RoleForNextTowers(slot)}", false);
 
         if (Towers.Count == 4)
         {
@@ -26,30 +26,30 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             {
                 case PlayerRole.Defamation:
                     if (party.InRadiusExcluding(actor, 20f).WhereSlot(s => RoleForNextTowers(s) != PlayerRole.LocalTether).Any())
-                        hints.Add("GTFO from others!");
+                        hints.Add("快離開其他人！");
                     break;
                 case PlayerRole.RemoteTether:
                     if (party.InRadiusExcluding(actor, 20f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.Defamation).Any())
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("快離開厄運流轉！");
                     if (party.InRadiusExcluding(actor, 5f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.Stack).Count() != 1)
-                        hints.Add("Stay near one stack!");
+                        hints.Add("待在其中一個集合點附近！");
                     break;
                 case PlayerRole.Stack:
                     if (party.InRadiusExcluding(actor, 20f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.Defamation).Any())
-                        hints.Add("GTFO from defamation!");
+                        hints.Add("快離開厄運流轉！");
                     if (party.InRadiusExcluding(actor, 5f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.RemoteTether).Count() != 1)
-                        hints.Add("Stay near one tether!");
+                        hints.Add("待在其中一條連線附近！");
                     break;
                 case PlayerRole.LocalTether:
                     if (NumCasts < 12)
                     {
                         if (party.InRadiusExcluding(actor, 20f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.Defamation).Count() != 1)
-                            hints.Add("Stay inside one defamation!");
+                            hints.Add("只待在一個厄運流轉裡！");
                     }
                     else
                     {
                         if (party.InRadiusExcluding(actor, 20f).WhereSlot(s => RoleForNextTowers(s) == PlayerRole.Defamation).Any())
-                            hints.Add("GTFO from defamation!");
+                            hints.Add("快離開厄運流轉！");
                         // TODO: they don't have to share the stack, right?
                     }
                     break;
@@ -60,13 +60,13 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
             if (PendingRot(slot))
             {
                 if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, 5).Any())
-                    hints.Add("GTFO from raid!");
+                    hints.Add("快離開隊伍！");
             }
             else
             {
                 // TODO: hint to grab rot?..
                 if (Raid.WithSlot(true, true, true).WhereSlot(PendingRot).InRadius(actor.Position, 5).Any())
-                    hints.Add("GTFO from rots!");
+                    hints.Add("快離開腐蝕！");
             }
         }
 
@@ -76,7 +76,7 @@ sealed class P3HelloWorld(BossModule module) : Components.GenericTowers(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_defamationTowerColor != TowerColor.None && NumCasts < 16)
-            hints.Add($"Defamation color: {_defamationTowerColor}");
+            hints.Add($"厄運流轉顏色：{_defamationTowerColor}");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

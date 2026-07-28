@@ -52,6 +52,6 @@ sealed class TasteOfBloodAndDuelOrDie(BossModule module) : Components.GenericAOE
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Duelers.Count > 0)
-            hints.Add($"Get hit by {Duelers.Count} Duel or Die Taste Of Blood");
+            hints.Add($"去吃 {Duelers.Count} 次決鬥，否則會被「血之味」秒殺");
     }
 }

@@ -21,7 +21,7 @@ class DarkAndLight(BossModule module) : BossComponent(module)
     {
         var state = _states[slot];
         if (state.Tether != TetherType.None)
-            hints.Add($"{state.Tether} tether", state.TetherBad);
+            hints.Add($"{state.Tether} 連線", state.TetherBad);
     }
 
     public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)

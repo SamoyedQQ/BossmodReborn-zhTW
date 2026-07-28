@@ -37,12 +37,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"This act is act 1+2 combined with tentacles on top.\nThe Final Sting combo (Off-guard->Bristle->Moonflute->Final Sting) makes\nthis act including the achievement much easier. {Module.PrimaryActor.Name} is weak to fire.");
+        hints.Add($"這一幕等於第 1 幕加第 2 幕，再多加觸手。\n自爆連段（「弱化」→「厲齒」→「月笛」→「終極針」）能讓這一幕\n（含成就）輕鬆很多。{Module.PrimaryActor.Name} 怕火。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirement for achievement: Don't kill any tentacles in this act", false);
+        hints.Add("成就條件：這一幕不要打掉任何觸手", false);
     }
 }
 

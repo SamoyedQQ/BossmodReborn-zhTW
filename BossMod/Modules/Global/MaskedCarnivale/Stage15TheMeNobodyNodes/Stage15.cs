@@ -70,7 +70,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("For this stage Flying Sardine and Acorn Bomb are highly recommended.\nUse Flying Sardine to interrupt High Voltage.\nUse Acorn Bomb to put Shabtis to sleep until their buff runs out.");
+        hints.Add("這一關強烈建議帶「飛翔沙丁魚」與「橡果炸彈」。\n用「飛翔沙丁魚」打斷「高壓電」。\n用「橡果炸彈」讓夏勃提睡到增益結束。");
     }
 }
 

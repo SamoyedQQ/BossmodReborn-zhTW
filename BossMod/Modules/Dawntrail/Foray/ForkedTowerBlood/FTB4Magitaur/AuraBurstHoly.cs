@@ -39,7 +39,7 @@ sealed class AuraBurstHoly(BossModule module) : BossComponent(module)
                 var c = conduits[i];
                 if (c.HPMP.CurHP > 1u)
                 {
-                    hints.Add($"Destroy the {c.Name}s, tanks infront!");
+                    hints.Add($"打掉 {c.Name}，坦克站前面！");
                     return;
                 }
             }
@@ -108,11 +108,11 @@ sealed class ArcaneReaction(BossModule module) : Components.GenericBaitAway(modu
             var isPhantomBerserker = actor.FindStatus((uint)Data.PhantomSID.PhantomBerserker) != null;
             if (!isPhantomBerserker && bait.Target == actor)
             {
-                hints.Add($"GTFO from {conduit!.Name}!");
+                hints.Add($"快離開 {conduit!.Name}！");
             }
             else if (isPhantomBerserker && bait.Target != actor && bait.Target.FindStatus((uint)Data.PhantomSID.PhantomBerserker) == null)
             {
-                hints.Add($"Get closer to {conduit!.Name}!!");
+                hints.Add($"靠近 {conduit!.Name}！");
             }
         }
     }
@@ -262,7 +262,7 @@ sealed class ArcaneRecoil(BossModule module) : BossComponent(module)
                 }
             }
 
-            hints.Add($"Bait a {conduits[0].Name}", !isTarget && anyNonTank);
+            hints.Add($"引導一個 {conduits[0].Name}", !isTarget && anyNonTank);
         }
         else
         {
@@ -270,7 +270,7 @@ sealed class ArcaneRecoil(BossModule module) : BossComponent(module)
             {
                 if (targets[i] == actor)
                 {
-                    hints.Add("GTFO from conduit!");
+                    hints.Add("快離開導管！");
                 }
             }
         }

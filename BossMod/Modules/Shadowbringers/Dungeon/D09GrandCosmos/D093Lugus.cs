@@ -113,7 +113,7 @@ class MortalFlame(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (burning[slot])
-            hints.Add("Pass flames debuff to furniture!");
+            hints.Add("把火焰減益交給家具！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)
@@ -199,7 +199,7 @@ class BlackFlame(BossModule module) : Components.GenericBaitAway(module, centerA
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away, avoid intersecting furniture hitboxes!");
+            hints.Add("引導到遠處，別跟家具判定重疊！");
         }
     }
 }
@@ -336,7 +336,7 @@ class FiresIreBait(BossModule module) : Components.GenericBaitAway(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (IsBaitTarget(actor))
-            hints.Add("Bait away, avoid intersecting furniture hitboxes!");
+            hints.Add("引導到遠處，別跟家具判定重疊！");
     }
 }
 

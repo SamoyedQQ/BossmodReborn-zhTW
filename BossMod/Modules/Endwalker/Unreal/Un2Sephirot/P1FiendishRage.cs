@@ -15,12 +15,12 @@ class P1FiendishRage(BossModule module) : Components.CastCounter(module, (uint)A
             {
                 if (numClips > 0)
                 {
-                    hints.Add("GTFO from marked players!");
+                    hints.Add("快離開被標記的玩家！");
                 }
             }
             else if (numClips != 1)
             {
-                hints.Add("Stack with single group!");
+                hints.Add("只和一個組別集合！");
             }
         }
     }

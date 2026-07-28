@@ -67,13 +67,13 @@ sealed class LamentOfTheCloseDistant(BossModule module) : BossComponent(module)
             switch (actor.Role)
             {
                 case Role.Tank:
-                    hints.Add("Preposition on platform 3 (NW)!");
+                    hints.Add("先站到 3 號平台（西北）！");
                     break;
                 case Role.Healer:
-                    hints.Add("Preposition on platform 1 (S)!");
+                    hints.Add("先站到 1 號平台（南）！");
                     break;
                 default:
-                    hints.Add("Preposition on platform 5 (E)!");
+                    hints.Add("先站到 5 號平台（東）！");
                     break;
             }
         }

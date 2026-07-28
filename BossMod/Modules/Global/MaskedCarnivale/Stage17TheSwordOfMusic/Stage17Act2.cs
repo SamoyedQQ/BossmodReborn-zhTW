@@ -60,7 +60,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var clawL = clawsL[i];
                 if (!clawL.IsDead)
                 {
-                    hints.Add($"{clawL.Name} counters magical damage!");
+                    hints.Add($"{clawL.Name} 會反擊魔法傷害！");
                     break;
                 }
             }
@@ -74,7 +74,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var clawR = clawsR[i];
                 if (!clawR.IsDead)
                 {
-                    hints.Add($"{clawR.Name} counters physical damage!");
+                    hints.Add($"{clawR.Name} 會反擊物理傷害！");
                     return;
                 }
             }
@@ -86,7 +86,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak to lightning spells.\nDuring the fight he will spawn one of each claws as known from act 1.\nIf available use the Ram's Voice + Ultravibration combo for instant kill.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕雷系魔法。\n戰鬥中他會各召喚一隻第 1 幕出現過的爪子。\n有的話可以用「白羊之聲」＋「超振動」連段直接秒殺。");
     }
 }
 

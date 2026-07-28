@@ -24,7 +24,7 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (warmClose != null)
-            hints.Add($"Proximity tankbusters");
+            hints.Add($"距離衰減死刑");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -39,12 +39,12 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
         {
             if (actor == closest)
             {
-                hints.Add("Move further away from boss!");
+                hints.Add("離王遠一點！");
                 return;
             }
             if (actor == furthest)
             {
-                hints.Add("Move closer to boss!");
+                hints.Add("靠近王！");
                 return;
             }
             return;
@@ -52,7 +52,7 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
 
         if (!warmPlayers.Any() && !coolPlayers.Any())
         {
-            hints.Add("Bait close or far!", actor != closest && actor != furthest);
+            hints.Add("引導到近處或遠處！", actor != closest && actor != furthest);
             return;
         }
 
@@ -74,7 +74,7 @@ sealed class ColorRiot(BossModule module) : Components.GenericBaitAway(module, d
         }
         else
         {
-            hints.Add("Go opposite distance of co-tank!");
+            hints.Add("跑到與另一位坦克相反的距離！");
         }
     }
 

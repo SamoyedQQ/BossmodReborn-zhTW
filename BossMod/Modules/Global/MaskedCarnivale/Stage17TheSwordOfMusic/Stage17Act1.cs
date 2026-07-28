@@ -21,14 +21,14 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (!Module.PrimaryActor.IsDead)
-            hints.Add($"{Module.PrimaryActor.Name} counters magical damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 會反擊魔法傷害！");
         var rightClaws = Module.Enemies((uint)OID.RightClaw);
         var count = rightClaws.Count;
         if (count == 0)
             return;
         var claw = rightClaws[0];
         if (!claw.IsDead)
-            hints.Add($"{claw.Name} counters physical damage!");
+            hints.Add($"{claw.Name} 會反擊物理傷害！");
     }
 }
 
@@ -36,7 +36,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} counters magical attacks, the {Module.Enemies((uint)OID.RightClaw)[0].Name} counters physical\nattacks. If you have healing spells you can just tank the counter damage\nand kill them however you like anyway. All opponents in this stage are\nweak to lightning.\nThe Ram's Voice and Ultravibration combo can be used in Act 2.");
+        hints.Add($"{Module.PrimaryActor.Name} 會反擊魔法攻擊，{Module.Enemies((uint)OID.RightClaw)[0].Name} 會反擊物理攻擊。\n如果你有治療魔法，其實可以直接硬吃反擊傷害，怎麼打都行。\n這一關的所有敵人都怕雷。\n第 2 幕可以使用「白羊之聲」＋「超振動」連段。");
     }
 }
 

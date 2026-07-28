@@ -280,7 +280,7 @@ public class CastWeakpoint(BossModule module, uint aid, AOEShape shape, uint sta
         {
             if (!HitByEye(ref actor, eyes[i]))
             {
-                hints.Add("Face open weakpoint to eye!");
+                hints.Add("把露出的弱點對著眼睛！");
                 return;
             }
         }

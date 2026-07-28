@@ -125,7 +125,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Heavy) != null || actor.FindStatus((uint)SID.Frostbite) != null)
         {
-            hints.Add($"Cleanse debuffs!");
+            hints.Add($"解掉減益！");
         }
     }
 }

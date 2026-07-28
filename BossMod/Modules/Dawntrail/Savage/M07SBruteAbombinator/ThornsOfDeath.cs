@@ -28,11 +28,11 @@ sealed class ThornsOfDeath(BossModule module) : BossComponent(module)
 
         if (actor.Role != Role.Tank)
         {
-            hints.Add("Stay close to tethered wall!");
+            hints.Add("靠近被連線的牆！");
         }
         else
         {
-            hints.Add("Stay close to tethered wall or pass aggro to co-tank if needed!");
+            hints.Add("靠近被連線的牆，必要時把仇恨交給另一位坦克！");
         }
     }
 

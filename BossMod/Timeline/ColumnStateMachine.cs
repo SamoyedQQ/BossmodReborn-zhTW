@@ -6,13 +6,13 @@ public abstract class ColumnStateMachine(Timeline timeline, StateMachineTree tre
 {
     public enum NodeTextDisplay
     {
-        [PropertyDisplay("No text")]
+        [PropertyDisplay("沒有文字")]
         None,
 
-        [PropertyDisplay("ID only")]
+        [PropertyDisplay("僅 ID")]
         ID,
 
-        [PropertyDisplay("ID and name")]
+        [PropertyDisplay("ID 與名稱")]
         IDName,
     }
 

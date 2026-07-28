@@ -71,7 +71,7 @@ sealed class Heatstroke(BossModule module) : Components.StayMove(module, 3f)
         if (_heatstroke[slot])
         {
             var remaining = (PlayerStates[slot].Activation - WorldState.CurrentTime).TotalSeconds;
-            hints.Add($"Heatstroke on you in {remaining:f1}s. (Pyretic!)", remaining < 3d);
+            hints.Add($"{remaining:f1} 秒後你會中暑。（熱病！）", remaining < 3d);
         }
     }
 }
@@ -106,7 +106,7 @@ sealed class ColdSweats(BossModule module) : Components.StayMove(module, 3)
         if (_coldsweats[slot])
         {
             var remaining = (PlayerStates[slot].Activation - WorldState.CurrentTime).TotalSeconds;
-            hints.Add($"Cold Sweats on you in {remaining:f1}s. (Freezing!)", remaining < 3d);
+            hints.Add($"{remaining:f1} 秒後你會冒冷汗。（冰凍！）", remaining < 3d);
         }
     }
 }

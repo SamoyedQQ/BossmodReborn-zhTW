@@ -71,7 +71,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("For this stage the spell Flying Sardine to interrupt the Progenitrix in Act 2\nis highly recommended. Hit the Cherry Bomb from a safe distance\nwith anything but fire damage to set of a chain reaction to win this act.");
+        hints.Add("這一關強烈建議帶「飛翔沙丁魚」，用來在第 2 幕打斷母體。\n從安全距離用火屬性以外的任何攻擊打櫻桃炸彈，\n引發連鎖反應就能過關。");
     }
 }
 
@@ -79,7 +79,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Hit the Cherry Bomb from a safe distance to win this act.");
+        hints.Add("從安全距離打櫻桃炸彈就能過這一幕。");
     }
 }
 

@@ -25,7 +25,7 @@ internal sealed class DTRProvider : IDisposable
         _ai = ai;
 
         _autorotationEntry.OnClick = _ => _wantOpenPopup = true;
-        _aiEntry.Tooltip = "Left Click => Toggle Enabled";
+        _aiEntry.Tooltip = "左鍵 => 啟用／停用";
 
         _aiEntry.OnClick = _ =>
         {

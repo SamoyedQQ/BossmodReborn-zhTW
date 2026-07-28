@@ -31,7 +31,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} will use Ecliptic Meteor.\nUse Diamondback to survive it.\nYou can start the Final Sting combination at about 40% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"{Module.PrimaryActor.Name} 會使用「黃道隕石」。\n用「鑽石背」硬吃。\n剩約 40% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 

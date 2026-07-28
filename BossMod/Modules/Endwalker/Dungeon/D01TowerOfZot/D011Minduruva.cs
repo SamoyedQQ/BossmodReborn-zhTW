@@ -72,7 +72,7 @@ sealed class Dhrupad(BossModule module) : BossComponent(module)
     {
         if (active)
         {
-            hints.Add("3 single target hits + DoTs");
+            hints.Add("3 次單體攻擊＋持續傷害");
         }
     }
 }

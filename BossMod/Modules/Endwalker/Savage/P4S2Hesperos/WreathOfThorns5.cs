@@ -14,23 +14,23 @@ class WreathOfThorns5(BossModule module) : BossComponent(module)
         var order = _playersOrder.IndexOf(actor.InstanceID);
         if (order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"順序：{order + 1}", false);
 
             if (order >= _castsDone && order < _towersOrder.Count)
             {
-                hints.Add("Soak tower!", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
+                hints.Add("踩塔！", !actor.Position.InCircle(_towersOrder[order].Position, P4S2.WreathTowerRadius));
             }
         }
 
         if (_playersOrder.Count < 8)
         {
-            hints.Add("Spread!", Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _impulseAOERadius).Any());
+            hints.Add("散開！", Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _impulseAOERadius).Any());
         }
     }
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Order: {string.Join(" -> ", _playersOrder.Skip(_castsDone).Select(id => WorldState.Actors.Find(id)?.Name ?? "???"))}");
+        hints.Add($"順序：{string.Join(" -> ", _playersOrder.Skip(_castsDone).Select(id => WorldState.Actors.Find(id)?.Name ?? "???"))}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

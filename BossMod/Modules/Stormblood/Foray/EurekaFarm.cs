@@ -13,18 +13,18 @@ public sealed class NMAttribute(uint nameID, uint prepNameID, uint fateID = 0) :
     public string Label => $"{ModuleViewer.BNpcName(nameID)} ({ModuleViewer.BNpcName(prepNameID)})";
 }
 
-[ConfigDisplay(Name = "Eureka", Parent = typeof(StormbloodConfig))]
+[ConfigDisplay(Name = "禁地優雷卡", Parent = typeof(StormbloodConfig))]
 public class EurekaConfig : ConfigNode
 {
-    [PropertyDisplay("Max range to look for new mobs to pull")]
+    [PropertyDisplay("搜尋可拉怪的最大範圍")]
     [PropertySlider(20, 100, Speed = 0.1f)]
     public float MaxPullDistance = 30f;
 
-    [PropertyDisplay("Max number of mobs to pull at once (0 for no limit)")]
+    [PropertyDisplay("一次最多拉幾隻怪（0 表示不限）")]
     [PropertySlider(0, 30, Speed = 0.1f)]
     public int MaxPullCount = 10;
 
-    [PropertyDisplay("Show auto farm window")]
+    [PropertyDisplay("顯示自動刷怪視窗")]
     public bool ShowAutoFarmWindow = false;
 
     public bool AssistMode;
@@ -139,10 +139,10 @@ public abstract class EurekaZone<NM> : ZoneModule where NM : struct, Enum
         var modified = false;
 
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragFloat("Max distance to look for new mobs", ref globalConfig.MaxPullDistance, 1, 20, 80);
+        modified |= ImGui.DragFloat("搜尋新怪的最大距離", ref globalConfig.MaxPullDistance, 1, 20, 80);
         ImGui.SetNextItemWidth(200);
-        modified |= ImGui.DragInt("Max mobs to pull (set to 0 for no limit)", ref globalConfig.MaxPullCount, 1, 0, 30);
-        modified |= ImGui.Checkbox("Assist mode (only attack mobs that are already in combat)", ref globalConfig.AssistMode);
+        modified |= ImGui.DragInt("最多同時拉幾隻怪（設為 0 表示不限）", ref globalConfig.MaxPullCount, 1, 0, 30);
+        modified |= ImGui.Checkbox("協助模式（只攻擊已進入戰鬥的怪）", ref globalConfig.AssistMode);
 
         if (modified)
             globalConfig.Modified.Fire();

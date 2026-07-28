@@ -65,11 +65,11 @@ class Shackles(BossModule module) : BossComponent(module)
     {
         if (_blueTetherMatrix[slot].Any() && _redTetherMatrix[slot].Any())
         {
-            hints.Add("Target of two tethers!");
+            hints.Add("同時是兩條連線的目標！");
         }
         if (_blueExplosionMatrix[slot].Any() || _redExplosionMatrix[slot].Any())
         {
-            hints.Add("GTFO from explosion!");
+            hints.Add("快離開爆炸！");
         }
     }
 

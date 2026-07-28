@@ -33,7 +33,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"In this act {Module.PrimaryActor.Name} will reflect all magic attacks.\nHe will also spawn adds that need to be dealed with swiftly\nsince they will spam raidwides. The adds are immune against magic\nand fire attacks.");
+        hints.Add($"這一幕 {Module.PrimaryActor.Name} 會反彈所有魔法攻擊。\n他也會召喚小怪，必須盡快處理，否則牠們會不斷放全體攻擊。\n這些小怪免疫魔法與火屬性攻擊。");
     }
 }
 
@@ -50,14 +50,14 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var angon = angons[i];
                 if (!angon.IsDead)
                 {
-                    hints.Add($"Kill {angon.Name}! Use physical attacks except fire aspected.");
+                    hints.Add($"打掉 {angon.Name}！使用火屬性以外的物理攻擊。");
                     break;
                 }
             }
         }
         if (Module.PrimaryActor.FindStatus((uint)SID.RepellingSpray) != null)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 會反彈所有魔法傷害！");
         }
     }
 
@@ -65,7 +65,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Doom) != null)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("你中了死宣！用「金蟬脫殼」解掉，或趕快結束這一幕。");
         }
     }
 }

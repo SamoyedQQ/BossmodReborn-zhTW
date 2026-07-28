@@ -218,11 +218,11 @@ sealed class MoltKB(BossModule module) : Components.GenericKnockback(module)
             ref var kb = ref _kb[0];
             if (aoe.Activation > kb.Activation)
             {
-                hints.Add("Order: Knockback -> AOE");
+                hints.Add("順序：擊退 → 範圍");
             }
             else
             {
-                hints.Add("Order: AOE -> Knockback");
+                hints.Add("順序：範圍 → 擊退");
             }
         }
     }

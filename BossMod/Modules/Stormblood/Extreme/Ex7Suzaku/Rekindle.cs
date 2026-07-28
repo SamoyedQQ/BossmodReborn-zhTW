@@ -43,11 +43,11 @@ sealed class RekindleP1(BossModule module) : Rekindle(module)
         {
             if (feathers.Count == 0)
             {
-                hints.Add("Avoid intersecting bird hitboxes!");
+                hints.Add("不要與鳥的判定重疊！");
             }
             else
             {
-                hints.Add("Intersect the hitbox of a bird and pull it out of AOEs!");
+                hints.Add("碰到鳥的判定範圍把牠拉出範圍攻擊！");
             }
         }
     }

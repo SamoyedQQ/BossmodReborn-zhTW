@@ -6,8 +6,8 @@ public sealed class DemoModule : BossModule
     {
         public override void AddHints(int slot, Actor actor, TextHints hints)
         {
-            hints.Add("Hint", false);
-            hints.Add("Risk");
+            hints.Add("提示", false);
+            hints.Add("風險");
         }
 
         public override void AddMovementHints(int slot, Actor actor, MovementHints movementHints)
@@ -17,7 +17,7 @@ public sealed class DemoModule : BossModule
 
         public override void AddGlobalHints(GlobalHints hints)
         {
-            hints.Add("Global");
+            hints.Add("全域");
         }
 
         public override void DrawArenaBackground(int pcSlot, Actor pc)

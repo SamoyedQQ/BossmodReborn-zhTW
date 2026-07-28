@@ -49,23 +49,23 @@ sealed class HyperdimensionalSlash(BossModule module) : BossComponent(module)
         {
             // make sure actor's tear placement is good
             if (_riskyTears[tearIndex])
-                hints.Add("Aim away from other tears!");
+                hints.Add("對準遠離其他裂縫的方向！");
             if (actor.Position.InCircle(_tears[tearIndex].Pos, _linkRadius))
-                hints.Add("Stay closer to center!");
+                hints.Add("靠近中央一點！");
         }
 
         // make sure actor is not clipped by any lasers
         var otherLasers = _laserTargets;
         otherLasers.Clear(slot);
         if (Raid.WithSlot(false, true, true).IncludedInMask(otherLasers).WhereActor(target => _aoeLaser.Check(actor.Position, Arena.Center, Angle.FromDirection(target.Position - Arena.Center))).Any())
-            hints.Add("GTFO from laser aoe!");
+            hints.Add("快離開雷射範圍！");
 
         // make sure actor is either not hit by cone (if is target of a laser) or is hit by a cone (otherwise)
         var hitByCone = _aoeCone.Check(actor.Position, Arena.Center, _coneDir);
         if (tearIndex >= 0 && hitByCone)
-            hints.Add("GTFO from cone aoe!");
+            hints.Add("快離開扇形範圍！");
         else if (tearIndex < 0 && !hitByCone)
-            hints.Add("Stack with others!");
+            hints.Add("和其他人集合！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

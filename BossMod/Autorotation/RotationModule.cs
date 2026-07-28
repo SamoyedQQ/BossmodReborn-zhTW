@@ -4,19 +4,19 @@ namespace BossMod.Autorotation;
 
 public enum RotationModuleQuality
 {
-    [PropertyDisplay("Work-in-progress - expect it to break a lot (or just be straight broken)")]
+    [PropertyDisplay("開發中－預期會常常出問題（或根本就是壞的）")]
     WIP,
 
-    [PropertyDisplay("Basic - expect the standard rotation to work, but not much more - suitable for leveling or casual content, expect green/blue logs")]
+    [PropertyDisplay("基礎－標準循環可以跑，但也就這樣了；適合練等或休閒內容，戰鬥記錄大概綠／藍")]
     Basic,
 
-    [PropertyDisplay("OK - expect to execute reasonable actions in most circumstances, recover from deaths, have basic planning support - suitable for savages, expect blue/purple logs")]
+    [PropertyDisplay("普通－大多數情況會打出合理的技能、死亡後能回復、有基本的規劃支援；適合零式，戰鬥記錄大概藍／紫")]
     Ok,
 
-    [PropertyDisplay("Good - expect to execute optimal actions in most cases, and planner should cover the remaining situations - suitable for all content, expect purple/orange logs")]
+    [PropertyDisplay("良好－大多數情況會打出最佳技能，其餘狀況交給規劃器處理；適合所有內容，戰鬥記錄大概紫／橘")]
     Good,
 
-    [PropertyDisplay("Excellent - expect to be able to get orange/pink logs consistently if you utilize planner correctly")]
+    [PropertyDisplay("優秀－只要規劃器用得好，可以穩定打出橘／粉的戰鬥記錄")]
     Excellent,
 
     Count
@@ -24,13 +24,13 @@ public enum RotationModuleQuality
 
 public enum RotationModuleOrder
 {
-    [PropertyDisplay("[1] High-level strategy module. Responsible for targeting and enemy prioritization.")]
+    [PropertyDisplay("[1] 高層策略模組，負責選取目標與敵人優先度。")]
     HighLevel = 1,
 
-    [PropertyDisplay("[2] Standard rotation/utility module. Responsible for deciding which actions to use and setting up goal zones.")]
+    [PropertyDisplay("[2] 標準循環／輔助模組，負責決定要用哪些技能並設定目標區域。")]
     Actions = 2,
 
-    [PropertyDisplay("[3] Movement module. Responsible for pathfinding and executing movement.")]
+    [PropertyDisplay("[3] 移動模組，負責尋路與執行移動。")]
     Movement = 3,
 }
 

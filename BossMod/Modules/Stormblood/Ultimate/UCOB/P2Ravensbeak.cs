@@ -12,9 +12,9 @@ class P2Ravensbeak(BossModule module) : BossComponent(module)
             return;
 
         if (actor.InstanceID == _targetId)
-            hints.Add("Pass aggro!");
+            hints.Add("交接仇恨！");
         else if (actor.Role == Role.Tank)
-            hints.Add("Taunt!");
+            hints.Add("嘲諷！");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)

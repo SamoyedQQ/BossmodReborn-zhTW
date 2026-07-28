@@ -53,7 +53,7 @@ public class StackTogether(BossModule module, uint iconId, float activationDelay
         }
 
         if (actorFound)
-            hints.Add("Stack with other targets!", !foundTarget);
+            hints.Add("和其他被點名的人集合！", !foundTarget);
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

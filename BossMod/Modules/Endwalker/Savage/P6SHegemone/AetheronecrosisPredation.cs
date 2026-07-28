@@ -14,7 +14,7 @@ class AetheronecrosisPredation(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_orders[slot] > 0)
-            hints.Add($"Order: {_orders[slot]}, side: {(_vulnSnake[slot] ? "wing" : _vulnWing[slot] ? "snake" : "???")}", false);
+            hints.Add($"順序：{_orders[slot]}，側邊：{(_vulnSnake[slot] ? "wing" : _vulnWing[slot] ? "snake" : "???")}", false);
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

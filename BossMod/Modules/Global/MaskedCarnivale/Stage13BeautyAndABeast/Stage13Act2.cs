@@ -39,7 +39,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast various AOEs and summons adds.\nInterrupt the adds with Flying Sardine and kill them fast.\nIf the add is still alive during the next Black Sabbath, you will be wiped.");
+        hints.Add($"{Module.PrimaryActor.Name} 會施放各種範圍攻擊並召喚小怪。\n用「飛翔沙丁魚」打斷小怪並快點打掉。\n下一次「黑色安息日」時小怪還活著就會滅團。");
     }
 }
 

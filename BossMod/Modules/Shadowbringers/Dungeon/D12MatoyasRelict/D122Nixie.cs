@@ -212,7 +212,7 @@ sealed class GeysersCloudPlatform(BossModule module) : Components.GenericAOEs(mo
                     break;
                 }
             }
-            hints.Add("Go to correct geyser and wait for erruption!", isRisky);
+            hints.Add("跑到正確的間歇泉等噴發！", isRisky);
         }
         else
         {

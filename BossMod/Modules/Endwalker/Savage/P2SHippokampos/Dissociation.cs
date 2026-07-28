@@ -13,7 +13,7 @@ class Dissociation(BossModule module) : BossComponent(module)
 
         if (_shape.Check(actor.Position, head))
         {
-            hints.Add("GTFO from dissociation!");
+            hints.Add("快離開分離！");
         }
     }
 

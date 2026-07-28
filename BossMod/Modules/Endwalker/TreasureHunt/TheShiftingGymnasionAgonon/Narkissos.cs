@@ -87,9 +87,9 @@ class SapShowerTendrilsHint(BossModule module) : BossComponent(module)
         if (active)
         {
             if (NumCasts is <= 4 and > 0)
-                hints.Add("Circles resolve before cross");
+                hints.Add("圓圈會在十字之前結算");
             else if (NumCasts > 4)
-                hints.Add("Circles resolve before cross, aim forced march into cross");
+                hints.Add("圓圈會在十字之前結算，把強制行進導向十字");
         }
     }
 }

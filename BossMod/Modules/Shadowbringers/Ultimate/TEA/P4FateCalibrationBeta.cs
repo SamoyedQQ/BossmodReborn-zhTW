@@ -174,7 +174,7 @@ sealed class P4FateCalibrationBetaOpticalSight(BossModule module) : Components.U
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_mechanic != Mechanic.Unknown)
-            hints.Add($"{_mechanic} after jumps");
+            hints.Add($"跳躍後的 {_mechanic}");
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell)

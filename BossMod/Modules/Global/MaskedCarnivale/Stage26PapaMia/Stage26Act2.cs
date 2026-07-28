@@ -105,7 +105,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Raw Instinct, which causes all his hits to crit.\nUse Eerie Soundwave to dispel it.\n{Module.PrimaryActor.Name} is weak against earth and strong against lightning attacks.");
+        hints.Add($"{Module.PrimaryActor.Name} 會施放「原始本能」，讓他的攻擊全部暴擊。\n用「詭異音波」驅散它。\n{Module.PrimaryActor.Name} 怕土、抗雷。");
     }
 }
 
@@ -115,7 +115,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.CriticalStrikes) != null)
         {
-            hints.Add($"Dispel {Module.PrimaryActor.Name} with Eerie Soundwave!");
+            hints.Add($"用「詭異音波」驅散 {Module.PrimaryActor.Name}！");
         }
     }
 
@@ -123,7 +123,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Electrocution) != null)
         {
-            hints.Add("Electrocution on you! Cleanse it with Exuviation.");
+            hints.Add("你中了感電！用「金蟬脫殼」解掉。");
         }
     }
 }

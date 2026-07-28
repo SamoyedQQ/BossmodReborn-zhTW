@@ -163,7 +163,7 @@ sealed class BareRootPlantingBait(BossModule module) : Components.GenericBaitAwa
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Drop baited AOEs at arena border!");
+            hints.Add("把引導到的範圍放在場地邊緣！");
         }
     }
 }

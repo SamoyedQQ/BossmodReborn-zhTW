@@ -15,7 +15,7 @@ public sealed class ColumnActorHP : Timeline.ColumnGroup, IToggleableColumn
     public ColumnActorHP(Timeline timeline, StateMachineTree tree, List<int> phaseBranches, Replay replay, Replay.Encounter enc, Replay.Participant actor)
         : base(timeline)
     {
-        Name = "HP";
+        Name = "血量";
         _hpBase = Add<ColumnGenericHistory>(new(timeline, tree, phaseBranches, "Base"));
         _hpExtended = Add<ColumnGenericHistory>(new(timeline, tree, phaseBranches, "Bonus"));
         _shield = Add<ColumnGenericHistory>(new(timeline, tree, phaseBranches, "Shield"));

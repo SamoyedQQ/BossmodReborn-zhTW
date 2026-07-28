@@ -7,7 +7,7 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Source != null)
-            hints.Add($"Proximity shared tankbuster");
+            hints.Add($"距離衰減的分攤死刑");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
@@ -30,7 +30,7 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
                         break;
                     }
                 }
-                hints.Add("Stack with other tanks or press invuln!", !otherTanksInAOE);
+                hints.Add("和其他坦克集合，或開無敵！", !otherTanksInAOE);
             }
             else
             {
@@ -44,11 +44,11 @@ sealed class BrutalSmash(BossModule module) : Components.GenericSharedTankbuster
                 hints.Add(!close ? "Move further away from boss!" : "Move closer to boss!");
             }
             else
-                hints.Add("Stack with tank!", !InAOE(actor));
+                hints.Add("和坦克集合！", !InAOE(actor));
         }
         else if (Target.Role == Role.Tank)
         {
-            hints.Add("GTFO from tank!", InAOE(actor));
+            hints.Add("快離開坦克！", InAOE(actor));
         }
         bool InAOE(Actor actor) => Source != null && Target != null && Shape.Check(actor.Position, Target);
     }

@@ -33,7 +33,7 @@ sealed class Airstone(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (Module.Enemies((uint)OID.Airstone).Any(x => !x.IsDead))
-            hints.Add("Destroy the airstones to remove invincibility!");
+            hints.Add("打掉風石以解除無敵！");
     }
 }
 
@@ -73,7 +73,7 @@ sealed class HotBlast(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go under boss!", !aoe.Check(actor.Position));
+        hints.Add("跑到王腳下！", !aoe.Check(actor.Position));
     }
 }
 

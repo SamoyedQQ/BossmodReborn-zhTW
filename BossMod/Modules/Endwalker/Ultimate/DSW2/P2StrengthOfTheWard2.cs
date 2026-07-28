@@ -116,16 +116,16 @@ sealed class P2StrengthOfTheWard2Charges(BossModule module) : Components.CastCou
         if (actor.Role == Role.Tank)
         {
             if (tetherSource == null)
-                hints.Add("Grab tether!");
+                hints.Add("去接連線！");
             else if (ChargeHitsNonTanks(tetherSource, actor))
-                hints.Add("Move away from raid!");
+                hints.Add("遠離隊伍！");
         }
         else
         {
             if (tetherSource != null)
-                hints.Add("Pass tether!");
+                hints.Add("交接連線！");
             else if (IsInChargeAOE(actor))
-                hints.Add("GTFO from tanks!");
+                hints.Add("快離開坦克！");
         }
     }
 

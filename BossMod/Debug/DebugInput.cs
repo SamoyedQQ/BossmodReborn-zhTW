@@ -151,8 +151,8 @@ internal sealed unsafe class DebugInput : IDisposable
         //    Service.Log($"ROT: {_prevPosRot.W.Radians()} -> {curPosRot.W.Radians()} over {dt} (s={rotSpeed})");
         _prevPosRot = curPosRot;
         _prevSpeed = speedAbs;
-        ImGui.TextUnformatted($"Speed={speedAbs:f3}, SpeedH={speed.XZ().Length():f3}, SpeedV={speed.Y:f3}, RSpeed={rotSpeed}, Accel={accel:f3}, Azimuth={Angle.FromDirection(new(speed.XZ()))}, Altitude={Angle.FromDirection(new(speed.Y, speed.XZ().Length()))}");
-        ImGui.TextUnformatted($"MO: desired={_move.DesiredDirection}, user={_move.UserMove}, actual={_move.ActualMove}");
+        ImGui.TextUnformatted($"速度={speedAbs:f3}，水平={speed.XZ().Length():f3}，垂直={speed.Y:f3}，旋轉={rotSpeed}，加速度={accel:f3}，方位角={Angle.FromDirection(new(speed.XZ()))}，仰角={Angle.FromDirection(new(speed.Y, speed.XZ().Length()))}");
+        ImGui.TextUnformatted($"移動覆寫：目標={_move.DesiredDirection}，玩家={_move.UserMove}，實際={_move.ActualMove}");
         //Service.Log($"Speed: {speedAbs:f3}, accel: {accel:f3}");
 
         var pobj = GameObjectManager.Instance()->Objects.IndexSorted[0].Value;
@@ -160,12 +160,12 @@ internal sealed unsafe class DebugInput : IDisposable
         {
             var pm = ((PlayerMove*)pobj)->Move;
             ImGui.TextUnformatted($"Turn {(nint)pobj:X}");
-            ImGui.TextUnformatted($"Desired={pm.Interpolation.DesiredRotation}");
-            ImGui.TextUnformatted($"Original={pm.Interpolation.OriginalRotation}");
-            ImGui.TextUnformatted($"Progress={pm.Interpolation.RotationInterpolationInProgress}");
+            ImGui.TextUnformatted($"目標朝向={pm.Interpolation.DesiredRotation}");
+            ImGui.TextUnformatted($"原始朝向={pm.Interpolation.OriginalRotation}");
+            ImGui.TextUnformatted($"轉向進行中={pm.Interpolation.RotationInterpolationInProgress}");
         }
 
-        ImGui.SliderFloat("Move direction", ref _moveDir, -180, 180);
+        ImGui.SliderFloat("移動方向", ref _moveDir, -180, 180);
         ImGui.SameLine();
         if (ImGui.Button(_wannaMove ? "Cancel move" : "Move!"))
         {
@@ -284,15 +284,15 @@ internal sealed unsafe class DebugInput : IDisposable
 
     private void DrawGamepad()
     {
-        ImGui.SliderFloat("Gamepad angle", ref _gamepadAxisOverrideAngle, -180, 180);
+        ImGui.SliderFloat("手把角度", ref _gamepadAxisOverrideAngle, -180, 180);
         ImGui.SameLine();
-        ImGui.Checkbox("Gamepad move", ref _gamepadAxisOverrideEnable);
+        ImGui.Checkbox("手把移動", ref _gamepadAxisOverrideEnable);
 
-        ImGui.SliderInt("Gamepad value", ref _gamepadButtonValue, -100, 100);
+        ImGui.SliderInt("手把數值", ref _gamepadButtonValue, -100, 100);
         ImGui.SameLine();
-        ImGui.InputInt("Gamepad button", ref _gamepadButtonOverride);
+        ImGui.InputInt("手把按鍵", ref _gamepadButtonOverride);
 
-        ImGui.Checkbox("Gamepad navigate", ref _gamepadNavigate);
+        ImGui.Checkbox("手把導覽", ref _gamepadNavigate);
 
         //var input = _amex.InputOverride;
         //Array.Fill(input.GamepadOverrides, 0);

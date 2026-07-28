@@ -62,9 +62,9 @@ public sealed class AnimationLockTweak
             return; // nothing changed the packet value, and it's original value is reasonable
 
         Service.Log($"[ALT] Unexpected animation lock {packetOriginalAnimLock:f6} -> {packetModifiedAnimLock:f6} -> {gameCurrAnimLock:f6}, disabling anim lock tweak feature");
-        Service.ChatGui.PrintError("[BossMod] Unexpected animation lock! Disabling animation lock reduction feature.");
-        Service.ChatGui.PrintError("[BossMod] This can be caused by another plugin affecting the animation lock.");
-        Service.ChatGui.PrintError("[BossMod] If you are sure you are not using any of them, please report this as a bug.");
+        Service.ChatGui.PrintError("[BossMod] 出現非預期的動作鎖！已停用動作鎖縮減功能。");
+        Service.ChatGui.PrintError("[BossMod] 這可能是其他外掛影響了動作鎖所造成的。");
+        Service.ChatGui.PrintError("[BossMod] 如果你確定沒有在用這些外掛，請回報這個問題。");
         _config.RemoveAnimationLockDelay = false; // disable the tweak (but don't save the config, in case this condition is temporary)
     }
 }

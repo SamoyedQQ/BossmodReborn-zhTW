@@ -14,7 +14,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("The cyclops are very slow, but will instantly kill you, if they catch you.\nKite them or kill them with the self-destruct combo. (Toad Oil->Bristle->\nMoonflute->Swiftcast->Self-destruct) If you don't use the self-destruct\ncombo in act 1, you can bring the Final Sting combo for act 2.\n(Off-guard->Bristle->Moonflute->Final Sting)\nDiamondback is highly recommended in act 2.");
+        hints.Add("獨眼巨人移動很慢，但被追上就會被秒殺。\n拉著牠們跑，或用自爆連段解決（「蟾蜍油」→「厲齒」→\n「月笛」→「即刻詠唱」→「自爆」）。\n如果第 1 幕沒用自爆連段，第 2 幕就可以改帶終極針連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）\n第 2 幕強烈建議帶「鑽石背」。");
     }
 }
 

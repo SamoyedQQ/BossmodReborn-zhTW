@@ -105,7 +105,7 @@ class JitteringJounceLOS(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Hide behind meteor!", risky);
+            hints.Add("躲到隕石後面！", risky);
         }
     }
 }

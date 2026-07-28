@@ -27,23 +27,23 @@ sealed class P1ProgramLoop(BossModule module) : P1CommonAssignments(module)
         var nextTowers = _towers.Skip(NumTowersDone).Take(2);
         var soakingTower = nextTowers.InRadius(actor.Position, _towerRadius).Any();
         if (order == NextTowersOrder())
-            hints.Add("Soak next tower", !soakingTower);
+            hints.Add("踩下一座塔", !soakingTower);
         else if (soakingTower)
-            hints.Add("GTFO from tower!");
+            hints.Add("快離開塔！");
 
         if (order != NextTethersOrder())
         {
             if (_tethers[slot])
-                hints.Add("Pass the tether!");
+                hints.Add("交接連線！");
             if (Raid.WithSlot(false, true, true).IncludedInMask(_tethers).InRadiusExcluding(actor, _tetherRadius).Any())
-                hints.Add("GTFO from tether targets!");
+                hints.Add("快離開連線目標！");
         }
         else if (_tethers.Any())
         {
             if (!_tethers[slot])
-                hints.Add("Grab the tether!");
+                hints.Add("去接連線！");
             else if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _tetherRadius).Any())
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
         }
     }
 

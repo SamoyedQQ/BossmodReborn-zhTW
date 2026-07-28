@@ -5,16 +5,16 @@ public sealed class DSW1Config() : ConfigNode()
 {
     public enum HeavensflameHints
     {
-        [PropertyDisplay("Don't show any hints")]
+        [PropertyDisplay("不顯示任何提示")]
         None,
 
-        [PropertyDisplay("Match waymark colors: circle=red, triangle=green, cross=blue, square=purple")]
+        [PropertyDisplay("對應標記顏色：圓＝紅，三角＝綠，十字＝藍，方塊＝紫")]
         Waymarks,
 
-        [PropertyDisplay("LPDU (inter)cardinals: cross=N/S, square=NE/SW, circle=E/W, triangle=SE/NW")]
+        [PropertyDisplay("LPDU 方位：十字＝南北，方塊＝東北／西南，圓＝東西，三角＝東南／西北")]
         LPDU,
     }
 
-    [PropertyDisplay("Heavensflame resolution hints")]
+    [PropertyDisplay("天火解法提示")]
     public HeavensflameHints Heavensflame = HeavensflameHints.None;
 }

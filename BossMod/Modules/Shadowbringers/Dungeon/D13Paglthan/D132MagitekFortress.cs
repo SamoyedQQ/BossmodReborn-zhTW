@@ -199,7 +199,7 @@ sealed class CorePlatform(BossModule module) : Components.GenericAOEs(module)
             ref var a = ref _aoe[0];
             if (!a.Check(actor.Position))
             {
-                hints.Add("Walk into the glowing circle!");
+                hints.Add("走進發光的圓圈！");
             }
         }
     }

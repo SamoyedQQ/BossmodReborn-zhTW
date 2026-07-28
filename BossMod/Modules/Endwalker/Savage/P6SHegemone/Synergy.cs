@@ -14,23 +14,23 @@ class Synergy(BossModule module) : BossComponent(module)
         if (!_chelic)
         {
             if (_targets.Any(t => actor != t && _shapeNormal.Check(actor.Position, t)))
-                hints.Add("GTFO from tanks!");
+                hints.Add("快離開坦克！");
 
             if (Module.PrimaryActor.TargetID == _targets[0]?.InstanceID)
             {
                 if (actor == _targets[0])
-                    hints.Add("Shirk!");
+                    hints.Add("退避！");
                 else if (actor.Role == Role.Tank)
-                    hints.Add("Taunt!");
+                    hints.Add("嘲諷！");
             }
         }
         else if (_targets[0] == actor)
         {
-            hints.Add("Stack with other tanks or press invuln!", false);
+            hints.Add("和其他坦克集合，或開無敵！", false);
         }
         else
         {
-            hints.Add("GTFO from tank!", _shapeChelic.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_targets[0]!.Position - Module.PrimaryActor.Position)));
+            hints.Add("快離開坦克！", _shapeChelic.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(_targets[0]!.Position - Module.PrimaryActor.Position)));
         }
     }
 

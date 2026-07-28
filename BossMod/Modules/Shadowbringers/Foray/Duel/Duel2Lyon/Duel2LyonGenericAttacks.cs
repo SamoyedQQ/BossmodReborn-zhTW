@@ -83,7 +83,7 @@ sealed class RavenousGale(BossModule module) : Components.GenericAOEs(module)
     {
         base.AddGlobalHints(hints);
         if (casting)
-            hints.Add("Move a little to avoid voidzone spawning under you");
+            hints.Add("稍微移動一下，避免虛無區生在你腳下");
     }
 }
 
@@ -190,7 +190,7 @@ sealed class DynasticFlame(BossModule module) : Components.BaitAwayTethers(modul
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (CurrentBaits.Count != 0 && CurrentBaits.Ref(0).Target == actor)
-            hints.Add("Go to the edge and run until 4 orbs are spawned");
+            hints.Add("跑到邊緣，一直跑到出現 4 顆球為止");
     }
 
     public override void OnActorCreated(Actor actor)

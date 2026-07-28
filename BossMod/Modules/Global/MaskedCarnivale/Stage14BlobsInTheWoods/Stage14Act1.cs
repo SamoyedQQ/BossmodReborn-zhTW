@@ -36,7 +36,7 @@ sealed class LastSongHint(BossModule module) : BossComponent(module)
     {
         if (Casting)
         {
-            hints.Add("Take cover behind a barricade!");
+            hints.Add("躲到路障後面！");
         }
     }
 }
@@ -45,7 +45,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("These slimes start casting Final Song after death.\nWhile Final Song is not deadly, it does heavy damage and applies silence\nto you. Take cover! For act 2 the spell Loom is strongly recommended.\nThe slimes are strong against blunt melee damage such as J Kick.");
+        hints.Add("這些史萊姆死後會開始詠唱「終曲」。\n「終曲」不會直接致命，但傷害很高並會讓你沉默，記得找掩護！\n第 2 幕強烈建議帶「浮空移動」。\n史萊姆抗鈍擊類近戰傷害（例如「正義飛踢」）。");
     }
 }
 

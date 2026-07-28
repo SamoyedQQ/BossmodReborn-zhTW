@@ -101,7 +101,7 @@ sealed class Snowboulder(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Share damage inside wild charge!", risky);
+            hints.Add("站進狂野衝鋒分擔傷害！", risky);
         }
         else
         {
@@ -125,7 +125,7 @@ sealed class Snowboulder(BossModule module) : Components.GenericAOEs(module)
     {
         if (isInit)
         {
-            hints.Add("Wild charges -> Tanks infront!");
+            hints.Add("狂野衝鋒 → 坦克站前面！");
         }
     }
 }

@@ -21,7 +21,7 @@ class Lightwave3(BossModule module) : LightwaveCommon(module)
             return;
 
         if (Waves.Any(w => WaveAOE.Check(actor.Position, w)))
-            hints.Add("GTFO from wave!");
+            hints.Add("快離開波浪！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

@@ -37,15 +37,15 @@ class ChannelingFlow(BossModule module) : BossComponent(module)
             }
 
             if (numPartners == 0)
-                hints.Add("Aim to hit partner!");
+                hints.Add("對準搭檔打！");
             if (numPartners > 1 || numClipped > 0)
-                hints.Add("Avoid clipping irrelevant players!");
+                hints.Add("不要掃到無關的玩家！");
             if (minDistance < 20) // TODO: verify min range
-                hints.Add("Too close to partner!");
+                hints.Add("離搭檔太近！");
         }
 
         if (ActiveArrows().Any(pd => pd.Item1 != actor && pd.Item1 != partner && actor.Position.InRect(pd.Item1.Position, pd.Item2, 50, 0, _typhoonHalfWidth)))
-            hints.Add("GTFO from imminent flow!");
+            hints.Add("快離開即將到來的水流！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

@@ -65,7 +65,7 @@ sealed class Boiling(BossModule module) : Components.StayMove(module)
         if (_boiling[slot])
         {
             var remaining = (PlayerStates[slot].Activation - WorldState.CurrentTime).TotalSeconds;
-            hints.Add($"Boiling on you in {remaining:f1}s. (Pyretic!)", remaining < 3d);
+            hints.Add($"{remaining:f1} 秒後你會沸騰。（熱病！）", remaining < 3d);
         }
     }
 }

@@ -34,7 +34,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         }
         else
         {
-            ImGui.TextUnformatted("Select preset to edit or create a new one.");
+            ImGui.TextUnformatted("選擇要編輯的預設組合，或建立一個新的。");
         }
     }
 
@@ -53,27 +53,27 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         using var modal = ImRaii.PopupModal("Unsaved modifications", ref modalOpen, ImGuiWindowFlags.AlwaysAutoResize);
         if (!modal)
             return;
-        ImGui.TextUnformatted($"Currently opened preset {_selectedPreset?.Preset.Name} has unsaved modifications.");
-        ImGui.TextUnformatted("To select a new preset, you need to either save or discard them.");
-        ImGui.TextUnformatted("How do you want to proceed?");
+        ImGui.TextUnformatted($"目前開啟的預設組合 {_selectedPreset?.Preset.Name} 有尚未儲存的修改。");
+        ImGui.TextUnformatted("要選擇其他預設組合，必須先儲存或捨棄這些變更。");
+        ImGui.TextUnformatted("你要怎麼處理？");
         if (DrawSaveCurrentPresetButton())
         {
             SaveCurrentPreset();
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (UIMisc.Button("Save as copy", _selectedPresetIndex < 0, "Can't save new preset as copy"))
+        if (UIMisc.Button("另存為複本", _selectedPresetIndex < 0, "無法把新的預設組合另存為複本"))
         {
             SaveCurrentPresetAsCopy();
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Discard"))
+        if (ImGui.Button("捨棄"))
         {
             CompleteChangeCurrentPreset();
         }
         ImGui.SameLine();
-        if (ImGui.Button("Cancel") || !modalOpen)
+        if (ImGui.Button("取消") || !modalOpen)
         {
             _pendingSelectPresetIndex = -1;
         }
@@ -83,20 +83,11 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
 
     private void DrawPresetSelector()
     {
-        UIMisc.HelpMarker("""
-            To start using autorotation, create a *preset*.
-            Preset configures rotation *modules* and their *strategies*.
-            Module is a piece of code that evaluates game state and fills prioritized list of candidate actions.
-            The autorotation framework selects the highest priority action from the list to execute on next opportunity.
-            Each module can be further configured by a set of *strategies*, which customize different aspects of its behaviour.
-            For example, you might want to create a 'single target' and 'aoe' presets, which would use the same modules, but would configure their strategies differently.
-            You could optionally assign keyboard modifiers to each strategy value; such value would only be applied if modifier is held.
-            This allows you, for example, to set up preset so that it delays 2-minute burst if shift is held.
-            """);
+        UIMisc.HelpMarker("要開始使用自動循環，請先建立一個「預設組合」。\r\n預設組合用來設定循環「模組」與其「策略」。\r\n模組是一段程式碼，負責評估遊戲狀態並列出依優先度排序的候選技能。\r\n自動循環框架會從清單中挑出優先度最高的技能，在下一個機會執行。\r\n每個模組還能透過一組「策略」進一步設定，用來調整它行為的各個面向。\r\n例如你可以建立「單體」與「範圍」兩個預設組合，用同樣的模組但設定不同的策略。\r\n你也可以為每個策略值指定鍵盤輔助鍵，只有按住該鍵時才會套用。\r\n這樣一來，你就能設定成「按住 Shift 時延後兩分鐘爆發」之類的行為。");
         ImGui.SameLine();
 
         ImGui.SetNextItemWidth(200);
-        using (var combo = ImRaii.Combo("Preset", _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? "<new>" : (_selectedPresetDefault ? PresetDB.DefaultPresets : PresetDB.UserPresets)[_selectedPresetIndex].Name))
+        using (var combo = ImRaii.Combo("預設組合", _selectedPreset == null ? "" : _selectedPresetIndex < 0 ? "<new>" : (_selectedPresetDefault ? PresetDB.DefaultPresets : PresetDB.UserPresets)[_selectedPresetIndex].Name))
         {
             if (combo)
             {
@@ -110,25 +101,25 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         if (DrawSaveCurrentPresetButton())
             SaveCurrentPreset();
         ImGui.SameLine();
-        if (UIMisc.Button("Save as copy", _selectedPresetIndex < 0, "Can't save new preset as copy"))
+        if (UIMisc.Button("另存為複本", _selectedPresetIndex < 0, "無法把新的預設組合另存為複本"))
             SaveCurrentPresetAsCopy();
         ImGui.SameLine();
-        if (UIMisc.Button("Revert", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("還原", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPresetIndex < 0, "No preset is selected")))
             RevertCurrentPreset();
         ImGui.SameLine();
-        if (UIMisc.Button("New", HaveUnsavedModifications, "Current preset is modified, save or discard changes"))
+        if (UIMisc.Button("新增", HaveUnsavedModifications, "目前的預設組合已修改，請儲存或捨棄變更"))
             CreateNewPreset(-1, false);
         ImGui.SameLine();
-        if (UIMisc.Button("Copy", 0, (HaveUnsavedModifications, "Current preset is modified, save or discard changes"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("複製", 0, (HaveUnsavedModifications, "Current preset is modified, save or discard changes"), (_selectedPresetIndex < 0, "No preset is selected")))
             CreateNewPreset(_selectedPresetIndex, _selectedPresetDefault);
         ImGui.SameLine();
-        if (UIMisc.Button("Delete", 0, (_selectedPresetDefault, "The default preset can't be deleted. If you would like to hide it, you can do so in Settings -> Autorotation."), (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_selectedPresetIndex < 0, "No preset is selected")))
+        if (UIMisc.Button("刪除", 0, (_selectedPresetDefault, "The default preset can't be deleted. If you would like to hide it, you can do so in Settings -> Autorotation."), (!ImGui.GetIO().KeyShift, "Hold shift to delete"), (_selectedPresetIndex < 0, "No preset is selected")))
             DeleteCurrentPreset();
         ImGui.SameLine();
-        if (UIMisc.Button("Export", _selectedPreset == null, "No preset is selected"))
+        if (UIMisc.Button("匯出", _selectedPreset == null, "未選擇預設組合"))
             ExportToClipboard();
         ImGui.SameLine();
-        if (UIMisc.Button("Import", HaveUnsavedModifications, "Current preset is modified, save or discard changes"))
+        if (UIMisc.Button("匯入", HaveUnsavedModifications, "目前的預設組合已修改，請儲存或捨棄變更"))
             ImportNewPresetFromClipboard();
     }
 
@@ -161,7 +152,7 @@ public sealed class UIPresetDatabaseEditor(RotationDatabase rotationDB)
         }
     }
 
-    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("Save", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPreset?.NameConflict ?? false, "Current preset name is empty or duplicates name of other existing preset"));
+    private bool DrawSaveCurrentPresetButton() => UIMisc.Button("儲存", 0, (!HaveUnsavedModifications, "Current preset is not modified"), (_selectedPreset?.NameConflict ?? false, "Current preset name is empty or duplicates name of other existing preset"));
 
     private void RevertCurrentPreset() => _selectedPreset = new(PresetDB, _selectedPresetIndex, _selectedPresetDefault, _selectedModuleType);
 

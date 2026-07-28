@@ -29,17 +29,17 @@ sealed class MeteorImpactCharge(BossModule module) : Components.GenericAOEs(modu
             ref var state = ref _playerStates[slot];
             if (!state.NonClipping)
             {
-                hints.Add("Avoid other meteors!");
+                hints.Add("避開其他隕石！");
             }
             if (!state.Stretched)
             {
-                hints.Add("Stretch the tether!");
+                hints.Add("拉開連線！");
             }
         }
 
         if (IsClippedByOthers(actor))
         {
-            hints.Add("GTFO from charges!");
+            hints.Add("快離開衝鋒！");
         }
     }
 

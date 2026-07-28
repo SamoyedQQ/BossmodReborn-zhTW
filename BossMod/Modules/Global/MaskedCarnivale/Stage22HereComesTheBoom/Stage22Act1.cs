@@ -15,7 +15,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The first act is easy. Kill the grenades in one hit each or they will wipe you.\nIf you gear is bad consider using 1000 Needles.\nFor the 2nd act you should bring Sticky Tongue. In the 2nd act you can start\nthe Final Sting combination at about 50%\nhealth left. (Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"第 1 幕很簡單。每顆手榴彈都要一擊打掉，否則會滅團。\n裝備不好的話可以考慮用「千針」。\n第 2 幕應該帶「黏舌」。第 2 幕在剩約 50% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 
@@ -23,7 +23,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Kill the grenades in one hit each or they will wipe you. They got 543 HP.");
+        hints.Add($"每顆手榴彈都要一擊打掉，否則會滅團。它們有 543 血。");
     }
 }
 

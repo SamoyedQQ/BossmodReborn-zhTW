@@ -17,16 +17,16 @@ class Ania(BossModule module) : BossComponent(module)
         if (actor == _target)
         {
             if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRadius).Any())
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
             if (Module.PrimaryActor.TargetID == _target.InstanceID)
-                hints.Add("Pass aggro!");
+                hints.Add("交接仇恨！");
         }
         else
         {
             if (actor.Position.InCircle(_target.Position, _aoeRadius))
-                hints.Add("GTFO from tank!");
+                hints.Add("快離開坦克！");
             if (actor.Role == Role.Tank && Module.PrimaryActor.TargetID != actor.InstanceID)
-                hints.Add("Taunt!");
+                hints.Add("嘲諷！");
         }
     }
 

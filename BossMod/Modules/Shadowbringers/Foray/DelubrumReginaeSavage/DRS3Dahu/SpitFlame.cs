@@ -16,9 +16,9 @@ sealed class SpitFlame(BossModule module) : Components.UniformStackSpread(module
         base.AddHints(slot, actor, hints);
         if (Array.IndexOf(_targets, actor) is var order && order >= 0)
         {
-            hints.Add($"Order: {order + 1}", false);
+            hints.Add($"順序：{order + 1}", false);
             if (!_adds.Any(add => add.Position.InCircle(actor.Position, SpreadRadius)))
-                hints.Add("Hit at least one add!");
+                hints.Add("至少打到一隻小怪！");
         }
     }
 

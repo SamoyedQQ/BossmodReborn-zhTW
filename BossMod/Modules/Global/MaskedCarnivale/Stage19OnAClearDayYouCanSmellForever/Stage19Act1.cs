@@ -68,11 +68,11 @@ sealed class Reflect(BossModule module) : BossComponent(module)
     {
         if (casting)
         {
-            hints.Add("Boss will reflect all magic damage!");
+            hints.Add("王即將反彈所有魔法傷害！");
         }
         else if (reflect)
         {
-            hints.Add("Boss reflects all magic damage!"); // TODO: could use an AI hint to never use magic abilities after this is casted
+            hints.Add("王會反彈所有魔法傷害！"); // TODO: could use an AI hint to never use magic abilities after this is casted
         }
     }
 }
@@ -81,7 +81,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("At the start of the fight Rebekkah will cast Reflect. This will reflect all\nmagic damage back to you. Useful skills: Sharpened Knife,\nFlying Sardine, Ink Jet (Act 2), Exuviation (Act 2), potentially a Final Sting\ncombo. (Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add("戰鬥一開始蕾貝卡會施放「魔法反射」，會把所有魔法傷害反彈回你身上。\n好用的技能：「銳利菜刀」、「飛翔沙丁魚」、「噴墨」（第 2 幕）、\n「金蟬脫殼」（第 2 幕），也可以考慮自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 

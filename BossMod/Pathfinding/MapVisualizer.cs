@@ -45,7 +45,7 @@ public sealed class MapVisualizer
             return;
 
         var size = new Vector2(Map.Width, Map.Height) * ScreenPixelSize;
-        ImGui.TableSetupColumn("Map", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, size.X);
+        ImGui.TableSetupColumn("地圖", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, size.X);
         ImGui.TableSetupColumn("Control");
 
         ImGui.TableNextRow();
@@ -165,15 +165,15 @@ public sealed class MapVisualizer
             var pixPriority = Map.PixelPriority[hoverNode];
             if (pixMaxG < float.MaxValue)
             {
-                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): blocked, g={pixMaxG:f3}, prio={pixPriority}");
+                ImGui.TextUnformatted($"像素 {x}x{y}（{wpos}）：阻擋，g={pixMaxG:f3}，優先度={pixPriority}");
             }
             else if (pixPriority != default)
             {
-                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): goal, prio={pixPriority}");
+                ImGui.TextUnformatted($"像素 {x}x{y}（{wpos}）：目標，優先度={pixPriority}");
             }
             else
             {
-                ImGui.TextUnformatted($"Pixel at {x}x{y} ({wpos}): normal");
+                ImGui.TextUnformatted($"像素 {x}x{y}（{wpos}）：一般");
             }
 
             // teleporter hover info
@@ -181,19 +181,19 @@ public sealed class MapVisualizer
             {
                 if (Map.IsTeleShadow(hoverNode))
                 {
-                    ImGui.TextUnformatted("Tele: shadow");
+                    ImGui.TextUnformatted("傳送點：遮蔽");
                 }
                 if (Map.HasTeleEdges(hoverNode))
                 {
                     var edges = Map.TeleEdgesForIndex(hoverNode);
-                    ImGui.TextUnformatted($"Tele: entrance, edges={edges.Length}");
+                    ImGui.TextUnformatted($"傳送點：入口，邊數={edges.Length}");
                     var len = edges.Length;
                     for (var i = 0; i < len; ++i)
                     {
                         ref readonly var e = ref edges[i];
                         var d = e.DestIndex;
                         var (dx, dy) = Map.IndexToGrid(d);
-                        ImGui.TextUnformatted($"  → {dx}x{dy}  (Use={edges[i].UseTime:F2}, NB={edges[i].NotBeforeG:F2})");
+                        ImGui.TextUnformatted($"  → {dx}x{dy}  （使用={edges[i].UseTime:F2}，NB={edges[i].NotBeforeG:F2}）");
                     }
                 }
             }
@@ -202,7 +202,7 @@ public sealed class MapVisualizer
             if (pfNode.OpenHeapIndex != 0)
             {
                 var (parentX, parentY) = Map.IndexToGrid(pfNode.ParentIndex);
-                ImGui.TextUnformatted($"PF: g={pfNode.GScore:f3}, h={pfNode.HScore:f3}, g+h={pfNode.FScore:f3}, score={pfNode.Score}, parent={parentX}x{parentY}, index={pfNode.OpenHeapIndex}, leeway={pfNode.PathLeeway}");
+                ImGui.TextUnformatted($"尋路：g={pfNode.GScore:f3}，h={pfNode.HScore:f3}，g+h={pfNode.FScore:f3}，分數={pfNode.Score}，父節點={parentX}x{parentY}，索引={pfNode.OpenHeapIndex}，餘裕={pfNode.PathLeeway}");
                 //if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
                 //{
                 //    var res = _pathfind.IsLeftBetter(ref _pathfind.NodeByIndex(hoverNode), ref Map.Pixels[hoverNode], ref _pathfind.NodeByIndex(_pathfind.BestIndex), ref Map.Pixels[_pathfind.BestIndex]);
@@ -213,21 +213,21 @@ public sealed class MapVisualizer
                 var gpGScore = _pathfind.NodeByIndex(pfParent.ParentIndex).GScore;
 
                 var canSee = _pathfind.LineOfSight(grandParentX, grandParentY, x, y, gpGScore, out var gpLineOfSightLeeway, out var gpLineOfSightDist, out var gpLineOfSightMinG);
-                ImGui.TextUnformatted($"PF: grandparent={grandParentX}x{grandParentY}, canSee={canSee}, dist={gpLineOfSightDist:F2}, leeway={gpLineOfSightLeeway:F2}, minG={gpLineOfSightMinG:F2}");
+                ImGui.TextUnformatted($"尋路：祖父節點={grandParentX}x{grandParentY}，可見={canSee}，距離={gpLineOfSightDist:F2}，餘裕={gpLineOfSightLeeway:F2}，minG={gpLineOfSightMinG:F2}");
             }
         }
 
         // pathfinding controls
-        if (ImGui.Button("Reset pf"))
+        if (ImGui.Button("重設尋路"))
             ExecTimed(() => _pathfind = BuildPathfind());
         ImGui.SameLine();
-        if (ImGui.Button("Step pf"))
+        if (ImGui.Button("尋路單步"))
             ExecTimed(() => _pathfind.ExecuteStep());
         ImGui.SameLine();
-        if (ImGui.Button("Run pf"))
+        if (ImGui.Button("執行尋路"))
             ExecTimed(() => _pathfind.Execute());
         ImGui.SameLine();
-        if (ImGui.Button("Step back") && _pathfind.NumSteps > 0)
+        if (ImGui.Button("退回一步") && _pathfind.NumSteps > 0)
             ExecTimed(() =>
             {
                 var s = _pathfind.NumSteps - 1;
@@ -236,7 +236,7 @@ public sealed class MapVisualizer
                     ;
             });
         ImGui.SameLine();
-        if (ImGui.Button("Run until reopen"))
+        if (ImGui.Button("執行到重新展開為止"))
             ExecTimed(() =>
             {
                 var startR = _pathfind.NumReopens;
@@ -244,7 +244,7 @@ public sealed class MapVisualizer
                     ;
             });
         ImGui.SameLine();
-        if (ImGui.Button("Step x100"))
+        if (ImGui.Button("單步 ×100"))
             ExecTimed(() =>
             {
                 var cntr = 0;
@@ -252,47 +252,47 @@ public sealed class MapVisualizer
                     ;
             });
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Last op: {_lastExecTime:f3}s, num steps: {_pathfind.NumSteps}, num reopens: {_pathfind.NumReopens}");
+        ImGui.TextUnformatted($"上次運算：{_lastExecTime:f3} 秒，步數：{_pathfind.NumSteps}，重新展開次數：{_pathfind.NumReopens}");
 
         var pfRes = _pathfind.BestIndex();
         if (pfRes >= 0)
         {
             ref var node = ref _pathfind.NodeByIndex(pfRes);
-            ImGui.TextUnformatted($"Path length: {node.GScore:f3} to {_pathfind.CellCenter(pfRes)}, leeway={node.PathLeeway}");
+            ImGui.TextUnformatted($"路徑長度：{node.GScore:f3} 到 {_pathfind.CellCenter(pfRes)}，餘裕={node.PathLeeway}");
         }
 
         // teleporter UI
         if (Map.HasTeleporters)
         {
             ImGui.Separator();
-            ImGui.TextUnformatted("Teleporters");
+            ImGui.TextUnformatted("傳送點");
 
             var showShadow = MapVizPrefs.ShowTeleShadow;
             var showEntrances = MapVizPrefs.ShowTeleEntrances;
             var showConnections = MapVizPrefs.ShowTeleConnections;
 
-            if (ImGui.Checkbox("Show shadow###tele_shadow", ref showShadow))
+            if (ImGui.Checkbox("顯示遮蔽###tele_shadow", ref showShadow))
             {
                 MapVizPrefs.ShowTeleShadow = showShadow;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("Show entrances###tele_entr", ref showEntrances))
+            if (ImGui.Checkbox("顯示入口###tele_entr", ref showEntrances))
             {
                 MapVizPrefs.ShowTeleEntrances = showEntrances;
             }
 
             ImGui.SameLine();
-            if (ImGui.Checkbox("Show connections###tele_conn", ref showConnections))
+            if (ImGui.Checkbox("顯示連線###tele_conn", ref showConnections))
             {
                 MapVizPrefs.ShowTeleConnections = showConnections;
             }
 
             CountTele(out var cntShadow, out var cntEntrances, out var cntEdges);
-            ImGui.TextUnformatted($"Shadow cells: {cntShadow}, Entrances: {cntEntrances}, Edges: {cntEdges}");
+            ImGui.TextUnformatted($"遮蔽格：{cntShadow}，入口：{cntEntrances}，邊：{cntEdges}");
         }
 
-        using var n = ImRaii.TreeNode("Waypoints");
+        using var n = ImRaii.TreeNode("路徑點");
         if (n)
         {
             DrawWaypoints(hoverNode >= 0 ? hoverNode : _pathfind.BestIndex());
@@ -383,7 +383,7 @@ public sealed class MapVisualizer
             var curCenter = _pathfind.CellCenter(startingIndex);
             var prevCenter = _pathfind.CellCenter(node.ParentIndex);
             var turn = (curCenter - prevCenter).OrthoL().Dot(futureCenter - curCenter);
-            using var n = ImRaii.TreeNode($"Waypoint: {x1}x{y1} ({Map.GridToWorld(x1, y1, 0.5f, 0.5f)}), minG={node.PathMinG}, leeway={node.PathLeeway}, turn={turn}", ImGuiTreeNodeFlags.Leaf);
+            using var n = ImRaii.TreeNode($"路徑點：{x1}x{y1}（{Map.GridToWorld(x1, y1, 0.5f, 0.5f)}），minG={node.PathMinG}，餘裕={node.PathLeeway}，轉向={turn}", ImGuiTreeNodeFlags.Leaf);
             startingIndex = nextIndex;
             nextIndex = _pathfind.NodeByIndex(node.ParentIndex).ParentIndex;
             (x1, y1) = (x2, y2);

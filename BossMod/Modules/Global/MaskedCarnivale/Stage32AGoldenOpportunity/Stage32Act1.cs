@@ -103,11 +103,11 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Electrocution) != null)
         {
-            hints.Add($"Cleanse Electrocution!");
+            hints.Add($"解掉感電！");
         }
         if (actor.FindStatus((uint)SID.Heavy) != null)
         {
-            hints.Add("Use Loom to dodge AOEs!");
+            hints.Add("用「浮空移動」閃開範圍！");
         }
 
         var fires = Module.Enemies((uint)OID.BallOfFire);
@@ -121,7 +121,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
             var fire = fires[i];
             if (!fire.IsDead)
             {
-                hints.Add("Destroy at least one fireball to create a safe spot!");
+                hints.Add("至少打掉一顆火球來製造安全點！");
                 return;
             }
         }
@@ -132,12 +132,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"For this fight The Ram's Voice, Ultravibration, Diamondback,\nExuviation, Flying Sardine, Loom, a physical dmg ability and a healing\nability (preferably Pom Cure with healer mimicry) are mandatory.");
+        hints.Add($"這場戰鬥「白羊之聲」、「超振動」、「鑽石背」、「金蟬脫殼」、\n「飛翔沙丁魚」、「浮空移動」、一個物理傷害技與一個治療技\n（最好是搭配治療職模仿的「絨球治療」）都是必備。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirements for achievement: Don't destroy the crystal in act 2,\nuse no sprint, use all 6 magic elements, take no optional damage.", false);
+        hints.Add("成就條件：第 2 幕不要打破水晶、不使用衝刺、用滿 6 種屬性魔法、\n不吃任何非必要傷害。", false);
     }
 }
 

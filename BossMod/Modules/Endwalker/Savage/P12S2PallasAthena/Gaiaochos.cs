@@ -97,17 +97,17 @@ class UltimaBlow(BossModule module) : Components.CastCounter(module, (uint)AID.U
             var source = _tethers.Find(t => t.target == actor).source;
             var numHit = source != null ? Raid.WithoutSlot(false, true, true).Exclude(actor).InShape(_shape, source.Position, Angle.FromDirection(actor.Position - source.Position)).Count : 0;
             if (numHit == 0)
-                hints.Add("Hide behind partner!");
+                hints.Add("躲到搭檔後面！");
             else if (numHit > 1)
-                hints.Add("Bait away from raid!");
+                hints.Add("引導遠離隊伍！");
         }
         else if (_tethers.Count > 0)
         {
             var numHit = _tethers.Count(t => _shape.Check(actor.Position, t.source.Position, Angle.FromDirection(t.target.Position - t.source.Position)));
             if (numHit == 0)
-                hints.Add("Intercept the charge!");
+                hints.Add("攔下衝鋒！");
             else if (numHit > 1)
-                hints.Add("GTFO from other charges!");
+                hints.Add("快離開其他衝鋒！");
         }
     }
 

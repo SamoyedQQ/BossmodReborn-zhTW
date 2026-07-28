@@ -21,7 +21,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("This stage is trivial.\nUse whatever skills you have to defeat these opponents.");
+        hints.Add("這一關很簡單。\n用你手上的任何技能打倒這些敵人就好。");
     }
 }
 

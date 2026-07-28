@@ -28,11 +28,11 @@ sealed class P3TemporalStasis(BossModule module) : Components.GenericBaitAway(mo
         {
             case Mechanic.StayClose:
                 if (FindPartner(slot) is var partner1 && partner1 != null && (partner1.Position - actor.Position).LengthSq() > 25f)
-                    hints.Add("Stay closer to partner!");
+                    hints.Add("靠近搭檔一點！");
                 break;
             case Mechanic.StayFar:
                 if (FindPartner(slot) is var partner2 && partner2 != null && (partner2.Position - actor.Position).LengthSq() < 900f)
-                    hints.Add("Stay farther from partner!");
+                    hints.Add("離搭檔遠一點！");
                 break;
         }
     }

@@ -7,9 +7,9 @@ public class TargetingRenderer : TrackRenderer
 {
     public override void DrawLabel(StrategyConfig config)
     {
-        ImGui.Text("Targeting");
+        ImGui.Text("選取目標");
         ImGui.SameLine();
-        UIMisc.HelpMarker("These settings only affect what the rotation module chooses to use actions on. Regardless of which one you choose, this module will not change your in-game target ('hard target').\n\nFor a module that will automatically change your hard target, use AI -> Automatic targeting.");
+        UIMisc.HelpMarker("這些設定只影響循環模組要把技能打在誰身上。不論你選哪一個，此模組都不會改變你在遊戲中實際選取的目標（hard target）。\n\n若想讓模組自動切換實際目標，請使用「AI」→「自動選取目標」。");
     }
 
     public override bool DrawValue(StrategyConfigTrack config, ref StrategyValueTrack value)
@@ -21,12 +21,12 @@ public class TargetingRenderer : TrackRenderer
         var forcepri = opt == Targeting.AutoPrimary;
         var trypri = forcepri || opt == Targeting.AutoTryPri;
 
-        if (ImGui.RadioButton("Use player's target", opt == Targeting.Manual))
+        if (ImGui.RadioButton("使用玩家的目標", opt == Targeting.Manual))
         {
             value.Option = 0;
             modified = true;
         }
-        if (ImGui.RadioButton("Automatically pick best target", opt != Targeting.Manual))
+        if (ImGui.RadioButton("自動挑選最佳目標", opt != Targeting.Manual))
         {
             if (opt != Targeting.Auto)
             {
@@ -37,14 +37,14 @@ public class TargetingRenderer : TrackRenderer
         using (ImRaii.Disabled(opt == Targeting.Manual))
         {
             ImGui.Indent();
-            if (ImGui.Checkbox("Make sure player's target is hit", ref trypri))
+            if (ImGui.Checkbox("確保打得到玩家的目標", ref trypri))
             {
                 value.Option = trypri ? 3 : 1;
                 modified = true;
             }
             using (ImRaii.Disabled(!trypri))
             {
-                if (ImGui.Checkbox("Do nothing if the player doesn't have a target", ref forcepri))
+                if (ImGui.Checkbox("玩家沒有目標時不做任何事", ref forcepri))
                 {
                     value.Option = forcepri ? 2 : 3;
                     modified = true;
@@ -70,7 +70,7 @@ public class DefaultOnRenderer : TrackRenderer
     {
         var enabled = value.Option == 0;
 
-        if (ImGui.Checkbox("Enabled", ref enabled))
+        if (ImGui.Checkbox("已啟用", ref enabled))
         {
             value.Option = enabled ? 0 : 1;
             return true;
@@ -86,7 +86,7 @@ public class DefaultOffRenderer : TrackRenderer
     {
         var enabled = value.Option == 1;
 
-        if (ImGui.Checkbox("Enabled", ref enabled))
+        if (ImGui.Checkbox("已啟用", ref enabled))
         {
             value.Option = enabled ? 1 : 0;
             return true;

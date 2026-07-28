@@ -36,12 +36,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage in act 1, all magic damage in act 2\nand switch between both in act 3. Loom, Exuviation and Diamondback\nare recommended. In act 3 can start the Final Sting combination\nat about 50% health left. (Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"{Module.PrimaryActor.Name} 第 1 幕反彈所有物理傷害、第 2 幕反彈所有魔法傷害，\n第 3 幕則在兩者之間切換。建議帶「浮空移動」、「金蟬脫殼」與「鑽石背」。\n第 3 幕在剩約 50% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirements for achievement: Take no damage, use all 6 magic elements,\nuse all 3 melee types and finish faster than ideal time", false);
+        hints.Add("成就條件：不受任何傷害、用滿 6 種屬性魔法、\n用滿 3 種近戰類型，並在理想時間內完成", false);
     }
 }
 
@@ -51,7 +51,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.IceSpikes) != null)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all physical damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 會反彈所有物理傷害！");
         }
     }
 
@@ -59,7 +59,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Doom) != null)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("你中了死宣！用「金蟬脫殼」解掉，或趕快結束這一幕。");
         }
     }
 }

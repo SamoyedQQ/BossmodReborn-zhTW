@@ -69,7 +69,7 @@ sealed class BladeOfEntropy(BossModule module) : Components.GenericAOEs(module)
         }
         else
         {
-            hints.Add("Get hit by AOE!", !isInside);
+            hints.Add("去吃範圍！", !isInside);
         }
     }
 }

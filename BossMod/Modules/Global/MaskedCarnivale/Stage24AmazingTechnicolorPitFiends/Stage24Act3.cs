@@ -80,7 +80,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
             var magus = magi[i];
             if (!magus.IsDead)
             {
-                hints.Add($"Kill {magus.Name} fast or wipe!\nUse ranged physical attacks.");
+                hints.Add($"快點打掉 {magus.Name}，否則會滅團！\n使用遠程物理攻擊。");
                 return;
             }
         }
@@ -91,7 +91,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} spawns two adds when casting Boneshaker. These should be a\npriority or they will explode and wipe you. To kill them without touching\nthe electric field use a ranged physical attack such as Fire Angon.\nYou can start the Final Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"{Module.PrimaryActor.Name} 施放「震骨」時會召喚兩隻小怪，\n必須優先處理，否則牠們會爆炸滅團。\n想在不碰到電場的情況下打掉牠們，就用遠程物理技能（例如「火矛」）。\n王剩約 50% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 

@@ -100,7 +100,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will spawn upto 4 waves of adds which are weak to fire.\nA way to quickly heal yourself to full is mandatory and a ranged fire\nability such as Mustard Bomb and Flying Sardine for interrupts\nare highly recommended.");
+        hints.Add($"{Module.PrimaryActor.Name} 最多會召喚 4 波怕火的小怪。\n一定要有能迅速把自己補滿的手段，\n並強烈建議帶遠程火系技能（例如「芥末爆彈」）以及「飛翔沙丁魚」用來打斷。");
     }
 }
 

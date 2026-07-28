@@ -92,11 +92,11 @@ sealed class TearyTwirl(BossModule module) : Components.StackWithCastTargets(mod
     {
         if (_blinded[slot])
         {
-            hints.Add("Kill mandragoras last incase you need to get blinded again.", false);
+            hints.Add("曼德拉草最後再殺，以免之後還需要再取得失明。", false);
         }
         else
         {
-            hints.Add("Stack to get blinded!", false);
+            hints.Add("集合以取得失明！", false);
         }
     }
 }
@@ -105,7 +105,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Get blinded by the Teary Twirl AOE from the mandragoras.\nBlindness makes you immune to all the gaze attacks.\nThe eyes in act 2 are weak to lightning damage.");
+        hints.Add("去吃曼德拉草的「催淚旋轉」範圍取得失明。\n失明狀態下可以免疫所有視線攻擊。\n第 2 幕的眼睛怕雷屬性傷害。");
     }
 }
 

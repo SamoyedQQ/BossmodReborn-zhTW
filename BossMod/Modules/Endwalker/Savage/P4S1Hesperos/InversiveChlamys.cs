@@ -53,19 +53,19 @@ class InversiveChlamys(BossModule module) : BossComponent(module)
             // we should be grabbing tethers
             if (_tetherTargets.None())
             {
-                hints.Add("Tethers: prepare to intercept", false);
+                hints.Add("連線：準備攔截", false);
             }
             else if (!_tetherTargets[slot])
             {
-                hints.Add("Tethers: intercept!");
+                hints.Add("連線：去攔！");
             }
             else if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _aoeRange).Any())
             {
-                hints.Add("Tethers: GTFO from others!");
+                hints.Add("連線：快離開其他人！");
             }
             else
             {
-                hints.Add("Tethers: OK", false);
+                hints.Add("連線：沒問題", false);
             }
         }
         else
@@ -73,19 +73,19 @@ class InversiveChlamys(BossModule module) : BossComponent(module)
             // we should be passing tethers
             if (_tetherTargets.None())
             {
-                hints.Add("Tethers: prepare to pass", false);
+                hints.Add("連線：準備交接", false);
             }
             else if (_tetherTargets[slot])
             {
-                hints.Add("Tethers: pass!");
+                hints.Add("連線：交出去！");
             }
             else if (_tetherInAOE[slot])
             {
-                hints.Add("Tethers: GTFO from aoe!");
+                hints.Add("連線：快離開範圍！");
             }
             else
             {
-                hints.Add("Tethers: avoid", false);
+                hints.Add("連線：避開", false);
             }
         }
     }
@@ -95,7 +95,7 @@ class InversiveChlamys(BossModule module) : BossComponent(module)
         var forbidden = Raid.WithSlot(true, true, true).IncludedInMask(_tetherForbidden).FirstOrDefault().Item2;
         if (forbidden != null)
         {
-            hints.Add($"Intercept: {(forbidden.Role is Role.Tank or Role.Healer ? "DD" : "Tanks/Healers")}");
+            hints.Add($"攔截者：{(forbidden.Role is Role.Tank or Role.Healer ? "DD" : "Tanks/Healers")}");
         }
     }
 

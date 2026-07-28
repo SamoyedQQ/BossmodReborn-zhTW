@@ -33,7 +33,7 @@ class BirdDistance(BossModule module, uint watchedBirdsID) : BossComponent(modul
             var bird = watchedBirds[i];
             if (!bird.IsDead && bird.TargetID == actor.InstanceID && _birdsAtRisk[i])
             {
-                hints.Add("Drag bird away!");
+                hints.Add("把鳥拉走！");
                 return;
             }
         }

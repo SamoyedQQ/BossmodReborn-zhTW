@@ -40,7 +40,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var magus = magi[i];
                 if (!magus.IsDead)
                 {
-                    hints.Add($"{magus.Name} is immune to magical damage!");
+                    hints.Add($"{magus.Name} 免疫魔法傷害！");
                     break;
                 }
             }
@@ -54,7 +54,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var viking = vikings[i];
                 if (!viking.IsDead)
                 {
-                    hints.Add($"{viking.Name} is immune to physical damage!");
+                    hints.Add($"{viking.Name} 免疫物理傷害！");
                     return;
                 }
             }
@@ -66,7 +66,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} casts Silence which should be interrupted.\nCondensed Libra puts a debuff on you. Use Diamondback to survive the\nfollowing attack. Alternatively you can cleanse the debuff with Exuviation.");
+        hints.Add($"{Module.PrimaryActor.Name} 會施放「沉默」，應該要打斷。\n「濃縮天秤」會給你一個減益，用「鑽石背」硬吃接下來的攻擊，\n或者用「金蟬脫殼」解掉該減益。");
     }
 }
 

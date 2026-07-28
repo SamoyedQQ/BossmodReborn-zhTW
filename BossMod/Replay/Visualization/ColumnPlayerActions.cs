@@ -170,11 +170,11 @@ public sealed class ColumnPlayerActions : Timeline.ColumnGroup
 
     public void DrawConfig(UITree tree)
     {
-        if (ImGui.Button("Show all"))
+        if (ImGui.Button("全部顯示"))
             foreach (var col in Columns)
                 col.Width = ColumnGenericHistory.DefaultWidth;
         ImGui.SameLine();
-        if (ImGui.Button("Hide all"))
+        if (ImGui.Button("全部隱藏"))
             foreach (var col in Columns)
                 col.Width = 0;
 

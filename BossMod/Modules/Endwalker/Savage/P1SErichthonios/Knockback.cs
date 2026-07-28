@@ -37,7 +37,7 @@ class Knockback : BossComponent
     {
         if (Module.PrimaryActor.CastInfo != null && actor == _knockbackTarget && !Arena.InBounds(_knockbackPos))
         {
-            hints.Add("About to be knocked into wall!");
+            hints.Add("快被擊退撞牆了！");
         }
 
         var aoeRange = _isFlare ? _flareRange : _holyRange;
@@ -49,11 +49,11 @@ class Knockback : BossComponent
                 // check that raid is stacked on actor, except for vulnerable target (note that raid never stacks if knockback target is actor, since he is current aoe target)
                 if (_knockbackTarget != null && actor.Position.InCircle(_knockbackPos, aoeRange))
                 {
-                    hints.Add("GTFO from co-tank!");
+                    hints.Add("快離開另一位坦克！");
                 }
                 if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, aoeRange).Count() < 7)
                 {
-                    hints.Add("Stack with raid!");
+                    hints.Add("和隊伍集合！");
                 }
             }
             else
@@ -61,11 +61,11 @@ class Knockback : BossComponent
                 // check that raid is spread from actor
                 if (actor == _knockbackTarget)
                 {
-                    hints.Add("Press invul!");
+                    hints.Add("開無敵！");
                 }
                 if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, aoeRange).Any())
                 {
-                    hints.Add("GTFO from raid!");
+                    hints.Add("快離開隊伍！");
                 }
             }
         }
@@ -81,7 +81,7 @@ class Knockback : BossComponent
                 // check that actor is stacked with tank
                 if (!actor.Position.InCircle(target.Position, aoeRange))
                 {
-                    hints.Add("Stack with target!");
+                    hints.Add("和目標集合！");
                 }
             }
             else
@@ -90,7 +90,7 @@ class Knockback : BossComponent
                 var pos = actor == _knockbackTarget ? _knockbackPos : actor.Position;
                 if (pos.InCircle(target.Position, aoeRange))
                 {
-                    hints.Add("GTFO from target!");
+                    hints.Add("快離開目標！");
                 }
             }
         }

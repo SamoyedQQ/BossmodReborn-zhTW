@@ -93,7 +93,7 @@ class FlamesOfFuryBait(BossModule module) : Components.GenericBaitAway(module, c
         if (CurrentBaits[0].Target != actor)
             base.AddHints(slot, actor, hints);
         else
-            hints.Add("Bait away! (3 times)");
+            hints.Add("引導到遠處！（三次）");
     }
 }
 

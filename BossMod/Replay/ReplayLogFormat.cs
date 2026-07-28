@@ -2,16 +2,16 @@
 
 public enum ReplayLogFormat
 {
-    [PropertyDisplay("Compressed binary")]
+    [PropertyDisplay("壓縮二進位")]
     BinaryCompressed,
 
-    [PropertyDisplay("Raw binary")]
+    [PropertyDisplay("原始二進位")]
     BinaryUncompressed,
 
-    [PropertyDisplay("Condensed text")]
+    [PropertyDisplay("精簡文字")]
     TextCondensed,
 
-    [PropertyDisplay("Verbose text")]
+    [PropertyDisplay("詳細文字")]
     TextVerbose,
 }
 

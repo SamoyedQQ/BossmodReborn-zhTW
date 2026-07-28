@@ -235,7 +235,7 @@ sealed class OverwhelmingCharge(BossModule module) : Components.GenericAOEs(modu
                     break;
                 }
             }
-            hints.Add("Wait inside safespot for knockback!", !actorInSafespot);
+            hints.Add("待在安全點等擊退！", !actorInSafespot);
         }
     }
 }

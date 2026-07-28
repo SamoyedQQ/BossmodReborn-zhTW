@@ -14,7 +14,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("For this stage Ice Spikes and Bomb Toss are recommended spells.\nUse Ice Spikes to instantly kill roselets once they become aggressive.\nHydnora in act 2 is weak against water and strong against earth spells.");
+        hints.Add("這一關建議帶「冰棘」與「投擲炸彈」。\n玫瑰怪一變得有攻擊性，就用「冰棘」秒掉它們。\n第 2 幕的海德諾拉怕水、抗土系魔法。");
     }
 }
 

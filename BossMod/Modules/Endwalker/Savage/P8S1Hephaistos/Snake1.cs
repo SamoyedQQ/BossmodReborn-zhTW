@@ -18,7 +18,7 @@ class Snake1(BossModule module) : PetrifactionCommon(module)
 
         if (_players[slot].Order >= 0)
         {
-            hints.Add($"Order: {(_players[slot].IsExplode ? "explode" : "petrify")} {_players[slot].Order + 1}", false);
+            hints.Add($"順序：{(_players[slot].IsExplode ? "explode" : "petrify")} {_players[slot].Order + 1}", false);
         }
     }
 

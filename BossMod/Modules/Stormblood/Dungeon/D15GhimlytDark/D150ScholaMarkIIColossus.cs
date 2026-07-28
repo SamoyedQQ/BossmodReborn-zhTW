@@ -51,7 +51,7 @@ class UnbreakableCermetBlade(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Go under shield!", !aoe.Check(actor.Position));
+            hints.Add("躲進護盾！", !aoe.Check(actor.Position));
         }
     }
 }

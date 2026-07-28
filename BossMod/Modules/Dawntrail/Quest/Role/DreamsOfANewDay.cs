@@ -129,7 +129,7 @@ sealed class CradleOfTheSleepless(BossModule module) : Components.GenericAOEs(mo
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go behind shield or duty fails!", !aoe.Check(actor.Position));
+        hints.Add("躲到護盾後面，否則任務失敗！", !aoe.Check(actor.Position));
     }
 }
 

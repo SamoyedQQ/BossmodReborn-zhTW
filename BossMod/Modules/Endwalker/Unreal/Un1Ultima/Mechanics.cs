@@ -37,19 +37,19 @@ class Mechanics(BossModule module) : BossComponent(module)
             if (Module.PrimaryActor.TargetID == actor.InstanceID)
             {
                 if (_tankStacks[slot] >= 4)
-                    hints.Add("Pass aggro to co-tank!");
+                    hints.Add("把仇恨交給另一位坦克！");
             }
             else
             {
                 if (mtSlot >= 0 && _tankStacks[mtSlot] >= 4)
-                    hints.Add("Taunt boss!");
+                    hints.Add("嘲諷王！");
             }
         }
 
         var mt = WorldState.Party[mtSlot];
         if (slot != mtSlot && mt != null && (_aoeCleave.Check(actor.Position, mt) || _aoeDiffractive.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(mt.Position - Module.PrimaryActor.Position))))
         {
-            hints.Add("GTFO from tank!");
+            hints.Add("快離開坦克！");
         }
 
         // TODO: reconsider whether we really care about spread for vents/lasers...
@@ -65,17 +65,17 @@ class Mechanics(BossModule module) : BossComponent(module)
 
         if (_magitekOffset != null && _aoeMagitekRay.Check(actor.Position, Module.PrimaryActor.Position, Module.PrimaryActor.Rotation + _magitekOffset.Value))
         {
-            hints.Add("GTFO from ray aoe!");
+            hints.Add("快離開光線範圍！");
         }
 
         if (_orbKiters.Contains(actor.InstanceID))
         {
-            hints.Add("Kite the orb!");
+            hints.Add("拉著球跑！");
         }
 
         if (Module.Enemies((uint)OID.MagitekBit).Any(bit => bit.CastInfo != null && _aoeAssaultCannon.Check(actor.Position, bit)))
         {
-            hints.Add("GTFO from bit aoe!");
+            hints.Add("快離開浮遊砲範圍！");
         }
 
         // TODO: large detonations

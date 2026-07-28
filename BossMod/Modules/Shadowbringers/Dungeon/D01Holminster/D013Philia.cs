@@ -98,9 +98,9 @@ sealed class Fetters(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (chaintarget != null && !chainsactive)
-            hints.Add($"{chaintarget.Name} is about to be fettered!");
+            hints.Add($"{chaintarget.Name} 快要被束縛了！");
         else if (chaintarget != null && chainsactive)
-            hints.Add($"Destroy fetters on {chaintarget.Name}!");
+            hints.Add($"打斷 {chaintarget.Name} 身上的鎖鏈！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -201,7 +201,7 @@ sealed class PendulumFlare(BossModule module) : Components.BaitAwayIcon(module, 
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("引導到遠處！");
         }
     }
 }

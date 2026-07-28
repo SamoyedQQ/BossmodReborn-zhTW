@@ -13,7 +13,7 @@ class UnnaturalWail(BossModule module) : Components.UniformStackSpread(module, 6
         if (_spreadResolve == default || _stackResolve == default)
             return;
         var orderHint = _spreadResolve > _stackResolve ? $"Stack -> Spread" : $"Spread -> Stack";
-        hints.Add($"Debuff order: {orderHint}");
+        hints.Add($"減益順序：{orderHint}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

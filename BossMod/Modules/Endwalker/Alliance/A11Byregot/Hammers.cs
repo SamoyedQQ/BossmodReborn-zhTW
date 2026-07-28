@@ -173,7 +173,7 @@ class HammersSpire(BossModule module) : Components.SimpleAOEs(module, (uint)AID.
     {
         if (_safespot != null)
         {
-            hints.Add("Prepare to go to upcoming safespot!");
+            hints.Add("準備前往接下來的安全點！");
         }
     }
 }

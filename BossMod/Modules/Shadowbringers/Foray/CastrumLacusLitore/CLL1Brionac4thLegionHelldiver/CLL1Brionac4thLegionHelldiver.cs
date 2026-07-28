@@ -151,7 +151,7 @@ sealed class BossHealths(BossModule module) : BossComponent(module)
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Top: {Module.PrimaryActor.HPRatio * 100f:f1}%, Bottom: {_bossHellDiver?.HPRatio * 100f:f1}%");
+        hints.Add($"上方：{Module.PrimaryActor.HPRatio * 100f:f1}%，下方：{_bossHellDiver?.HPRatio * 100f:f1}%");
     }
 }
 

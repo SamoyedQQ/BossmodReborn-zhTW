@@ -17,11 +17,11 @@ class DespairUnforgotten(BossModule module) : BossComponent(module)
         {
             case State.Donut:
             case State.Stack:
-                hints.Add("Stay in center", false);
+                hints.Add("待在中央", false);
                 break;
             case State.Spread:
             case State.Flare:
-                hints.Add("Go to edge", false);
+                hints.Add("跑到邊緣", false);
                 break;
         }
     }

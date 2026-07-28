@@ -151,7 +151,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will spawn Bombs and Magitek Explosives throughout the fight.\nUse Snort to push away Bombs from Magitek Explosives and bait Fireballs\naway from the MEs. Meanwhile destroy the MEs asap because they will blow\nup on their own after about 35s. If any ME detonates you will be wiped.\nThe MEs are weak against water abilities and strong against fire attacks.");
+        hints.Add($"{Module.PrimaryActor.Name} 全程都會召喚炸彈與魔導炸藥。\n用「鼻息」把炸彈推離魔導炸藥，並把火球引導到遠離魔導炸藥的地方。\n同時盡快打掉魔導炸藥，因為它們約 35 秒後會自行引爆，\n只要有一顆爆炸就會滅團。\n魔導炸藥怕水系、抗火系攻擊。");
     }
 }
 
@@ -168,7 +168,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         var explosive = explosives[0];
         if (!explosive.IsDead)
         {
-            hints.Add($"A {explosive!.Name} spawned, destroy it asap.");
+            hints.Add($"出現了 {explosive!.Name}，盡快打掉。");
         }
     }
 
@@ -181,7 +181,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         var explosive = explosives[0];
         if (explosive.IsTargetable)
         {
-            hints.Add($"Explosion in ca.: {Math.Max(35f - (WorldState.CurrentTime - _activation).TotalSeconds, 0.0f):f1}s");
+            hints.Add($"大約 {Math.Max(35f - (WorldState.CurrentTime - _activation).TotalSeconds, 0.0f):f1} 秒後爆炸");
         }
     }
 

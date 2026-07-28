@@ -41,7 +41,7 @@ public class UIBitmapEditor
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Map", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, ScreenSize.X);
+        ImGui.TableSetupColumn("地圖", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoClip, ScreenSize.X);
         ImGui.TableSetupColumn("Control");
 
         ImGui.TableNextRow();
@@ -77,13 +77,13 @@ public class UIBitmapEditor
     {
         DrawModeButtons();
         DrawUndoRedoButtons();
-        UIMisc.HelpMarker("Wheel to zoom, shift-wheel to change brush size");
+        UIMisc.HelpMarker("滾輪縮放，Shift＋滾輪調整筆刷大小");
         ImGui.SameLine();
-        ImGui.TextUnformatted($"Brush radius: {BrushRadius}");
+        ImGui.TextUnformatted($"筆刷半徑：{BrushRadius}");
         if (HoveredPixel.x >= 0 && HoveredPixel.y >= 0)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted($"Hovered pixel: {HoveredPixel.x}x{HoveredPixel.y}");
+            ImGui.TextUnformatted($"滑鼠所在像素：{HoveredPixel.x}x{HoveredPixel.y}");
         }
     }
 
@@ -105,11 +105,11 @@ public class UIBitmapEditor
     protected void DrawUndoRedoButtons()
     {
         using (ImRaii.Disabled(!CanUndo()))
-            if (ImGui.Button("Undo"))
+            if (ImGui.Button("復原"))
                 Undo();
         ImGui.SameLine();
         using (ImRaii.Disabled(!CanRedo()))
-            if (ImGui.Button("Redo"))
+            if (ImGui.Button("重做"))
                 Redo();
     }
 

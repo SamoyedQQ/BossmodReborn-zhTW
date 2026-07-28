@@ -20,11 +20,11 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
     {
         if (_adds.Any(a => a.buff == Buff.Sword && a.actor.CastInfo?.TargetID == actor.InstanceID && a.actor.CastInfo.IsSpell(AID.HolyBladedance)))
         {
-            hints.Add("Mitigate NOW!");
+            hints.Add("馬上減傷！");
         }
         if (_adds.Any(a => a.buff == Buff.Shield && a.actor.TargetID != actor.InstanceID && a.actor.InstanceID == actor.TargetID))
         {
-            hints.Add("Swap target!");
+            hints.Add("換目標！");
         }
     }
 
@@ -32,13 +32,13 @@ sealed class SwordShieldOfTheHeavens(BossModule module) : BossComponent(module)
     {
         if (_adds.Count(a => !AddActive(a.actor)) == 2 && _adds[0].actor.Position.InCircle(_adds[1].actor.Position, 10f)) // TODO: verify range
         {
-            hints.Add("Separate adds!");
+            hints.Add("把小怪分開！");
         }
 
         var focus = _adds.Find(a => a.buff == Buff.Sword);
         if (focus.actor != null)
         {
-            hints.Add($"Focus on {focus.actor.Name}!");
+            hints.Add($"集中打 {focus.actor.Name}！");
         }
     }
 

@@ -19,12 +19,12 @@ class FlukeGale(BossModule module) : Components.GenericKnockback(module)
     {
         base.AddHints(slot, actor, hints);
         if (_debuffs[slot] != Debuff.None)
-            hints.Add($"Debuff: {(_debuffs[slot] == Debuff.BubbleWeave ? "bubble" : "bind")}", false);
+            hints.Add($"減益：{(_debuffs[slot] == Debuff.BubbleWeave ? "bubble" : "bind")}", false);
         if (_resolution != Resolve.None && _debuffs[slot] != Debuff.None && Gales.Count == 4 && _crystals != null)
         {
             var finalPos = CalculateMovements(slot, actor).LastOrDefault((actor.Position, actor.Position)).Item2;
             if (!SafeZones(slot).Any(c => _safeZone.Check(finalPos, c, default)))
-                hints.Add("Aim towards safe zone!");
+                hints.Add("朝安全區跑！");
         }
     }
 

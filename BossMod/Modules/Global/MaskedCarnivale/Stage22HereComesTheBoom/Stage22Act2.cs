@@ -31,7 +31,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} spawns grenades and gas bombs during the fight. Just as in\nact 1 the grenades must be killed in one hit each or they will wipe you.\nUse Sticky Tongue to pull Gas Bombs to the boss so they interrupt the enrage.\nYou can start the Final Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"{Module.PrimaryActor.Name} 戰鬥中會召喚手榴彈與瓦斯彈。\n和第 1 幕一樣，每顆手榴彈都要一擊打掉，否則會滅團。\n用「黏舌」把瓦斯彈拉到王身上來打斷狂暴。\n王剩約 50% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 
@@ -48,7 +48,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var grenade = grenades[i];
                 if (!grenade.IsDead)
                 {
-                    hints.Add($"{grenade.Name} in one hit or it will wipe you! It got 543 HP.");
+                    hints.Add($"{grenade.Name} 必須一擊打掉，否則會滅團！它有 543 血。");
                     break;
                 }
             }
@@ -62,7 +62,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
                 var bomb = bombs[i];
                 if (!bomb.IsDead)
                 {
-                    hints.Add($"Use Sticky Tongue to pull the {bomb.Name} to the bos\nto interrupt the enrage!");
+                    hints.Add($"用「黏舌」把 {bomb.Name} 拉到王身上以打斷狂暴！");
                     return;
                 }
             }

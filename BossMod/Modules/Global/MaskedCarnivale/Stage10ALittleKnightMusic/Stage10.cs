@@ -34,12 +34,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast King's Will during the fight. Interrupt it with\nFlying Sardine or he will become stronger each time. After 3 casts he\nstarts using the interruptible enrage Black Nebula.");
+        hints.Add($"{Module.PrimaryActor.Name} 戰鬥中會施放「王之意志」，用「飛翔沙丁魚」打斷，\n否則他每施放一次就會變強。施放 3 次後，他會開始使用\n可被打斷的狂暴技「黑暗星雲」。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add($"Requirement for achievement: Let {Module.PrimaryActor.Name} cast King's Will 3 times.", false);
+        hints.Add($"成就條件：讓 {Module.PrimaryActor.Name} 施放 3 次「王之意志」。", false);
     }
 }
 

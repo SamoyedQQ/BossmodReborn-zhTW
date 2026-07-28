@@ -29,18 +29,18 @@ sealed class HeavensflameKnockback(BossModule module) : Components.SimpleKnockba
             return;
 
         if (Casters.Count > 0 && IsImmune(slot, WorldState.CurrentTime))
-            hints.Add("Cancel knockback immunity!");
+            hints.Add("取消防擊退！");
 
         var actorAdjPos = _playerAdjustedPositions[slot];
         if (!Arena.InBounds(actorAdjPos))
-            hints.Add("About to be knocked into wall!");
+            hints.Add("快被擊退撞牆了！");
 
         if (Raid.WithSlot(false, true, true).Exclude(actor).WhereSlot(s => _playerAdjustedPositions[s].InCircle(actorAdjPos, _aoeRadius)).Any())
-            hints.Add("Spread!");
+            hints.Add("散開！");
 
         var partner = FindTetheredPartner(slot);
         if (partner >= 0 && _playerAdjustedPositions[partner].InCircle(actorAdjPos, _tetherBreakDistance))
-            hints.Add("Aim to break tether!");
+            hints.Add("對準以拉斷連線！");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

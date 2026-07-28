@@ -294,7 +294,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
 
     private void ContextMenuDirectorUpdate(WorldState.OpDirectorUpdate op)
     {
-        if (ImGui.MenuItem($"Filter out type {op.UpdateID:X8}"))
+        if (ImGui.MenuItem($"濾掉類型 {op.UpdateID:X8}"))
         {
             _filteredDirectorUpdateTypes.Add(op.UpdateID);
             _nodesUpToDate = false;
@@ -304,7 +304,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuActor(ActorState.Operation op)
     {
         var oid = replay.FindParticipant(op.InstanceID, op.Timestamp)!.OID;
-        if (ImGui.MenuItem($"Filter out OID {oid:X}"))
+        if (ImGui.MenuItem($"濾掉 OID {oid:X}"))
         {
             _filteredOIDs.Add(oid);
             _nodesUpToDate = false;
@@ -316,7 +316,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
         ContextMenuActor(op);
         foreach (var s in FindStatuses(op.InstanceID, op.Index, op.Timestamp))
         {
-            if (ImGui.MenuItem($"Filter out {Utils.StatusString(s.ID)}"))
+            if (ImGui.MenuItem($"濾掉 {Utils.StatusString(s.ID)}"))
             {
                 _filteredStatuses.Add(s.ID);
                 _nodesUpToDate = false;
@@ -328,7 +328,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     {
         ContextMenuActor(op);
         var cast = FindCast(replay.FindParticipant(op.InstanceID, op.Timestamp), op.Timestamp, op.Value != null);
-        if (cast != null && ImGui.MenuItem($"Filter out {cast.ID}"))
+        if (cast != null && ImGui.MenuItem($"濾掉 {cast.ID}"))
         {
             _filteredActions.Add(cast.ID);
             _nodesUpToDate = false;
@@ -338,7 +338,7 @@ sealed class OpList(Replay replay, Replay.Encounter? enc, BossModuleRegistry.Inf
     private void ContextMenuEventCast(ActorState.OpCastEvent op)
     {
         ContextMenuActor(op);
-        if (ImGui.MenuItem($"Filter out {op.Value.Action}"))
+        if (ImGui.MenuItem($"濾掉 {op.Value.Action}"))
         {
             _filteredActions.Add(op.Value.Action);
             _nodesUpToDate = false;

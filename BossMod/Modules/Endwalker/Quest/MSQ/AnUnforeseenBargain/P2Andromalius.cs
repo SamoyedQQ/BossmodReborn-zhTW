@@ -139,7 +139,7 @@ sealed class Shield(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref _aoe[0];
-        hints.Add("Go under shield!", !aoe.Check(actor.Position));
+        hints.Add("躲進護盾！", !aoe.Check(actor.Position));
     }
 
     public override void OnCastFinished(Actor caster, ActorCastInfo spell)

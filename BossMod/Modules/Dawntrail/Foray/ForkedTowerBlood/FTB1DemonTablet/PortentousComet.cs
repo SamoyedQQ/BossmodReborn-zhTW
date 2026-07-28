@@ -43,7 +43,7 @@ sealed class PortentousCometeorBait(BossModule module) : Components.GenericBaitA
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Take bait to side with meteor!");
+            hints.Add("把引導點帶到有隕石的那一側！");
         }
     }
 

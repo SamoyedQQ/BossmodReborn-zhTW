@@ -21,7 +21,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("To beat this stage in a timely manner,\nyou should have at least one spell of each element.\n(Water, Fire, Ice, Lightning, Earth and Wind)");
+        hints.Add("想在時間內過關，\n你至少要有每種屬性各一個魔法。\n（水、火、冰、雷、土、風）");
     }
 }
 
@@ -29,7 +29,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Pudding is weak to wind spells.\nMarshmallow is weak to ice spells.\nBavarois is weak to earth spells.");
+        hints.Add("布丁怕風系魔法。\n棉花糖怕冰系魔法。\n巴伐利亞奶凍怕土系魔法。");
     }
 }
 

@@ -71,7 +71,7 @@ class AddEnrage(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_enrage != default)
-            hints.Add($"Enrage in {(_enrage - WorldState.CurrentTime).TotalSeconds:f1}s");
+            hints.Add($"{(_enrage - WorldState.CurrentTime).TotalSeconds:f1} 秒後狂暴");
     }
 
     public override void Update()

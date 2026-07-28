@@ -15,7 +15,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
             var inRisk = false;
             if (player != default)
             {
-                hints.Add($"Order: {player.Order} -", false);
+                hints.Add($"順序：{player.Order} －", false);
             }
             for (var i = 0; i < 8; ++i)
             {
@@ -29,7 +29,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
                 var partner = exp.Actor;
                 if (exp.Order == player.Order)
                 {
-                    hints.Add($"Partner: {partner.Name} in {remaining:f0}s", check);
+                    hints.Add($"搭檔：{partner.Name}，{remaining:f0} 秒後", check);
                 }
                 else if (check)
                 {
@@ -41,7 +41,7 @@ sealed class WavelengthAlphaBeta(BossModule module) : BossComponent(module)
             }
             if (inRisk)
             {
-                hints.Add($"GTFO from incorrect stacks!");
+                hints.Add($"快離開錯誤的集合點！");
             }
         }
     }

@@ -63,7 +63,7 @@ sealed class CandescentRayTB(BossModule module) : Components.CastSharedTankbuste
     {
         if (Target == null)
             return;
-        hints.Add("Stack with Wuk Lamat!");
+        hints.Add("和悟空拉瑪特集合！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -118,7 +118,7 @@ sealed class OrbCollecting(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (GetOrbs(Module).Count != 0)
-            hints.Add("Soak the orbs!");
+            hints.Add("吃球！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)

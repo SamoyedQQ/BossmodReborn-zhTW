@@ -11,7 +11,7 @@ sealed class DecisiveBattleStatus(BossModule module) : BossComponent(module)
         {
             if (target != assignedSlot && target.OID is (uint)OID.Triton or (uint)OID.Phobos or (uint)OID.Nereid)
             {
-                hints.Add($"Target {assignedSlot?.Name}!");
+                hints.Add($"打 {assignedSlot?.Name}！");
             }
         }
     }
@@ -113,7 +113,7 @@ sealed class DecisiveBattleAOEs(BossModule module) : Components.GenericAOEs(modu
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Stand inside AOE of assigned boss!", !aoe.Check(actor.Position));
+            hints.Add("站進被指派的王的範圍裡！", !aoe.Check(actor.Position));
         }
     }
 }

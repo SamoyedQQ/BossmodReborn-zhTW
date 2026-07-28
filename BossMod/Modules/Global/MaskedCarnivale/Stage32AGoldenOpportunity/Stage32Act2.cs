@@ -107,7 +107,7 @@ sealed class GoldenBeam(BossModule module) : Components.GenericAOEs(module)
         base.AddHints(slot, actor, hints);
         if (_aoe.Length != 0 && Module.Enemies((uint)OID.GildedMarionette).Count > 1)
         {
-            hints.Add("Use Diamondback outside of marked area!");
+            hints.Add("在標記區域外使用「鑽石背」！");
         }
     }
 }
@@ -173,7 +173,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.MagicResistance) != null)
         {
-            hints.Add($"{Module.PrimaryActor.Name} is immune to magic damage! (Destroy crystal to remove buff)");
+            hints.Add($"{Module.PrimaryActor.Name} 免疫魔法傷害！（打破水晶可移除該增益）");
         }
     }
 
@@ -181,11 +181,11 @@ sealed class Hints(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Electrocution) != null)
         {
-            hints.Add($"Cleanse Electrocution!");
+            hints.Add($"解掉感電！");
         }
         if (actor.FindStatus((uint)SID.Heavy) != null)
         {
-            hints.Add("Use Loom to dodge AOEs!");
+            hints.Add("用「浮空移動」閃開範圍！");
         }
     }
 }

@@ -26,11 +26,11 @@ class Transmission(BossModule module) : Components.CastCounter(module, (uint)AID
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_snakeInfection[slot])
-            hints.Add("Face away from raid", _clips[slot].Any());
+            hints.Add("背對隊伍", _clips[slot].Any());
         if (_wingInfection[slot])
-            hints.Add("Face raid", _clips[slot].Any());
+            hints.Add("面向隊伍", _clips[slot].Any());
         if (_clippedByOthers[slot] && ExpireImminent(slot))
-            hints.Add("Avoid transmission aoe!");
+            hints.Add("避開傳導範圍！");
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

@@ -110,7 +110,7 @@ sealed class LightningCage(BossModule module) : Components.GenericAOEs(module, (
                 }
             }
 
-            hints.Add($"Order: {Order[slot]}, position: {_gleams[slot] + Order[slot] - 1}", isActive && !safeExists);
+            hints.Add($"順序：{Order[slot]}，位置：{_gleams[slot] + Order[slot] - 1}", isActive && !safeExists);
         }
         base.AddHints(slot, actor, hints);
     }

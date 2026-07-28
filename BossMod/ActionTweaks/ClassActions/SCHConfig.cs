@@ -3,6 +3,6 @@
 [ConfigDisplay(Parent = typeof(ActionTweaksConfig))]
 class SCHConfig : ConfigNode
 {
-    [PropertyDisplay("Prevent use of 'Broil' too early when in pre-pull")]
+    [PropertyDisplay("開場前禁止過早使用「悶熱」")]
     public bool ForbidEarlyBroil = true;
 }

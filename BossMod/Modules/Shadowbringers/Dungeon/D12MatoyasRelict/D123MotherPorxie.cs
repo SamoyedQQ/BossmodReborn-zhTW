@@ -180,7 +180,7 @@ class Barbeque(BossModule module) : Components.GenericAOEs(module)
     {
         if (imminent)
         {
-            hints.Add("Go to the opposite side of the arena and work against getting sucked in!");
+            hints.Add("跑到場地的另一側，抵抗被吸過去！");
         }
     }
 }

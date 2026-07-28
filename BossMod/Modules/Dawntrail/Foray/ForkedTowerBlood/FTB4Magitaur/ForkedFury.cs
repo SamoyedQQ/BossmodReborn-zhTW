@@ -98,7 +98,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
     {
         if (active)
         {
-            hints.Add($"Targets closest and farthest player per square!");
+            hints.Add($"每一格分別點名最近與最遠的玩家！");
         }
     }
 
@@ -193,7 +193,7 @@ sealed class ForkedFury(BossModule module) : Components.GenericAOEs(module)
                     isTarget = true;
                 }
             }
-            hints.Add("Stay between tanks!", isTarget);
+            hints.Add("站在兩位坦克之間！", isTarget);
         }
     }
 

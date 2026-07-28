@@ -92,7 +92,7 @@ sealed class AuraSphere(BossModule module) : BossComponent(module)
         var orbs = GetOrbs(Module);
         var count = orbs.Count;
         if (count != 0)
-            hints.Add("Soak the orbs!");
+            hints.Add("吃球！");
     }
 
     public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints)
@@ -238,7 +238,7 @@ sealed class Allfire(BossModule module) : Components.GenericAOEs(module)
             return;
         }
         ref var aoe = ref AOEs.Ref(0);
-        hints.Add("Wait inside safespot for knockback!", !aoe.Check(actor.Position));
+        hints.Add("待在安全點等擊退！", !aoe.Check(actor.Position));
     }
 }
 

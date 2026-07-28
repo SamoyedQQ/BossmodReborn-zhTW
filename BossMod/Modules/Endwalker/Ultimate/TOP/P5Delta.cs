@@ -479,7 +479,7 @@ sealed class P5DeltaOversampledWaveCannon(BossModule module) : Components.Unifor
         if (_player == actor)
         {
             // ensure we hit only two intended targets
-            hints.Add("Aim monitor!", Raid.WithSlot(false, true, true).Exclude(actor).Any(ip => _shape.Check(ip.Item2.Position, actor.Position, actor.Rotation + _playerAngle) != _playerIntendedTargets[ip.Item1]));
+            hints.Add("對準監視者！", Raid.WithSlot(false, true, true).Exclude(actor).Any(ip => _shape.Check(ip.Item2.Position, actor.Position, actor.Rotation + _playerAngle) != _playerIntendedTargets[ip.Item1]));
         }
         else if (_player != null)
         {

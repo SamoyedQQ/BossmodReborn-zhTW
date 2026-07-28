@@ -89,7 +89,7 @@ class FallingRock(BossModule module) : Components.SpreadFromIcon(module, (uint)I
             {
                 if (!rubble[i].IsDead)
                 {
-                    hints.Add("Stack alone with rubble!");
+                    hints.Add("自己一個人跟碎石集合！");
                     return;
                 }
             }
@@ -272,7 +272,7 @@ class CratersWildRampage(BossModule module) : Components.GenericAOEs(module)
                     break;
                 }
             }
-            hints.Add("Go inside crater!", isRisky);
+            hints.Add("進到坑裡！", isRisky);
         }
         else
             base.AddHints(slot, actor, hints);

@@ -26,7 +26,7 @@ sealed class AIManager : IDisposable
         _wndAI = new AIManagementWindow(this);
         Autorot = autorot;
         Controller = new(autorot.WorldState, amex, movement);
-        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "Toggle AI mode" });
+        Service.CommandManager.AddHandler("/bmrai", new Dalamud.Game.Command.CommandInfo(OnCommand) { HelpMessage = "切換 AI 模式" });
     }
 
     public void SetAIPreset(Preset? p)
@@ -718,7 +718,7 @@ sealed class AIManager : IDisposable
         }
         else if (_config.EchoToChat)
         {
-            Service.ChatGui.PrintError($"Failed to find preset '{userInput}'");
+            Service.ChatGui.PrintError($"找不到預設組合「{userInput}」");
         }
     }
 }

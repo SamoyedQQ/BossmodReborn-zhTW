@@ -31,7 +31,7 @@ class Interact(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Module.PrimaryActor.IsTargetable)
-            hints.Add("Interact with control unit to continue!");
+            hints.Add("與控制單元互動以繼續！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

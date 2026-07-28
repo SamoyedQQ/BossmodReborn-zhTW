@@ -138,7 +138,7 @@ sealed class AnalysisManager : IDisposable
 
     public void Draw()
     {
-        ImGui.TextUnformatted($"{_replays.Count} logs found");
+        ImGui.TextUnformatted($"找到 {_replays.Count} 筆記錄");
         foreach (var n in _tree.Node("Global analysis"))
         {
             _global.Draw(_tree);

@@ -143,7 +143,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
             var left = leftHands[0];
             if (!left.IsDead)
             {
-                hints.Add($"{left.Name} will drain all your MP, kill it fast!");
+                hints.Add($"{left.Name} 會吸乾你的 MP，快點打掉！");
                 return;
             }
         }
@@ -153,14 +153,14 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         {
             var right = rightHands[0];
             if (!right.IsDead)
-                hints.Add($"{right.Name} will do multiple raidwides, kill it fast!");
+                hints.Add($"{right.Name} 會放多次全體攻擊，快點打掉！");
         }
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (actor.FindStatus((uint)SID.Throttle) != null)
-            hints.Add("You were doomed! Cleanse it with Exuviation."); // it is called throttle, but works exactly like any cleansable doom
+            hints.Add("你中了死宣！用「金蟬脫殼」解掉。"); // it is called throttle, but works exactly like any cleansable doom
     }
 }
 
@@ -168,7 +168,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Throttle on you which needs to be\ncleansed with Excuviation. It will also spawn two hands which need to be\nkilled asap. Focus the left hand first because it will drain all your MP.");
+        hints.Add($"{Module.PrimaryActor.Name} 會對你施放「窒息」，必須用「金蟬脫殼」解掉。\n它也會召喚兩隻手，要盡快打掉。先集中打左手，因為它會吸乾你的 MP。");
     }
 }
 

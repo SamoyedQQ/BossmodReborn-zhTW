@@ -116,11 +116,11 @@ sealed class InnerspaceVoidzone(BossModule module) : Components.GenericAOEs(modu
         var isInside = aoe.Check(actor.Position);
         if (slot == target && !ululation)
         {
-            hints.Add("Go inside puddle!", !isInside);
+            hints.Add("進到水窪裡！", !isInside);
         }
         else if (isInside)
         {
-            hints.Add("GTFO from AOE!");
+            hints.Add("快離開範圍！");
         }
     }
 }

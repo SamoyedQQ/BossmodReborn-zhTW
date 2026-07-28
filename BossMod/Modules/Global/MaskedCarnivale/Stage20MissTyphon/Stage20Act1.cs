@@ -21,12 +21,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Diamondback and Flying Sardine are essential for this stage. The Final\nSting combo (Off-guard->Bristle->Moonflute->Final Sting) can make act 3\nincluding the achievement much easier. Ultros in act 2 and 3 is weak to\nfire.");
+        hints.Add("這一關「鑽石背」與「飛翔沙丁魚」是必備。自爆連段\n（「弱化」→「厲齒」→「月笛」→「終極針」）能讓第 3 幕（含成就）\n輕鬆很多。第 2、3 幕的奧爾特羅斯怕火。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirement for achievement: Don't kill any tentacles in act 3", false);
+        hints.Add("成就條件：第 3 幕不要打掉任何觸手", false);
     }
 }
 

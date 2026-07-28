@@ -60,11 +60,11 @@ abstract class InfernWave(BossModule module, bool savage, bool showHints, int ma
         }
 
         if (numBaits > 1)
-            hints.Add("Baiting mulitple cones!");
+            hints.Add("同時引導多個扇形！");
         if (clipping)
-            hints.Add("GTFO from raid!");
+            hints.Add("快離開隊伍！");
         if (clipped)
-            hints.Add("GTFO from other bait!");
+            hints.Add("快離開其他引導點！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

@@ -32,9 +32,9 @@ class BeastlyBile(BossModule module) : Components.UniformStackSpread(module, 6, 
         if (_comet != null && IsStackTarget(actor))
         {
             if (_comet.Actors.Any(c => !Comet.IsActive(c) && c.Position.InCircle(actor.Position, StackRadius)))
-                hints.Add("GTFO from normal comets!");
+                hints.Add("快離開一般彗星！");
             if (!_comet.Actors.Any(c => Comet.IsActive(c) && c.Position.InCircle(actor.Position, StackRadius)))
-                hints.Add("Bait to glowing comet!");
+                hints.Add("引導到發光的彗星！");
         }
     }
 
@@ -88,7 +88,7 @@ class Thunderbolt(BossModule module) : Components.GenericBaitAway(module, (uint)
                 {
                     if (IsClippedBy(comets![i], ref bait))
                     {
-                        hints.Add("Aim away from comets!");
+                        hints.Add("對準遠離彗星的方向！");
                         return;
                     }
                 }

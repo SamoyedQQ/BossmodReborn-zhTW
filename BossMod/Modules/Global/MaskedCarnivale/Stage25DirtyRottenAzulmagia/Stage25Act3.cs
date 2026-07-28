@@ -59,7 +59,7 @@ sealed class Web(BossModule module) : BossComponent(module)
     {
         if (casting)
         {
-            hints.Add("Bait the Meteor to the edge of the arena!\nUse Loom to escape or Diamondback to survive.");
+            hints.Add("把隕石引導到場地邊緣！\n用「浮空移動」逃離，或用「鑽石背」硬吃。");
         }
     }
 }
@@ -103,7 +103,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"In this act {Module.PrimaryActor.Name} will switch between magic and physical reflects.\nSpend attention to that so you don't accidently kill yourself.\nAs soon as he starts casting Web go to the edge to bait Meteor, then use Loom\nto escape. You can start the Final Sting combination at about 50% health left.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"這一幕 {Module.PrimaryActor.Name} 會在反彈魔法與反彈物理之間切換，\n請注意別不小心把自己打死。\n他一開始詠唱「蛛網」就跑到邊緣引導隕石，再用「浮空移動」逃離。\n剩約 50% 血時可以開始自爆連段\n（「弱化」→「厲齒」→「月笛」→「終極針」）。");
     }
 }
 
@@ -114,11 +114,11 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         var primary = Module.PrimaryActor;
         if (primary.FindStatus((uint)SID.RepellingSpray) != null)
         {
-            hints.Add($"{primary.Name} will reflect all magic damage!");
+            hints.Add($"{primary.Name} 會反彈所有魔法傷害！");
         }
         else if (primary.FindStatus((uint)SID.IceSpikes) != null)
         {
-            hints.Add($"{primary.Name} will reflect all physical damage!");
+            hints.Add($"{primary.Name} 會反彈所有物理傷害！");
         }
     }
 
@@ -126,7 +126,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Doom) != null)
         {
-            hints.Add("You were doomed! Cleanse it with Exuviation or finish the act fast.");
+            hints.Add("你中了死宣！用「金蟬脫殼」解掉，或趕快結束這一幕。");
         }
     }
 }

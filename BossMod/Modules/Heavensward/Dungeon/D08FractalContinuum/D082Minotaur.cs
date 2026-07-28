@@ -94,7 +94,7 @@ class OneOneOneOneTonzeSwing(BossModule module) : BossComponent(module)
         {
             if (_incubators[i].IsTargetable)
             {
-                hints.Add("Use an incubator to stun the boss!");
+                hints.Add("用培養槽暈住王！");
                 return;
             }
         }

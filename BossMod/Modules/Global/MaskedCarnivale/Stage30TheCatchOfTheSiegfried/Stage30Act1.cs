@@ -100,7 +100,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.MagitekField) != null)
         {
-            hints.Add($"{Module.PrimaryActor.Name} will reflect all magic damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 會反彈所有魔法傷害！");
         }
     }
 
@@ -108,7 +108,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Bind) != null)
         {
-            hints.Add("You were bound! Cleanse it with Exuviation.");
+            hints.Add("你被束縛了！用「金蟬脫殼」解掉。");
         }
     }
 }
@@ -117,12 +117,12 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will have phases where all magic damage gets reflected.\nExuviation, a melee ability and fire, wind and ice spells are recommended.");
+        hints.Add($"{Module.PrimaryActor.Name} 會有反彈所有魔法傷害的階段。\n建議帶「金蟬脫殼」、一個近戰技，以及火、風、冰系魔法。");
     }
 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
-        hints.Add("Requirements for achievement: Take no damage, use all 6 magic elements,\nuse all 3 melee types, kill all 3 clones in act3 and finish faster than ideal time.", false);
+        hints.Add("成就條件：不受任何傷害、用滿 6 種屬性魔法、用滿 3 種近戰類型、\n在第 3 幕打掉全部 3 個分身，並在理想時間內完成。", false);
     }
 }
 

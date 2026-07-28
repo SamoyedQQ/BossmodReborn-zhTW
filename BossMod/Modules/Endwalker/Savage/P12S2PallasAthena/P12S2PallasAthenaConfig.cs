@@ -3,7 +3,7 @@
 [ConfigDisplay(Order = 0x1C2, Parent = typeof(EndwalkerConfig))]
 public class P12S2PallasAthenaConfig() : ConfigNode()
 {
-    [PropertyDisplay("Pangenesis: tower assignment strategy")]
-    [PropertyCombo("2+0: first towers are soaked by short color and 0 unstable; they both then go north for second towers", "2+1: first towers are soaked by short color and 1 unstable; they both then go to different second towers")]
+    [PropertyDisplay("泛生論：塔的指派策略")]
+    [PropertyCombo("2+0：第一批塔由短連線顏色與 0 個不穩定者踩，之後兩人一起往北踩第二批塔", "2+1：第一批塔由短連線顏色與 1 個不穩定者踩，之後兩人分開踩不同的第二批塔")]
     public bool PangenesisFirstStack = true;
 }

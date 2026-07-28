@@ -116,7 +116,7 @@ class Breakthrough(BossModule module) : Components.GenericAOEs(module)
                 break;
             }
         }
-        hints.Add("Share damage inside wildcharge!", risky);
+        hints.Add("站進狂野衝鋒分擔傷害！", risky);
     }
 }
 

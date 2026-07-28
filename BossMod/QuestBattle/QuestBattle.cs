@@ -402,10 +402,10 @@ public abstract class QuestBattle : ZoneModule
 
     public void DrawDebugInfo()
     {
-        if (UIMisc.Button("Leave duty", !ImGui.GetIO().KeyShift, "Hold shift to leave"))
+        if (UIMisc.Button("退出任務", !ImGui.GetIO().KeyShift, "按住 Shift 以退出"))
             _abandonDuty?.Invoke(false);
         ImGui.SameLine();
-        UIMisc.HelpMarker("Attempt to leave duty by directly sending the \"abandon duty\" packet, which may be able to bypass the out-of-combat restriction. Only works in some duties.");
+        UIMisc.HelpMarker("直接送出「放棄任務」封包來嘗試退出任務，這樣有機會繞過必須脫離戰鬥的限制。只在部分任務中有效。");
 
         ImGui.Text($"Module: {GetType().Name}");
         DrawObjectives();
@@ -414,12 +414,12 @@ public abstract class QuestBattle : ZoneModule
         ImGui.Separator();
         ImGui.Spacing();
 
-        ImGui.TextUnformatted($"Zone: {World.CurrentZone} / CFC: {World.CurrentCFCID}");
+        ImGui.TextUnformatted($"地區：{World.CurrentZone} / 副本條件：{World.CurrentCFCID}");
         ImGui.SameLine();
         DrawGenerateModule();
         if (World.Party.Player() is Actor player)
         {
-            ImGui.TextUnformatted($"Position: {Utils.Vec3String(player.PosRot.XYZ())}");
+            ImGui.TextUnformatted($"座標：{Utils.Vec3String(player.PosRot.XYZ())}");
             ImGui.SameLine();
             if (ImGui.Button("Copy vec"))
             {
@@ -438,19 +438,19 @@ public abstract class QuestBattle : ZoneModule
             }
             if (World.Actors.Find(player.TargetID) is Actor tar)
             {
-                ImGui.TextUnformatted($"Target: {tar.Name} ({tar.Type}; {tar.OID:X}) (hb={tar.HitboxRadius})");
-                ImGui.TextUnformatted($"Distance: {player.DistanceToHitbox(tar)}");
-                ImGui.TextUnformatted($"Angle: {player.AngleTo(tar)}");
+                ImGui.TextUnformatted($"目標：{tar.Name}（{tar.Type}；{tar.OID:X}）（判定半徑={tar.HitboxRadius}）");
+                ImGui.TextUnformatted($"距離：{player.DistanceToHitbox(tar)}");
+                ImGui.TextUnformatted($"角度：{player.AngleTo(tar)}");
             }
 
             ImGui.Spacing();
             ImGui.Separator();
             ImGui.Spacing();
 
-            if (ImGui.Button("Record position"))
+            if (ImGui.Button("記錄位置"))
                 _debugWaymarks.Add(player.Position);
 
-            if (ImGui.Button("Copy all"))
+            if (ImGui.Button("全部複製"))
                 ImGui.SetClipboardText(string.Join(", ", _debugWaymarks.Select(w => $"new({w.X:F2}f, {w.Z:F2}f)")));
 
             foreach (var w in _debugWaymarks)
@@ -643,10 +643,10 @@ public abstract class QuestBattle : ZoneModule
 
         ImGui.SameLine();
 
-        if (ImGui.Button("Skip current step"))
+        if (ImGui.Button("略過目前步驟"))
             CurrentObjectiveIndex++;
         ImGui.SameLine();
-        if (ImGui.Button("Restart from step 1"))
+        if (ImGui.Button("從第 1 步重新開始"))
             CurrentObjectiveIndex = 0;
 
         ImGui.Spacing();

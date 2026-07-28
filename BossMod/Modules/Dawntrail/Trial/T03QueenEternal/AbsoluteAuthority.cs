@@ -9,7 +9,7 @@ sealed class AbsoluteAuthorityFlare(BossModule module) : Components.BaitAwayIcon
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("引導到遠處！");
         }
     }
 }

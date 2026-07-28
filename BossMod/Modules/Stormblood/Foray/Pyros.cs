@@ -1,6 +1,6 @@
 ﻿namespace BossMod.Stormblood.Foray.Pyros;
 
-[ConfigDisplay(Name = "Pyros", Parent = typeof(EurekaConfig))]
+[ConfigDisplay(Name = "常世之火", Parent = typeof(EurekaConfig))]
 public class PyrosConfig : ConfigNode
 {
     public NotoriousMonster FarmTarget = NotoriousMonster.None;

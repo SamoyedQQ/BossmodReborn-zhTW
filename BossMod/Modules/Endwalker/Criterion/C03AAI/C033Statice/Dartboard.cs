@@ -18,9 +18,9 @@ class Dartboard(BossModule module) : BossComponent(module)
         {
             var color = PosToColor(actor.Position);
             if (color == ForbiddenColor)
-                hints.Add("GTFO from forbidden color!");
+                hints.Add("快離開禁忌顏色！");
             else if (Bullseye[slot] && Raid.WithSlot(true, true, true).Exclude(actor).WhereSlot(i => Bullseye[i]).WhereActor(p => PosToColor(p.Position) == color).Any())
-                hints.Add("Stay on different segments!");
+                hints.Add("站在不同區塊！");
         }
     }
 

@@ -65,7 +65,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"For this act Exuviation and Diamondback are mandatory.\nBringing Flying Sardine, lightning and wind spells is higly recommended.");
+        hints.Add($"這一幕「金蟬脫殼」與「鑽石背」是必備。\n強烈建議再帶「飛翔沙丁魚」以及雷系、風系魔法。");
     }
 }
 

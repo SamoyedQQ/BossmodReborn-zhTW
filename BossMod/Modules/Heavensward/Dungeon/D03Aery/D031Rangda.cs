@@ -70,7 +70,7 @@ class IonosphericCharge(BossModule module) : Components.BaitAwayTethers(module, 
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Pass the tether to a statue!");
+            hints.Add("把連線交給雕像！");
         }
     }
 

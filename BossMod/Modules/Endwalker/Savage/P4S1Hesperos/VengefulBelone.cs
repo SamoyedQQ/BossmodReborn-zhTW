@@ -20,22 +20,22 @@ class VengefulBelone(BossModule module) : BossComponent(module)
         var ruinCount = _playerRuinCount[slot];
         if (ruinCount > 2 || (ruinCount == 2 && _playerActingRole[slot] != Role.None))
         {
-            hints.Add("Failed orbs...");
+            hints.Add("球失敗了……");
         }
 
         if (Module.Enemies((uint)OID.Orb).Where(orb => IsOrbLethal(slot, actor, OrbTarget(orb.InstanceID))).InRadius(actor.Position, _burstRadius).Any())
         {
-            hints.Add("GTFO from wrong orb!");
+            hints.Add("快離開錯的球！");
         }
 
         if (ruinCount < 2)
         {
             // TODO: stack check...
-            hints.Add($"Pop next orb {ruinCount + 1}/2!", false);
+            hints.Add($"打掉下一顆球 {ruinCount + 1}/2！", false);
         }
         else if (ruinCount == 2 && _playerActingRole[slot] == Role.None)
         {
-            hints.Add($"Avoid orbs", false);
+            hints.Add($"避開球", false);
         }
     }
 

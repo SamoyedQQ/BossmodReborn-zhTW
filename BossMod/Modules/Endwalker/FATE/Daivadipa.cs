@@ -200,16 +200,16 @@ class DivineCall(BossModule module) : Components.StatusDrivenForcedMarch(module,
         switch (Module.PrimaryActor.CastInfo?.Action.ID)
         {
             case (uint)AID.DivineCall1:
-                hints.Add("Apply backwards march debuff");
+                hints.Add("附加向後行進減益");
                 break;
             case (uint)AID.DivineCall2:
-                hints.Add("Apply right march debuff");
+                hints.Add("附加向右行進減益");
                 break;
             case (uint)AID.DivineCall3:
-                hints.Add("Apply fowards march debuff");
+                hints.Add("附加向前行進減益");
                 break;
             case (uint)AID.DivineCall4:
-                hints.Add("Apply left march debuff");
+                hints.Add("附加向左行進減益");
                 break;
         }
     }
@@ -229,7 +229,7 @@ class DivineCall(BossModule module) : Components.StatusDrivenForcedMarch(module,
         }
         else if (_lit.AOEs.Count != 0)
         {
-            hints.Add("Aim into AOEs!", DestinationUnsafe(slot, actor, movements[count - 1].to));
+            hints.Add("對準範圍！", DestinationUnsafe(slot, actor, movements[count - 1].to));
         }
     }
 }

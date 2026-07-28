@@ -80,7 +80,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
         DrawControlRow();
         DrawTimelineRow();
-        ImGui.TextUnformatted($"Num loaded modules: {_mgr.LoadedModules.Count}, num active modules: {_mgr.LoadedModules.Count(m => m.StateMachine.ActiveState != null)}, num pending modules: {_mgr.PendingModules.Count}, active module: {_mgr.ActiveModule?.GetType()}, zone module: {_zmm.ActiveModule?.GetType()}");
+        ImGui.TextUnformatted($"已載入模組數：{_mgr.LoadedModules.Count}，運作中模組數：{_mgr.LoadedModules.Count(m => m.StateMachine.ActiveState != null)}，等待中模組數：{_mgr.PendingModules.Count}，目前模組：{_mgr.ActiveModule?.GetType()}，區域模組：{_zmm.ActiveModule?.GetType()}");
         if (_zmm.ActiveModule != null)
         {
             // TODO: reconsider where this is all drawn...
@@ -91,9 +91,9 @@ sealed class ReplayDetailsWindow : UIWindow
         }
         if (!_azimuthOverride)
             _azimuth = _mgr.WorldState.Client.CameraAzimuth.Deg;
-        ImGui.DragFloat("Camera azimuth", ref _azimuth, 1, -180f, 180f);
+        ImGui.DragFloat("鏡頭方位角", ref _azimuth, 1, -180f, 180f);
         ImGui.SameLine();
-        ImGui.Checkbox("Override", ref _azimuthOverride);
+        ImGui.Checkbox("覆寫", ref _azimuthOverride);
         _hintsBuilder.Update(_hints, _povSlot, false);
         _rmm.Update(0, false, false);
         if (_mgr.ActiveModule != null)
@@ -127,14 +127,14 @@ sealed class ReplayDetailsWindow : UIWindow
                 var povOffset = pov.Position - _mgr.ActiveModule.Center;
                 povOffsetString = $"{povOffset} [R={povOffset.Length():f3}, dir={Angle.FromDirection(povOffset)}]";
             }
-            ImGui.TextUnformatted($"Current state: {_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}, Time since pull: {_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}, Draw time: {(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms, Components: {compList}, Player offset: {povOffsetString}");
+            ImGui.TextUnformatted($"目前狀態：{_mgr.ActiveModule.StateMachine.ActiveState?.ID:X}，開場後經過：{_mgr.ActiveModule.StateMachine.TimeSinceActivation:f3}，繪製耗時：{(drawTimerPost - drawTimerPre).TotalMilliseconds:f3}ms，元件：{compList}，玩家偏移：{povOffsetString}");
         }
 
-        if (ImGui.CollapsingHeader("Plan execution"))
+        if (ImGui.CollapsingHeader("規劃執行"))
         {
             resetPF |= UIRotationWindow.DrawRotationSelector(_rmm);
 
-            if (_mgr.ActiveModule != null && ImGui.Button("Timeline"))
+            if (_mgr.ActiveModule != null && ImGui.Button("時間軸"))
             {
                 _ = new StateMachineWindow(_mgr.ActiveModule);
             }
@@ -171,16 +171,16 @@ sealed class ReplayDetailsWindow : UIWindow
 
             // TODO: more fancy action history/queue...
             ImGui.TextUnformatted($"Modules: {_rmm}");
-            ImGui.TextUnformatted($"GCD={_mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining:f3}, AnimLock={_mgr.WorldState.Client.AnimationLock:f3}, Combo={_mgr.WorldState.Client.ComboState.Remaining:f3}, RBIn={_mgr.RaidCooldowns.NextDamageBuffIn():f3}");
+            ImGui.TextUnformatted($"GCD={_mgr.WorldState.Client.Cooldowns[ActionDefinitions.GCDGroup].Remaining:f3}，動作鎖={_mgr.WorldState.Client.AnimationLock:f3}，連段={_mgr.WorldState.Client.ComboState.Remaining:f3}，下次團減={_mgr.RaidCooldowns.NextDamageBuffIn():f3}");
             var player = _mgr.WorldState.Party.Player();
             if (player != null)
             {
                 var best = _hints.ActionsToExecute.FindBest(_mgr.WorldState, player, _mgr.WorldState.Client.Cooldowns, _mgr.WorldState.Client.AnimationLock, _hints, 0.02f, false);
-                ImGui.TextUnformatted($"! {best.Action} ({best.Priority:f2}) in {best.Delay:f3} @ {best.Target}");
+                ImGui.TextUnformatted($"！{best.Action}（{best.Priority:f2}）於 {best.Delay:f3} 秒後 @ {best.Target}");
             }
             foreach (var a in _hints.ActionsToExecute.Entries)
             {
-                ImGui.TextUnformatted($"> {a.Action} ({a.Priority:f2}) in {a.Delay:f3} @ {a.Target}");
+                ImGui.TextUnformatted($"> {a.Action}（{a.Priority:f2}）於 {a.Delay:f3} 秒後 @ {a.Target}");
             }
         }
 
@@ -189,9 +189,9 @@ sealed class ReplayDetailsWindow : UIWindow
         DrawAllActorsTable();
         DrawAI();
 
-        if (ImGui.CollapsingHeader($"Events (version: {_player.Replay.GameVersion})"))
+        if (ImGui.CollapsingHeader($"事件（版本：{_player.Replay.GameVersion}）"))
             _events.Draw();
-        if (ImGui.CollapsingHeader("Analysis"))
+        if (ImGui.CollapsingHeader("分析"))
             _analysis.Draw();
 
         if (resetPF)
@@ -230,14 +230,14 @@ sealed class ReplayDetailsWindow : UIWindow
             _playSpeed = 10;
 
         ImGui.SameLine();
-        ImGui.Checkbox("Show config", ref _showConfig);
+        ImGui.Checkbox("顯示設定", ref _showConfig);
         ImGui.SameLine();
-        ImGui.Checkbox("Show debug", ref _showDebug);
+        ImGui.Checkbox("顯示除錯資訊", ref _showDebug);
         ImGui.SameLine();
-        if (ImGui.Button("Split"))
+        if (ImGui.Button("分割"))
             SplitLog();
         ImGui.SameLine();
-        if (ImGui.Button("Split (encounter)"))
+        if (ImGui.Button("分割（依戰鬥）"))
             IsolateEncounter();
 
         if (_showConfig)
@@ -312,16 +312,16 @@ sealed class ReplayDetailsWindow : UIWindow
         if (actor.HPMP.MaxHP > 0u)
         {
             var frac = Math.Min((float)(actor.HPMP.CurHP + actor.HPMP.Shield) / actor.HPMP.MaxHP, 1f);
-            ImGui.ProgressBar(frac, new(ImGui.GetColumnWidth(), 0), $"{frac:#0.#%} ({actor.HPMP.CurHP} + {actor.HPMP.Shield} / {actor.HPMP.MaxHP}) [{actor.PendingHPDifference} pending]");
+            ImGui.ProgressBar(frac, new(ImGui.GetColumnWidth(), 0), $"{frac:#0.#%}（{actor.HPMP.CurHP} + {actor.HPMP.Shield} / {actor.HPMP.MaxHP}）[{actor.PendingHPDifference} 待結算]");
         }
 
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted($"{(actor.IsDead ? "(Dead) " : "")}{actor} (r={actor.HitboxRadius:f2}, s={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3})");
+        ImGui.TextUnformatted($"{(actor.IsDead ? "(Dead) " : "")}{actor}（判定半徑={actor.HitboxRadius:f2}，速度={(actor.Position - actor.PrevPosition).Length() / _player.WorldState.Frame.Duration:f3}）");
 
         ImGui.TableNextColumn();
         var target = _player.WorldState.Actors.Find(actor.TargetID);
         if (target != null)
-            ImGui.TextUnformatted($"{target} (d={(target.Position - actor.Position).Length():f3})");
+            ImGui.TextUnformatted($"{target}（距離={(target.Position - actor.Position).Length():f3}）");
 
         ImGui.TableNextColumn();
         if (actor.CastInfo != null)
@@ -330,7 +330,7 @@ sealed class ReplayDetailsWindow : UIWindow
         ImGui.TableNextColumn();
         var numRealStatuses = actor.Statuses.Count(s => s.ID != 0);
         var numIncoming = actor.IncomingEffects.Count(i => i.GlobalSequence != 0);
-        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} statuses, {actor.PendingDispels.Count} dispels, {numIncoming} incoming effects");
+        ImGui.TextUnformatted($"{(actor.PendingKnockbacks.Count > 0 ? "Knockbacks pending, " : "")}{(actor.MountId != 0 ? $"Mounted ({actor.MountId}), " : "")}{numRealStatuses} + {actor.PendingStatuses.Count} 個狀態，{actor.PendingDispels.Count} 個驅散，{numIncoming} 個即將命中的效果");
         if (ImGui.IsItemHovered() && numRealStatuses + actor.PendingStatuses.Count + actor.PendingDispels.Count + numIncoming > 0)
         {
             using var tooltip = ImRaii.Tooltip();
@@ -348,11 +348,11 @@ sealed class ReplayDetailsWindow : UIWindow
                 }
                 foreach (ref var s in actor.PendingStatuses.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[pending] {Utils.StatusString(s.StatusId)} ({s.ExtraLo}){fromString("from", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[等待中] {Utils.StatusString(s.StatusId)}（{s.ExtraLo}）{fromString("from", s.Effect.SourceInstanceID)}");
                 }
                 foreach (ref var s in actor.PendingDispels.AsSpan())
                 {
-                    ImGui.TextUnformatted($"[dispel] {Utils.StatusString(s.StatusId)}{fromString("by", s.Effect.SourceInstanceID)}");
+                    ImGui.TextUnformatted($"[驅散] {Utils.StatusString(s.StatusId)}{fromString("by", s.Effect.SourceInstanceID)}");
                 }
                 var lenE = actor.IncomingEffects.Length;
                 for (var i = 0; i < lenE; ++i)
@@ -360,7 +360,7 @@ sealed class ReplayDetailsWindow : UIWindow
                     ref var inc = ref actor.IncomingEffects[i];
                     if (inc.GlobalSequence != 0)
                     {
-                        ImGui.TextUnformatted($"[incoming {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("from", inc.SourceInstanceID)}");
+                        ImGui.TextUnformatted($"[即將命中 {i}] {inc.GlobalSequence}/{inc.TargetIndex} {inc.Action}{fromString("from", inc.SourceInstanceID)}");
                     }
                 }
             }
@@ -369,23 +369,23 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private bool DrawPartyTable()
     {
-        if (!ImGui.CollapsingHeader("Party"))
+        if (!ImGui.CollapsingHeader("小隊"))
             return false;
 
         var resetPF = false;
         ImGui.BeginTable("party", 12, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("POV", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 25);
-        ImGui.TableSetupColumn("Class", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 30);
-        ImGui.TableSetupColumn("Assign", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 50);
+        ImGui.TableSetupColumn("視角", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 25);
+        ImGui.TableSetupColumn("職業", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 30);
+        ImGui.TableSetupColumn("指派", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 50);
         ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
-        ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200);
-        ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.None, 100);
-        ImGui.TableSetupColumn("Target", ImGuiTableColumnFlags.None, 100);
-        ImGui.TableSetupColumn("Cast", ImGuiTableColumnFlags.None, 100);
-        ImGui.TableSetupColumn("Statuses", ImGuiTableColumnFlags.None, 100);
-        ImGui.TableSetupColumn("Hints", ImGuiTableColumnFlags.None, 250);
+        ImGui.TableSetupColumn("血量", ImGuiTableColumnFlags.WidthFixed, 200);
+        ImGui.TableSetupColumn("名稱", ImGuiTableColumnFlags.None, 100);
+        ImGui.TableSetupColumn("目標", ImGuiTableColumnFlags.None, 100);
+        ImGui.TableSetupColumn("詠唱", ImGuiTableColumnFlags.None, 100);
+        ImGui.TableSetupColumn("狀態", ImGuiTableColumnFlags.None, 100);
+        ImGui.TableSetupColumn("提示", ImGuiTableColumnFlags.None, 250);
         ImGui.TableHeadersRow();
         foreach ((int slot, var player) in _player.WorldState.Party.WithSlot(true))
         {
@@ -449,18 +449,18 @@ sealed class ReplayDetailsWindow : UIWindow
     {
         var moduleInfo = _mgr.ActiveModule != null ? BossModuleRegistry.FindByOID(_mgr.ActiveModule.PrimaryActor.OID) : null;
         var oidName = moduleInfo?.ObjectIDType?.GetEnumName(oid);
-        if (!ImGui.CollapsingHeader($"Enemy {oid:X} {oidName ?? ""}") || actors.Count == 0)
+        if (!ImGui.CollapsingHeader($"敵人 {oid:X} {oidName ?? ""}") || actors.Count == 0)
             return;
 
         ImGui.BeginTable($"enemy_{oid}", 8, ImGuiTableFlags.Resizable);
         ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
-        ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200);
-        ImGui.TableSetupColumn("Name");
-        ImGui.TableSetupColumn("Target");
-        ImGui.TableSetupColumn("Cast");
-        ImGui.TableSetupColumn("Statuses");
+        ImGui.TableSetupColumn("血量", ImGuiTableColumnFlags.WidthFixed, 200);
+        ImGui.TableSetupColumn("名稱");
+        ImGui.TableSetupColumn("目標");
+        ImGui.TableSetupColumn("詠唱");
+        ImGui.TableSetupColumn("狀態");
         ImGui.TableHeadersRow();
         foreach (var enemy in actors)
         {
@@ -474,18 +474,18 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAllActorsTable()
     {
-        if (!ImGui.CollapsingHeader("All actors"))
+        if (!ImGui.CollapsingHeader("所有角色"))
             return;
 
         ImGui.BeginTable($"actors", 8, ImGuiTableFlags.Resizable);
         ImGui.TableSetupColumn("X", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Z", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
         ImGui.TableSetupColumn("Rot", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, 90);
-        ImGui.TableSetupColumn("HP", ImGuiTableColumnFlags.WidthFixed, 200);
-        ImGui.TableSetupColumn("Name");
-        ImGui.TableSetupColumn("Target");
-        ImGui.TableSetupColumn("Cast");
-        ImGui.TableSetupColumn("Statuses");
+        ImGui.TableSetupColumn("血量", ImGuiTableColumnFlags.WidthFixed, 200);
+        ImGui.TableSetupColumn("名稱");
+        ImGui.TableSetupColumn("目標");
+        ImGui.TableSetupColumn("詠唱");
+        ImGui.TableSetupColumn("狀態");
         ImGui.TableHeadersRow();
         foreach (var actor in _player.WorldState.Actors)
         {
@@ -499,7 +499,7 @@ sealed class ReplayDetailsWindow : UIWindow
 
     private void DrawAI()
     {
-        if (!ImGui.CollapsingHeader("AI hints"))
+        if (!ImGui.CollapsingHeader("AI 提示"))
             return;
         var player = _player.WorldState.Party[_povSlot];
         if (player == null)
@@ -509,8 +509,8 @@ sealed class ReplayDetailsWindow : UIWindow
         _pfVisu.Draw(_pfTree);
 
         bool rebuild = false;
-        rebuild |= ImGui.SliderFloat("Zone cushion", ref _pfCushion, 0f, 5f);
-        rebuild |= ImGui.SliderFloat("Ability range", ref _pfTargetRadius, 3f, 25f);
+        rebuild |= ImGui.SliderFloat("區域緩衝", ref _pfCushion, 0f, 5f);
+        rebuild |= ImGui.SliderFloat("技能距離", ref _pfTargetRadius, 3f, 25f);
         rebuild |= UICombo.Enum("Ability positional", ref _pfPositional);
         if (rebuild)
             ResetPF();

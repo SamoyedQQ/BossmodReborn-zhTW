@@ -118,7 +118,7 @@ sealed class Unseal(BossModule module) : Components.GenericAOEs(module)
         if (isClose is bool close)
         {
             var target = close ? "closest" : "farthest";
-            hints.Add($"Targets two {target} players per square!");
+            hints.Add($"每一格點名兩位 {target} 玩家！");
         }
     }
 

@@ -2,44 +2,44 @@
 
 public record struct ReplayMemory(string Path, bool IsOpen, DateTime PlaybackPosition);
 
-[ConfigDisplay(Name = "Replays", Order = 0)]
+[ConfigDisplay(Name = "戰鬥錄影", Order = 0)]
 public sealed class ReplayManagementConfig : ConfigNode
 {
-    [PropertyDisplay("Show replay management UI")]
+    [PropertyDisplay("顯示錄影管理介面")]
     public bool ShowUI = false;
 
-    [PropertyDisplay("Show chat alert when a duty with no module is entered or recorded")]
+    [PropertyDisplay("進入或錄製沒有模組的任務時，在聊天視窗提醒")]
     public bool ImportantDutyAlert = true;
 
-    [PropertyDisplay("Auto record replays on duty start/end or outdoor module start/end")]
+    [PropertyDisplay("在任務開始／結束，或野外模組開始／結束時自動錄影")]
     public bool AutoRecord = false;
 
-    [PropertyDisplay("Auto record in Duty Recorder replays", tooltip: "Requires auto-record to be turned on")]
+    [PropertyDisplay("在任務記錄器的重播中自動錄影", tooltip: "Requires auto-record to be turned on")]
     public bool AutoARR = false;
 
-    [PropertyDisplay("Max replays to keep before removal")]
+    [PropertyDisplay("保留的錄影數量上限（超過就刪除）")]
     [PropertySlider(0, 1000)]
     public int MaxReplays = 0;
 
-    [PropertyDisplay("Record and store server packets in the replay")]
+    [PropertyDisplay("在錄影中記錄並保存伺服器封包")]
     public bool RecordServerPackets = false;
 
-    [PropertyDisplay("Dump server packets into dalamud.log")]
+    [PropertyDisplay("把伺服器封包寫進 dalamud.log")]
     public bool DumpServerPackets = false;
 
-    [PropertyDisplay("Ignore packets for other players when dumping to dalamud.log")]
+    [PropertyDisplay("寫入 dalamud.log 時忽略其他玩家的封包")]
     public bool DumpServerPacketsPlayerOnly = false;
 
-    [PropertyDisplay("Dump client packets into dalamud.log")]
+    [PropertyDisplay("把用戶端封包寫進 dalamud.log")]
     public bool DumpClientPackets = false;
 
-    [PropertyDisplay("Format for recorded logs")]
+    [PropertyDisplay("錄製記錄的格式")]
     public ReplayLogFormat WorldLogFormat = ReplayLogFormat.BinaryCompressed;
 
-    [PropertyDisplay("Open previously open replays on plugin reload")]
+    [PropertyDisplay("重新載入外掛時開啟先前開著的錄影")]
     public bool RememberReplays;
 
-    [PropertyDisplay("Remember playback position for previously opened replays")]
+    [PropertyDisplay("記住先前開啟過的錄影播放位置")]
     public bool RememberReplayTimes;
 
     // TODO: this should not be part of the actual config! figure out where to store transient user preferences...

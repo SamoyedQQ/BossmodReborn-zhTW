@@ -41,14 +41,14 @@ class PredatoryAvarice(BossModule module) : BossComponent(module)
         {
             if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _tidesRadius).Any())
             {
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
             }
         }
         else
         {
             if (_playersInTides[slot])
             {
-                hints.Add("GTFO from avarice!");
+                hints.Add("快離開貪婪！");
             }
 
             var warnToStack = _playersWithDepths[slot]
@@ -56,7 +56,7 @@ class PredatoryAvarice(BossModule module) : BossComponent(module)
                 : !_playersInDepths[slot];
             if (warnToStack)
             {
-                hints.Add("Stack with raid!");
+                hints.Add("和隊伍集合！");
             }
         }
     }

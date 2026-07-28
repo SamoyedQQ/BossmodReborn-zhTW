@@ -33,7 +33,7 @@ sealed class ExplosiveDehiscence(BossModule module) : Components.CastGaze(module
     {
         if (!_blinded[slot] && casting)
         {
-            hints.Add("Cast Ink Jet on boss to get blinded!");
+            hints.Add("對王施放「噴墨」以取得失明！");
         }
     }
 
@@ -101,11 +101,11 @@ sealed class Reflect(BossModule module) : BossComponent(module)
     {
         if (casting)
         {
-            hints.Add("Boss will reflect all magic damage!");
+            hints.Add("王即將反彈所有魔法傷害！");
         }
         else if (reflect)
         {
-            hints.Add("Boss reflects all magic damage!"); // TODO: could use an AI hint to never use magic abilities after this is casted
+            hints.Add("王會反彈所有魔法傷害！"); // TODO: could use an AI hint to never use magic abilities after this is casted
         }
     }
 }
@@ -140,7 +140,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Same as first act, but this time the boss will cast a gaze from all directions.\nThe easiest counter for this is to blind yourself by casting Ink Jet on the\nboss after it casted Schizocarps.\nThe Final Sting combo window opens at around 75% health.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add("和第 1 幕一樣，但這次王會從所有方向放視線攻擊。\n最簡單的解法是在牠放完「分果」之後，對牠施放「噴墨」讓自己失明。\n王剩約 75% 血時就能開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 

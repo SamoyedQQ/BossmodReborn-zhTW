@@ -73,25 +73,25 @@ public sealed class AIHintsVisualizer(AIHints hints, WorldState ws, Actor player
         }
         foreach (var _1 in tree.Node("Pathfinding"))
         {
-            ImGui.TextUnformatted($"Center={hints.PathfindMapCenter}, Bounds={hints.PathfindMapBounds}");
-            ImGui.TextUnformatted($"Obstacles={hints.PathfindMapObstacles}");
+            ImGui.TextUnformatted($"中心={hints.PathfindMapCenter}，範圍={hints.PathfindMapBounds}");
+            ImGui.TextUnformatted($"障礙物={hints.PathfindMapObstacles}");
             _pathfindVisualizer ??= BuildPathfindingVisualizer();
             _pathfindVisualizer!.Draw();
-            ImGui.TextUnformatted($"Time: Total: {_naviTimeTotal:f3}ms, Raster: {_naviTimeRaster:f3}ms, Pathfinding: {_naviTimePathfinding:f3}ms");
-            ImGui.TextUnformatted($"Leeway={_navi.LeewaySeconds:f3}, ttg={_navi.TimeToGoal:f3}, dist={(_navi.Destination != null ? $"{(_navi.Destination.Value - player.Position).Length():f3}" : "---")}");
+            ImGui.TextUnformatted($"耗時：總計 {_naviTimeTotal:f3}ms，柵格化 {_naviTimeRaster:f3}ms，尋路 {_naviTimePathfinding:f3}ms");
+            ImGui.TextUnformatted($"餘裕={_navi.LeewaySeconds:f3}，到目標時間={_navi.TimeToGoal:f3}，距離={(_navi.Destination != null ? $"{(_navi.Destination.Value - player.Position).Length():f3}" : "---")}");
         }
-        if (ImGui.Button("Run pathfinding benchmark (x10000)"))
+        if (ImGui.Button("執行尋路效能測試（×10000）"))
         {
             RunBenchmark(10000);
         }
         if (_lastBenchmark is { } br)
         {
             ImGui.TextUnformatted(
-                $"Benchmark {br.Iterations}x -> Wall: {br.WallMs:f2}ms | Avg/iter wall: {br.WallMs / br.Iterations:f3}ms");
+                $"效能測試 {br.Iterations} 次 → 總耗時：{br.WallMs:f2}ms | 每次平均：{br.WallMs / br.Iterations:f3}ms");
             ImGui.TextUnformatted(
-                $"Reported (avg): total {br.AvgTotalMs:f3}ms | path {br.AvgPathMs:f3}ms | raster {br.AvgRasterMs:f3}ms");
+                $"回報（平均）：總計 {br.AvgTotalMs:f3}ms | 路徑 {br.AvgPathMs:f3}ms | 柵格化 {br.AvgRasterMs:f3}ms");
             ImGui.TextUnformatted(
-                $"Reported (per-iter total): min {br.MinTotalMs:f3}ms | max {br.MaxTotalMs:f3}ms");
+                $"回報（每次總計）：最小 {br.MinTotalMs:f3}ms | 最大 {br.MaxTotalMs:f3}ms");
         }
     }
 

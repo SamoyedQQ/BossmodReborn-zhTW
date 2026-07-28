@@ -25,7 +25,7 @@ sealed class TripleKasumiGiri(BossModule module) : Components.GenericAOEs(module
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_hints.Count > 0)
-            hints.Add($"Safespots: {string.Join(" > ", _hints)}");
+            hints.Add($"安全點：{string.Join(" > ", _hints)}");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)
@@ -385,7 +385,7 @@ sealed class FleetingIaiGiriBait(BossModule module) : IaiGiriBait(module, 3f, 60
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (Instances.Count == 1 && Instances[0].Hints.Count == 1)
-            hints.Add($"Safespot: {Instances[0].Hints[0]}");
+            hints.Add($"安全點：{Instances[0].Hints[0]}");
     }
 }
 
@@ -407,6 +407,6 @@ sealed class DoubleIaiGiriBait(BossModule module) : IaiGiriBait(module, 1f, 23f)
 
         var safespots = string.Join(", ", safespotsList);
         if (safespots.Length > 0)
-            hints.Add($"Second safespots: {safespots}");
+            hints.Add($"第二批安全點：{safespots}");
     }
 }

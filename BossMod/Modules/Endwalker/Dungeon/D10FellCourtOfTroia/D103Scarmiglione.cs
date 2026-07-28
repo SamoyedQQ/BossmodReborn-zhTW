@@ -284,7 +284,7 @@ sealed class VacuumWaveHint(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Use safewalls for knockback!", !aoe.Check(actor.Position));
+            hints.Add("利用安全牆擋擊退！", !aoe.Check(actor.Position));
         }
     }
 }
@@ -331,7 +331,7 @@ sealed class RottenRampageSpread(BossModule module) : Components.SpreadFromCastT
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (IsSpreadTarget(actor))
-            hints.Add("Spread, avoid intersecting wall hitboxes!");
+            hints.Add("散開，別跟牆的判定重疊！");
     }
 }
 

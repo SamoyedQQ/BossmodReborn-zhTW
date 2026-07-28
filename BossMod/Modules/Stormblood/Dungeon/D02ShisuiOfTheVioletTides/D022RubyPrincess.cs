@@ -140,10 +140,10 @@ class SeduceOld(BossModule module) : Components.GenericAOEs(module)
             var aoes = ActiveAOEs(slot, actor);
             ref readonly var aoe = ref aoes[0];
             if (aoe.Color != Colors.SafeFromAOE && aoe.Check(actor.Position))
-                hints.Add("GTFO from chests!");
+                hints.Add("快離開寶箱！");
         }
         else if (!isOld && active)
-            hints.Add("Get morphed!");
+            hints.Add("去被變身！");
     }
 }
 

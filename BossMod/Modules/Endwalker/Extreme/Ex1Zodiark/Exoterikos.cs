@@ -14,7 +14,7 @@ class Exoterikos(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (ActiveKnockbacks().Any(actShape => actShape.Item2.Check(actor.Position, actShape.Item1)))
-            hints.Add("GTFO from exo aoe!");
+            hints.Add("快離開外向範圍！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

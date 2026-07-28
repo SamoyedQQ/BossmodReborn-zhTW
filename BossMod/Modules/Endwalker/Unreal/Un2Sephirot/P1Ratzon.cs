@@ -16,7 +16,7 @@ class P1Ratzon(BossModule module) : BossComponent(module)
 
         var clippedByGreen = Raid.WithSlot(false, true, true).Exclude(slot).IncludedInMask(_greenTargets).InRadius(actor.Position, _greenRadius).Any();
         var clippedByPurple = Raid.WithSlot(false, true, true).Exclude(slot).IncludedInMask(_purpleTargets).InRadius(actor.Position, _purpleRadius).Any();
-        hints.Add($"Spread! (debuff: {(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")})", clippedByGreen || clippedByPurple);
+        hints.Add($"散開！（減益：{(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")}）", clippedByGreen || clippedByPurple);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

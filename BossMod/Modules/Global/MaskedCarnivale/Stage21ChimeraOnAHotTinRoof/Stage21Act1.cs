@@ -19,7 +19,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("The first act is fairly easy. Interrupt the Void Blizzards with Flying\nSardine and most of the danger is gone. The Imps are weak against fire spells.\nIn the 2nd act you can start the Final Sting combination at about 50%\nhealth left. (Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add("第 1 幕相當簡單。用「飛翔沙丁魚」打斷「虛無冰結」，危險就去掉大半。\n小惡魔怕火系魔法。\n第 2 幕在剩約 50% 血時可以開始自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 
@@ -27,7 +27,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("The imps are weak to fire spells and strong against ice.\nInterrupt Void Blizzard with Flying Sardine.");
+        hints.Add("小惡魔怕火系魔法、抗冰系。\n用「飛翔沙丁魚」打斷「虛無冰結」。");
     }
 }
 

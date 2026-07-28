@@ -26,7 +26,7 @@ class LimitlessDesolation : Components.UniformStackSpread
 
         var towerIndex = _towerAssignments[slot];
         if (towerIndex >= 0 && !actor.Position.InCircle(Arena.Center + _towerOffsets[towerIndex], _towerRadius))
-            hints.Add("Soak assigned tower!");
+            hints.Add("踩你被指派的塔！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

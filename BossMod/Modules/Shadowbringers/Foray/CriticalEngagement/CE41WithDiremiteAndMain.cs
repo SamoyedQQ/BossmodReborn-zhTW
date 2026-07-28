@@ -152,7 +152,7 @@ class Shardstrike(BossModule module) : Components.SpreadFromCastTargets(module, 
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (IsSpreadTarget(actor))
-            hints.Add("Spread, avoid intersecting cage hitboxes!");
+            hints.Add("散開，別跟牢籠判定重疊！");
     }
 }
 

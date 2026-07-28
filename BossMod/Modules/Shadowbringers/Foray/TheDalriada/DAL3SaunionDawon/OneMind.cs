@@ -25,7 +25,7 @@ sealed class OneMind(BossModule module) : BossComponent(module)
     {
         if (oneMind)
         {
-            hints.Add($"Pull {Module.PrimaryActor.Name} & {bossmod.BossDawon?.Name} further apart!");
+            hints.Add($"把 {Module.PrimaryActor.Name} 與 {bossmod.BossDawon?.Name} 拉得更開！");
         }
     }
 

@@ -17,7 +17,7 @@ public sealed class DebugObjects
 
     public unsafe void DrawObjectTable()
     {
-        ImGui.Checkbox("Show players, minions and mounts", ref _showCrap);
+        ImGui.Checkbox("顯示玩家、寵物與坐騎", ref _showCrap);
 
         Span<nint> handlers = stackalloc nint[32];
         IGameObject? selected = null;
@@ -111,7 +111,7 @@ public sealed class DebugObjects
     {
         var module = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.Instance()->UIModule->GetUI3DModule();
         ImGui.BeginTable("uiobj", 3, ImGuiTableFlags.Resizable);
-        ImGui.TableSetupColumn("Index");
+        ImGui.TableSetupColumn("索引");
         ImGui.TableSetupColumn("GameObj");
         ImGui.TableSetupColumn("NamePlateKind");
         ImGui.TableHeadersRow();
@@ -181,12 +181,12 @@ public sealed class DebugObjects
 
     private unsafe void ObjectContextMenu(IGameObject obj)
     {
-        if (ImGui.MenuItem("Target"))
+        if (ImGui.MenuItem("目標"))
         {
             Service.TargetManager.Target = obj;
         }
 
-        if (ImGui.MenuItem("Interact"))
+        if (ImGui.MenuItem("互動"))
         {
             TargetSystem.Instance()->InteractWithObject(Utils.GameObjectInternal(obj));
         }

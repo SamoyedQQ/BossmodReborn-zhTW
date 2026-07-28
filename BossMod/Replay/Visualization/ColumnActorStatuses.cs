@@ -34,7 +34,7 @@ public sealed class ColumnActorStatuses : Timeline.ColumnGroup
         foreach (ref var c in _columns.AsSpan())
         {
             var visible = c.col?.Width > 0;
-            if (ImGui.Checkbox($"{Utils.StatusString(c.sid)} from {ReplayUtils.ParticipantString(c.source, c.source?.WorldExistence.FirstOrDefault().Start ?? default)}", ref visible))
+            if (ImGui.Checkbox($"{Utils.StatusString(c.sid)} 來自 {ReplayUtils.ParticipantString(c.source, c.source?.WorldExistence.FirstOrDefault().Start ?? default)}", ref visible))
             {
                 c.col ??= BuildColumn(c.sid, c.source);
                 c.col.Width = visible ? ColumnGenericHistory.DefaultWidth : 0;

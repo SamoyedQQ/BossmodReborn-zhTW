@@ -69,7 +69,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Clever activation of cherry bombs will freeze the Progenitrix.\nInterrupt its burst skill or wipe. The Progenitrix is weak to wind spells.");
+        hints.Add("巧妙引爆櫻桃炸彈可以凍住母體。\n打斷它的爆發技，否則會滅團。母體怕風系魔法。");
     }
 }
 

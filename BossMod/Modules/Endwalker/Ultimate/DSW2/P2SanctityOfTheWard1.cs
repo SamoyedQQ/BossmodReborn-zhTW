@@ -282,9 +282,9 @@ sealed class P2SanctityOfTheWard1Hints(BossModule module) : BossComponent(module
         if (!_inited)
             return;
         if (_groupSwapHints.Length > 0)
-            hints.Add($"Swap: {_groupSwapHints}");
+            hints.Add($"交換：{_groupSwapHints}");
         if (_flares != null && _flares.ChargeAngle != default)
-            hints.Add($"Move: {(_flares.ChargeAngle.Rad < 0f ? "clockwise" : "counterclockwise")} {(_chargeEarly ? "early" : "late")}");
+            hints.Add($"移動：{(_flares.ChargeAngle.Rad < 0f ? "clockwise" : "counterclockwise")} {(_chargeEarly ? "early" : "late")}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

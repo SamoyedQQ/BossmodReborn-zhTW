@@ -30,7 +30,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Alternate Plumage, which makes him almost\nimmune to damage. Use Eerie Soundwave to dispel it. Caber Toss must be\ninterrupted or you will wipe.\nAdditionally Exuviation and earth spells are recommended for act 2.");
+        hints.Add($"{Module.PrimaryActor.Name} 會施放「換羽」，讓他幾乎免疫傷害。\n用「詭異音波」驅散它。「擲木樁」一定要打斷，否則會滅團。\n另外第 2 幕建議帶「金蟬脫殼」與土系魔法。");
     }
 }
 
@@ -40,7 +40,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (Module.PrimaryActor.FindStatus((uint)SID.VulnerabilityDown) != null)
         {
-            hints.Add($"Dispel {Module.PrimaryActor.Name} with Eerie Soundwave!");
+            hints.Add($"用「詭異音波」驅散 {Module.PrimaryActor.Name}！");
         }
     }
 
@@ -48,7 +48,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (actor.FindStatus((uint)SID.Windburn) != null)
         {
-            hints.Add("Windburn on you! Cleanse it with Exuviation.");
+            hints.Add("你中了風傷！用「金蟬脫殼」解掉。");
         }
     }
 }

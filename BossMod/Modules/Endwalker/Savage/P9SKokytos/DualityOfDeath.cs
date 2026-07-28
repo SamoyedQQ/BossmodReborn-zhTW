@@ -11,13 +11,13 @@ class DualityOfDeath(BossModule module) : Components.GenericBaitAway(module, (ui
         if (IsBaitTarget(actor))
         {
             if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _shape.Radius).Any())
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
             if (Module.PrimaryActor.TargetID == _firstFireTarget)
                 hints.Add(actor.InstanceID != _firstFireTarget ? "Taunt!" : "Pass aggro!");
         }
         else if (ActiveBaits.Any(b => IsClippedBy(actor, ref b)))
         {
-            hints.Add("GTFO from tanks!");
+            hints.Add("快離開坦克！");
         }
     }
 

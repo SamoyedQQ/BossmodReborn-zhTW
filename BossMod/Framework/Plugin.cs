@@ -74,7 +74,7 @@ public sealed class Plugin : IDalamudPlugin
         Service.Config.Modified.Subscribe(() => Task.Run(() => Service.Config.SaveToFile(dalamud.ConfigFile)));
 
         CommandManager = commandManager;
-        CommandManager.AddHandler("/bmr", new CommandInfo(OnCommand) { HelpMessage = "Show boss mod settings UI" });
+        CommandManager.AddHandler("/bmr", new CommandInfo(OnCommand) { HelpMessage = "開啟 BossMod Reborn 設定視窗" });
 
         ActionDefinitions.Instance.UnlockCheck = QuestUnlocked; // ensure action definitions are initialized and set unlock check functor (we don't really store the quest progress in clientstate, for now at least)
 
@@ -417,7 +417,7 @@ public sealed class Plugin : IDalamudPlugin
         }
         else
         {
-            Service.ChatGui.PrintError($"Failed to find preset '{presetName}'");
+            Service.ChatGui.PrintError($"找不到預設組合「{presetName}」");
         }
     }
 

@@ -1,9 +1,9 @@
 {
-  "Author": "The Combat Reborn Team",
-  "Name": "Bossmod Reborn",
+  "Author": "The Combat Reborn Team｜繁中：ffxiv-tw-api13",
+  "Name": "Bossmod Reborn（繁中）",
   "InternalName": "BossModReborn",
-  "Punchline": "Don't fail at raid mechanics anymore",
-  "Description": "A bunch of utilities to simplify bosses.",
+  "Punchline": "再也不會倒在機制上",
+  "Description": "王戰雷達、自動循環、冷卻規劃與 AI。台服 API13 繁體中文版，介面用詞比照遊戲本體。",
   "RepoUrl": "https://github.com/FFXIV-CombatReborn/BossmodReborn",
   "IconUrl": "https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/BMR_Icon.png",
   "ImageUrls": [

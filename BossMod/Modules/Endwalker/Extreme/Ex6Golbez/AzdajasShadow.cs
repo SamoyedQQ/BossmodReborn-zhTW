@@ -9,7 +9,7 @@ class AzdajasShadow(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurMechanic != Mechanic.Unknown)
-            hints.Add($"Next mechanic: {(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
+            hints.Add($"下一個機制：{(CurMechanic == Mechanic.CircleStack ? "out -> stack" : "in -> spread")}");
     }
 
     public override void OnCastStarted(Actor caster, ActorCastInfo spell)
@@ -44,16 +44,16 @@ class FlamesOfEventide(BossModule module) : Components.GenericBaitAway(module, (
         if (Module.PrimaryActor.TargetID == actor.InstanceID)
         {
             if (_playerStacks[slot] >= 2)
-                hints.Add("Pass aggro!");
+                hints.Add("交接仇恨！");
             if (Raid.WithoutSlot(false, true, true).Exclude(actor).InShape(_shape, Module.PrimaryActor.Position, Angle.FromDirection(actor.Position - Module.PrimaryActor.Position)).Count != 0)
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
         }
         else if (CurrentBaits.Count > 0)
         {
             if (IsClippedBy(actor, ref CurrentBaits.Ref(0)))
-                hints.Add("GTFO from tank!");
+                hints.Add("快離開坦克！");
             if (_playerStacks[slot] < 2 && actor.Role == Role.Tank && Raid.FindSlot(Module.PrimaryActor.TargetID) is var tankSlot && tankSlot >= 0 && _playerStacks[tankSlot] >= 2)
-                hints.Add("Taunt!");
+                hints.Add("嘲諷！");
         }
     }
 

@@ -104,28 +104,28 @@ class EncounterHints(BossModule module) : BossComponent(module)
         switch (NumCast)
         {
             case 0:
-                hints.Add("Thunderbolt -> Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("落雷 → 卡律布狄斯 → 落雷 → 從東牆施放痛擊");
                 break;
             case 1:
-                hints.Add("Charybdis -> Thunderbolt -> Trounce from East Wall");
+                hints.Add("卡律布狄斯 → 落雷 → 從東牆施放痛擊");
                 break;
             case 2:
-                hints.Add("Thunderbolt -> Trounce from East Wall");
+                hints.Add("落雷 → 從東牆施放痛擊");
                 break;
             case 3:
-                hints.Add("Trounce from East Wall");
+                hints.Add("從東牆施放痛擊");
                 break;
             case 4:
-                hints.Add("Charybdis -> Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("卡律布狄斯 → 落雷 → 卡律布狄斯 → 從西牆施放痛擊。");
                 break;
             case 5:
-                hints.Add("Thunderbolt -> Charybdis -> Trounce from West Wall.");
+                hints.Add("落雷 → 卡律布狄斯 → 從西牆施放痛擊。");
                 break;
             case 6:
-                hints.Add("Charybdis -> Trounce from West Wall!");
+                hints.Add("卡律布狄斯 → 從西牆施放痛擊！");
                 break;
             case 7:
-                hints.Add("Trounce from West Wall!");
+                hints.Add("從西牆施放痛擊！");
                 break;
             default:
                 break;
@@ -137,7 +137,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the East and West wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 10% HP, plan accordingly!");
+        hints.Add($"{Module.PrimaryActor.Name} 會從東牆與西牆施放「痛擊」（扇形範圍）。\n記得站在他附近閃避範圍。\n{Module.PrimaryActor.Name} 在 10% 血時還會施放「黃道隕石」，請提前規劃！");
     }
 }
 

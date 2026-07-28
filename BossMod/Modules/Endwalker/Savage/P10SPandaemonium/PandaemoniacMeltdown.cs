@@ -13,14 +13,14 @@ class PandaemoniacMeltdown(BossModule module) : Components.CastCounter(module, (
     {
         var isSpread = _spreadTargets.Contains(actor);
         if (_spreadTargets.Any(t => t != actor && _shapeSpread.Check(actor.Position, Module.PrimaryActor.Position, Angle.FromDirection(t.Position - Module.PrimaryActor.Position))))
-            hints.Add("GTFO from other spreads!");
+            hints.Add("快離開其他散開點！");
         if (isSpread && Raid.WithoutSlot(false, true, true).Exclude(actor).InShape(_shapeSpread, Module.PrimaryActor.Position, Angle.FromDirection(actor.Position - Module.PrimaryActor.Position)).Count != 0)
-            hints.Add("Aim spread away from raid!");
+            hints.Add("把散開點引導遠離隊伍！");
 
         if (_stackTarget == actor)
         {
             if (_spreadTargets.InShape(_shapeStack, Module.PrimaryActor.Position, Angle.FromDirection(actor.Position - Module.PrimaryActor.Position)).Count != 0)
-                hints.Add("Aim stack away from spreads!");
+                hints.Add("把集合點引導遠離散開的人！");
         }
         else if (_stackTarget != null)
         {

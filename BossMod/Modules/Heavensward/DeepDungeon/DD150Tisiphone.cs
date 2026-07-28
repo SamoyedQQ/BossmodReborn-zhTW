@@ -66,7 +66,7 @@ class EncounterHints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will spawn 4 zombies, you can either kite them or kill them. The BloodRain raidwide will also kill them if they're still alive. \nThe boss will also life-steal however much HP is left of the Succubus, you're choice if you want to kill it or not.");
+        hints.Add($"{Module.PrimaryActor.Name} 會召喚 4 隻殭屍，你可以拉著跑或打掉。\n若牠們還活著，全體攻擊「血雨」也會把牠們清掉。\n王還會吸走魅魔剩餘的血量，要不要先打掉魅魔由你決定。");
     }
 }
 

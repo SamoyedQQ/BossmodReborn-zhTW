@@ -249,18 +249,18 @@ sealed class GreenTiles(BossModule module) : Components.GenericAOEs(module)
         {
             if (aoe.Check(actor.Position))
             {
-                hints.Add("Drop seed outside of vulnerable area!");
+                hints.Add("把種子放在易傷區域之外！");
             }
             else
             {
-                hints.Add("Drop your seed!");
+                hints.Add("放下你的種子！");
             }
         }
         else
         {
             if (GetClippedSeeds(ref aoe).Count != 0)
             {
-                hints.Add("Pick up seeds in vulnerable area!");
+                hints.Add("在易傷區域撿起種子！");
             }
         }
     }

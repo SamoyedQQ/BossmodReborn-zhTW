@@ -24,18 +24,18 @@ abstract partial class AutoClear : ZoneModule
         if (targetRoom >= 0)
             DesiredRoom = targetRoom;
 
-        ImGui.Text($"Kills: {Kills}");
+        ImGui.Text($"擊殺數：{Kills}");
 
         var maxPull = Config.MaxPull;
 
         ImGui.SetNextItemWidth(200);
-        if (ImGui.DragInt("Max mobs to pull", ref maxPull, 0.05f, 1, 15))
+        if (ImGui.DragInt("最多拉幾隻怪", ref maxPull, 0.05f, 1, 15))
         {
             Config.MaxPull = maxPull;
             Config.Modified.Fire();
         }
 
-        if (ImGui.Button("Reload obstacles"))
+        if (ImGui.Button("重新載入障礙物"))
         {
             _obstacles.Dispose();
             _obstacles = new(World);
@@ -57,7 +57,7 @@ abstract partial class AutoClear : ZoneModule
             UIMisc.HelpMarker(() => $"Wrong resolution for map; should be 0.5, got {data.PixelSize}", Dalamud.Interface.FontAwesomeIcon.ExclamationTriangle);
         }
 
-        if (ImGui.Button("Set closest trap location as ignored"))
+        if (ImGui.Button("把最近的陷阱位置設為忽略"))
         {
             WPos? pos = null;
             var minDistanceSq = float.MaxValue;

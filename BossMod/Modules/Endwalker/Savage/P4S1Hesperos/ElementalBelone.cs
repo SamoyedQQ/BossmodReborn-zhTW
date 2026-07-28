@@ -21,13 +21,13 @@ class ElementalBelone : BossComponent
     {
         if (_imminentExplodingCorners.Any(p => actor.Position.InRect(p, new WDir(1, 0), 10, 10, 10)))
         {
-            hints.Add($"GTFO from exploding square");
+            hints.Add($"快離開爆炸的格子");
         }
     }
 
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"Safe square: {_safeElement}");
+        hints.Add($"安全格：{_safeElement}");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

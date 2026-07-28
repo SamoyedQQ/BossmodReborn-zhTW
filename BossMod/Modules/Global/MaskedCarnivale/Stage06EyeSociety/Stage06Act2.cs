@@ -95,11 +95,11 @@ sealed class TearyTwirl(BossModule module) : Components.StackWithCastTargets(mod
     {
         if (_blinded[slot])
         {
-            hints.Add("Kill mandragoras last incase you need to get blinded again.", false);
+            hints.Add("曼德拉草最後再殺，以免之後還需要再取得失明。", false);
         }
         else
         {
-            hints.Add("Stack to get blinded!", false);
+            hints.Add("集合以取得失明！", false);
         }
     }
 }
@@ -131,7 +131,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("The eyes are weak to lightning spells.");
+        hints.Add("眼睛怕雷系魔法。");
     }
 }
 

@@ -41,18 +41,18 @@ class Ashplume : BossComponent
             }
             if (numStacked != 3)
             {
-                hints.Add("Stack in fours!");
+                hints.Add("四人一組集合！");
             }
             else if (haveTanks && haveHealers)
             {
-                hints.Add("Incorrect stack!");
+                hints.Add("集合錯誤！");
             }
         }
         else if (CurState == State.Spread)
         {
             if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(actor, _spreadRadius).Any())
             {
-                hints.Add("Spread!");
+                hints.Add("散開！");
             }
         }
     }
@@ -60,9 +60,9 @@ class Ashplume : BossComponent
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (CurState == State.Stack)
-            hints.Add("Stack!");
+            hints.Add("集合！");
         else if (CurState == State.Spread)
-            hints.Add("Spread!");
+            hints.Add("散開！");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

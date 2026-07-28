@@ -93,7 +93,7 @@ sealed class PounceErrant(BossModule module) : Components.GenericStackSpread(mod
     {
         if (IsSpreadTarget(actor))
         {
-            hints.Add("Spread, avoid intersecting cage hitboxes!");
+            hints.Add("散開，別跟牢籠判定重疊！");
         }
     }
 
@@ -189,7 +189,7 @@ sealed class ForlornImpact(BossModule module) : Components.GenericBaitAway(modul
     {
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away, avoid intersecting cage hitboxes!");
+            hints.Add("引導到遠處，別跟牢籠判定重疊！");
         }
     }
 }

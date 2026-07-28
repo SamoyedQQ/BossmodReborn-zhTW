@@ -8,7 +8,7 @@ sealed class SunriseSabbath(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (BaitOrder[slot] != 0)
-            hints.Add($"Bait order: {BaitOrder[slot]}", false);
+            hints.Add($"引導順序：{BaitOrder[slot]}", false);
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

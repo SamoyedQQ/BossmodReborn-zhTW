@@ -16,18 +16,18 @@ class Planets(BossModule module) : BossComponent(module)
     {
         if (_aoeHead.Check(actor.Position, _head))
         {
-            hints.Add("GTFO from head aoe!");
+            hints.Add("快離開頭部範圍！");
         }
         if (_planetsFiery.Count > 0 && _aoePlanet.Check(actor.Position, _planetsFiery[0]))
         {
-            hints.Add("GTFO from planet aoe!");
+            hints.Add("快離開星球範圍！");
         }
         if (_planetsAzure.Count > 0)
         {
             var offsetLocation = Components.GenericKnockback.AwayFromSource(actor.Position, _planetsAzure[0], _knockbackDistance);
             if (!Arena.InBounds(offsetLocation))
             {
-                hints.Add("About to be knocked into wall!");
+                hints.Add("快被擊退撞牆了！");
             }
         }
     }

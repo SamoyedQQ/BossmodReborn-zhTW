@@ -104,7 +104,7 @@ class Slapstick(BossModule module) : BossComponent(module)
         {
             if (party[i].FindStatus((uint)SID.Fetters) != null)
             {
-                hints.Add("Kill the small dolls to free the players!");
+                hints.Add("打掉小玩偶以解救玩家！");
                 return;
             }
         }

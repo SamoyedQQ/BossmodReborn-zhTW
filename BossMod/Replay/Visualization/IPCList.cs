@@ -76,13 +76,13 @@ sealed class IPCList(Replay replay, Replay.Encounter? enc, IEnumerable<WorldStat
 
     private void ContextMenu(NetworkState.OpServerIPC op)
     {
-        if (ImGui.MenuItem($"Filter out opcode {op.Packet.ID}"))
+        if (ImGui.MenuItem($"濾掉 opcode {op.Packet.ID}"))
         {
             _filteredPackets.Add(op.Packet.ID);
             _filterInvert = false;
             _nodes = null;
         }
-        if (ImGui.MenuItem($"Focus opcode {op.Packet.ID}"))
+        if (ImGui.MenuItem($"只看 opcode {op.Packet.ID}"))
         {
             _filteredPackets.Clear();
             _filteredPackets.Add(op.Packet.ID);

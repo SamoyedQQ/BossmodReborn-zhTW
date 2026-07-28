@@ -16,7 +16,7 @@ sealed class AbominableBlink(BossModule module) : Components.BaitAwayIcon(module
         base.AddHints(slot, actor, hints);
         if (IsBaitTarget(actor))
         {
-            hints.Add("Bait away!");
+            hints.Add("引導到遠處！");
         }
     }
 }

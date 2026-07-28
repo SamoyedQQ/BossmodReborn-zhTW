@@ -25,7 +25,7 @@ sealed class StrongerTogether(BossModule module) : BossComponent(module)
     {
         if (strongerTogether)
         {
-            hints.Add($"Pull {bossmod.BossHansel?.Name} & {Module.PrimaryActor.Name} further apart!");
+            hints.Add($"把 {bossmod.BossHansel?.Name} 與 {Module.PrimaryActor.Name} 拉得更開！");
         }
     }
 

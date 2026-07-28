@@ -17,14 +17,14 @@ class CurtainCall(BossModule module) : BossComponent(module)
         if (_playerOrder[slot] > _numCasts)
         {
             var relOrder = _playerOrder[slot] - _numCasts;
-            hints.Add($"Tether break order: {relOrder}", relOrder == 1);
+            hints.Add($"連線拉斷順序：{relOrder}", relOrder == 1);
         }
     }
 
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (_playersInBreakOrder != null)
-            hints.Add($"Order: {string.Join(" -> ", _playersInBreakOrder.Skip(_numCasts).Select(OrderTextForPlayer))}");
+            hints.Add($"順序：{string.Join(" -> ", _playersInBreakOrder.Skip(_numCasts).Select(OrderTextForPlayer))}");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

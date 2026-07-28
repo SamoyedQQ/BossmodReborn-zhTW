@@ -43,57 +43,57 @@ sealed class AIManagementWindow : UIWindow
     {
         var configModified = false;
 
-        ImGui.TextUnformatted($"Navi={_manager.Controller.NaviTargetPos}");
+        ImGui.TextUnformatted($"導航目標={_manager.Controller.NaviTargetPos}");
 
-        configModified |= ImGui.Checkbox("Forbid actions", ref _config.ForbidActions);
+        configModified |= ImGui.Checkbox("禁止使用技能", ref _config.ForbidActions);
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Forbid movement", ref _config.ForbidMovement);
+        configModified |= ImGui.Checkbox("禁止移動", ref _config.ForbidMovement);
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Idle while mounted", ref _config.ForbidAIMovementMounted);
+        configModified |= ImGui.Checkbox("騎乘時待機", ref _config.ForbidAIMovementMounted);
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Follow during combat", ref _config.FollowDuringCombat);
+        configModified |= ImGui.Checkbox("戰鬥中跟隨", ref _config.FollowDuringCombat);
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Must be enabled for follow target.");
+            ImGui.Text("要使用「跟隨目標」就必須啟用。");
             ImGui.EndTooltip();
         }
         ImGui.Spacing();
-        configModified |= ImGui.Checkbox("Follow during active boss module", ref _config.FollowDuringActiveBossModule);
+        configModified |= ImGui.Checkbox("王戰模組運作時跟隨", ref _config.FollowDuringActiveBossModule);
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Must be enabled for following targets during active boss modules.");
+            ImGui.Text("要在王戰模組運作時跟隨目標就必須啟用。");
             ImGui.EndTooltip();
         }
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Follow out of combat", ref _config.FollowOutOfCombat);
+        configModified |= ImGui.Checkbox("非戰鬥時跟隨", ref _config.FollowOutOfCombat);
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Follow target", ref _config.FollowTarget);
+        configModified |= ImGui.Checkbox("跟隨目標", ref _config.FollowTarget);
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Follow the target with your distance settings.\nFollow during combat and follow during active boss module need to be activated.");
+            ImGui.Text("依你的距離設定跟隨目標。\n必須同時啟用「戰鬥中跟隨」與「王戰模組運作時跟隨」。");
             ImGui.EndTooltip();
         }
         ImGui.Spacing();
-        configModified |= ImGui.Checkbox("Manual targeting", ref _config.ManualTarget);
+        configModified |= ImGui.Checkbox("手動選取目標", ref _config.ManualTarget);
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Allows manual targeting with an active AI autorotation.");
+            ImGui.Text("在 AI 自動循環運作時仍允許手動選取目標。");
             ImGui.EndTooltip();
         }
         ImGui.SameLine();
-        configModified |= ImGui.Checkbox("Disable loading obstacle maps", ref _config.DisableObstacleMaps);
+        configModified |= ImGui.Checkbox("停用障礙物地圖載入", ref _config.DisableObstacleMaps);
 
-        ImGui.Text("Follow party slot");
+        ImGui.Text("跟隨小隊位置");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(250);
         ImGui.SetNextWindowSizeConstraints(default, new Vector2(float.MaxValue, ImGui.GetTextLineHeightWithSpacing() * 50f));
         if (ImRaii.Combo("##Leader", _manager.Beh == null ? "<idle>" : _manager.WorldState.Party[_manager.MasterSlot]?.Name ?? "<unknown>"))
         {
-            if (ImGui.Selectable("<idle>", _manager.Beh == null))
+            if (ImGui.Selectable("<閒置>", _manager.Beh == null))
             {
                 _manager.SwitchToIdle();
             }
@@ -115,11 +115,11 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Select player to follow to enable AI. Usually you select yourself for this.");
+            ImGui.Text("選擇要跟隨的玩家以啟用 AI，通常選自己就好。");
             ImGui.EndTooltip();
         }
         ImGui.Separator();
-        ImGui.Text("Desired positional");
+        ImGui.Text("期望站位");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         var positionalIndex = (int)_config.DesiredPositional;
@@ -129,7 +129,7 @@ sealed class AIManagementWindow : UIWindow
             configModified = true;
         }
         ImGui.SameLine();
-        ImGui.Text("Max distance - to targets");
+        ImGui.Text("最大距離－到目標");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100);
         var maxDistanceTargetStr = _config.MaxDistanceToTarget.ToString(CultureInfo.InvariantCulture);
@@ -145,11 +145,11 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Maximum distance in yalms to keep away from targets.");
+            ImGui.Text("與目標保持的最大距離（yalm）。");
             ImGui.EndTooltip();
         }
         ImGui.SameLine();
-        ImGui.Text("- to slots");
+        ImGui.Text("－到隊友位置");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         var maxDistanceSlotStr = _config.MaxDistanceToSlot.ToString(CultureInfo.InvariantCulture);
@@ -165,10 +165,10 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Maximum distance in yalms to keep away from followed allies.");
+            ImGui.Text("與跟隨對象保持的最大距離（yalm）。");
             ImGui.EndTooltip();
         }
-        ImGui.Text("Minimum distance");
+        ImGui.Text("最小距離");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         var minDistanceStr = _config.MinDistance.ToString(CultureInfo.InvariantCulture);
@@ -184,11 +184,11 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Distance in yalms to keep away from target hitbox.");
+            ImGui.Text("與目標判定範圍保持的距離（yalm）。");
             ImGui.EndTooltip();
         }
         ImGui.SameLine();
-        ImGui.Text("Pref distance to forbidden zones");
+        ImGui.Text("與禁區的期望距離");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         var prefDistanceStr = _config.PreferredDistance.ToString(CultureInfo.InvariantCulture);
@@ -204,10 +204,10 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Distance in yalms to keep away from forbidden zones.");
+            ImGui.Text("與禁區保持的距離（yalm）。");
             ImGui.EndTooltip();
         }
-        ImGui.Text("Movement decision delay");
+        ImGui.Text("移動判斷延遲");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(100f);
         var movementDelayStr = _config.MoveDelay.ToString(CultureInfo.InvariantCulture);
@@ -223,11 +223,11 @@ sealed class AIManagementWindow : UIWindow
         if (ImGui.IsItemHovered())
         {
             ImGui.BeginTooltip();
-            ImGui.Text("Minimum time to start moving after movement decision has been made.\nAvoid setting this too high depending on the content.");
+            ImGui.Text("做出移動判斷後，開始移動前的最短等待時間。\n依內容不同，別設得太高。");
             ImGui.EndTooltip();
         }
         ImGui.SameLine();
-        ImGui.Text("Autorotation AI preset");
+        ImGui.Text("自動循環 AI 預設組合");
         ImGui.SameLine();
         ImGui.SetNextItemWidth(250f);
         ImGui.SetNextWindowSizeConstraints(default, new Vector2(float.MaxValue, ImGui.GetTextLineHeightWithSpacing() * 50f));

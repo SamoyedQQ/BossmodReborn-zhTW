@@ -1,76 +1,76 @@
 ﻿namespace BossMod.AI;
 
-[ConfigDisplay(Name = "AI configuration (AI is very experimental, use at your own risk!)", Order = 7)]
+[ConfigDisplay(Name = "AI 設定（AI 非常實驗性，風險自負！）", Order = 7)]
 sealed class AIConfig : ConfigNode
 {
-    [PropertyDisplay("Show status in DTR bar")]
+    [PropertyDisplay("在伺服器資訊列顯示狀態")]
     public bool ShowDTR = false;
 
-    [PropertyDisplay("Show AI interface")]
+    [PropertyDisplay("顯示 AI 介面")]
     public bool DrawUI = false;
 
-    [PropertyDisplay("Focus target master")]
+    [PropertyDisplay("以焦點目標為主人")]
     public bool FocusTargetMaster = false;
 
-    [PropertyDisplay("Broadcast keypresses to other windows", tooltip: "Can cause hitching on some computers. Only enable it if it is actually needed! It is only useful for multiboxers.")]
+    [PropertyDisplay("把按鍵廣播到其他視窗", tooltip: "Can cause hitching on some computers. Only enable it if it is actually needed! It is only useful for multiboxers.")]
     public bool BroadcastToSlaves = false;
 
-    [PropertyDisplay("Follow party slot")]
+    [PropertyDisplay("跟隨小隊位置")]
     public int FollowSlot = 0;
 
-    [PropertyDisplay("Forbid actions")]
+    [PropertyDisplay("禁止使用技能")]
     public bool ForbidActions = false;
 
-    [PropertyDisplay("Manual targeting")]
+    [PropertyDisplay("手動選取目標")]
     public bool ManualTarget = false;
 
-    [PropertyDisplay("Forbid movement")]
+    [PropertyDisplay("禁止移動")]
     public bool ForbidMovement = false;
 
-    [PropertyDisplay("Follow during combat")]
+    [PropertyDisplay("戰鬥中跟隨")]
     public bool FollowDuringCombat = true;
 
-    [PropertyDisplay("Follow during active boss module")]
+    [PropertyDisplay("王戰模組運作時跟隨")]
     public bool FollowDuringActiveBossModule = true;
 
-    [PropertyDisplay("Follow out of combat")]
+    [PropertyDisplay("非戰鬥時跟隨")]
     public bool FollowOutOfCombat = false;
 
-    [PropertyDisplay("Follow target")]
+    [PropertyDisplay("跟隨目標")]
     public bool FollowTarget = true;
 
-    [PropertyDisplay("Desired positional when following target")]
+    [PropertyDisplay("跟隨目標時的期望站位")]
     [PropertyCombo(["Any", "Flank", "Rear", "Front"])]
     public Positional DesiredPositional = Positional.Any;
 
-    [PropertyDisplay("Max distance to slot")]
+    [PropertyDisplay("與隊友位置的最大距離")]
     public float MaxDistanceToSlot = 1f;
 
-    [PropertyDisplay("Max distance to target")]
+    [PropertyDisplay("與目標的最大距離")]
     public float MaxDistanceToTarget = 2.6f;
 
-    [PropertyDisplay("Minimum distance to hitbox")]
+    [PropertyDisplay("與判定範圍的最小距離")]
     public float MinDistance = default;
 
-    [PropertyDisplay("Preferred distance to forbidden zones")]
+    [PropertyDisplay("與禁區的期望距離")]
     public float PreferredDistance = default;
 
-    [PropertyDisplay("Enable auto AFK", tooltip: "Enables auto AFK if out of combat. While AFK AI will not use autorotation or target anything")]
+    [PropertyDisplay("啟用自動掛機", tooltip: "Enables auto AFK if out of combat. While AFK AI will not use autorotation or target anything")]
     public bool AutoAFK = false;
 
-    [PropertyDisplay("Auto AFK timer", tooltip: "Time in seconds out of combat until AFK mode enables. Any movement will reset timer or disable AFK mode if already active.")]
+    [PropertyDisplay("自動掛機計時", tooltip: "Time in seconds out of combat until AFK mode enables. Any movement will reset timer or disable AFK mode if already active.")]
     public float AFKModeTimer = 10f;
 
-    [PropertyDisplay("Disable loading obstacle maps", tooltip: "Might be required to be enabled for some some content such as deep dungeons.")]
+    [PropertyDisplay("停用障礙物地圖載入", tooltip: "Might be required to be enabled for some some content such as deep dungeons.")]
     public bool DisableObstacleMaps = false;
 
-    [PropertyDisplay("Movement decision delay", tooltip: "Only change this at your own risk and keep this value low! Too high and it won't move in time for some mechanics. Make sure to readjust the value for different content.")]
+    [PropertyDisplay("移動判斷延遲", tooltip: "Only change this at your own risk and keep this value low! Too high and it won't move in time for some mechanics. Make sure to readjust the value for different content.")]
     public double MoveDelay = default;
 
-    [PropertyDisplay("Idle while mounted")]
+    [PropertyDisplay("騎乘時待機")]
     public bool ForbidAIMovementMounted = false;
 
-    [PropertyDisplay("Echo slash commands to chat")]
+    [PropertyDisplay("把斜線指令回顯到聊天視窗")]
     public bool EchoToChat = true;
 
     public string? AIAutorotPresetName;

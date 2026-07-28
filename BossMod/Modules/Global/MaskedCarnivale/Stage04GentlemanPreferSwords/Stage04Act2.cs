@@ -25,7 +25,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak to lightning spells.\nDuring the fight he will spawn 6 beetles.\nIf available use the Ram's Voice + Ultravibration combo for the instant kill.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕雷系魔法。\n戰鬥中他會召喚 6 隻甲蟲。\n有的話可以用「白羊之聲」＋「超振動」連段直接秒殺。");
     }
 }
 
@@ -33,7 +33,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} is weak against lightning spells and can be frozen.");
+        hints.Add($"{Module.PrimaryActor.Name} 怕雷系魔法，而且可以被凍住。");
     }
 }
 

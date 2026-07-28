@@ -16,10 +16,10 @@ class Spectrum(BossModule module) : Components.CastCounter(module, (uint)AID.Bri
         }
 
         if (nonTanksInRange != 0 || actor.Role != Role.Tank && tanksInRange != 0)
-            hints.Add("Spread!");
+            hints.Add("散開！");
 
         if (actor.Role == Role.Tank && tanksInRange == 0)
-            hints.Add("Stack with co-tank");
+            hints.Add("和另一位坦克集合");
     }
 
     public override void DrawArenaForeground(int pcSlot, Actor pc)

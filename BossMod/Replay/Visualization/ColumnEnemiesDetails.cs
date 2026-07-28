@@ -44,7 +44,7 @@ public sealed class ColumnEnemiesDetails : Timeline.ColumnGroup
                 var (p, c) = n.Columns[i];
                 if (c != null)
                     c.DrawConfig(tree);
-                else if (ImGui.Button($"Show details for {ReplayUtils.ParticipantString(p, p.WorldExistence.FirstOrDefault().Start)}"))
+                else if (ImGui.Button($"顯示 {ReplayUtils.ParticipantString(p, p.WorldExistence.FirstOrDefault().Start)} 的詳細資訊"))
                     n.Columns[i] = (p, Add(new ColumnEnemyDetails(Timeline, _tree, _phaseBranches, _replay, _encounter, p)));
             }
         }

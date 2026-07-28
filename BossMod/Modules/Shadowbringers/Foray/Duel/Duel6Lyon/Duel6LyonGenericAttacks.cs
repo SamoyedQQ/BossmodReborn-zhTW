@@ -8,9 +8,9 @@ sealed class OnFire(BossModule module) : BossComponent(module)
     public override void AddHints(int slot, Actor actor, TextHints hints)
     {
         if (_isCasting)
-            hints.Add("Applies On Fire to Lyon. Use Dispell to remove it");
+            hints.Add("會讓萊昂進入著火狀態，用驅散移除");
         else if (_hasBuff)
-            hints.Add("Lyon has 'On Fire'. Use Dispell to remove it!");
+            hints.Add("萊昂身上有「著火」，用驅散移除！");
     }
 
     public override void OnStatusGain(Actor actor, ref ActorStatus status)

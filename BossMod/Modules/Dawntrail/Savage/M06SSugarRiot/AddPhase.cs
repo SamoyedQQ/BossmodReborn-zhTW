@@ -139,7 +139,7 @@ class ManxomeWindersnatch(BossModule module) : Components.SingleTargetInstant(mo
         if (Targets.Count != 0)
         {
             ref readonly var t = ref Targets.Ref(0);
-            hints.Add($"Big hit on {t.target.Name}!");
+            hints.Add($"{t.target.Name} 要吃大傷害！");
         }
     }
 

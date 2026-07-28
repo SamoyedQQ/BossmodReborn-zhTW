@@ -186,7 +186,7 @@ class GallopKBHint(BossModule module) : Components.GenericAOEs(module)
         if (_aoe.Length != 0)
         {
             ref var aoe = ref _aoe[0];
-            hints.Add("Walk into safespot for knockback!", !aoe.Check(actor.Position));
+            hints.Add("走到擊退的安全點！", !aoe.Check(actor.Position));
         }
     }
 }
@@ -222,7 +222,7 @@ class BurningBright(BossModule module) : Components.BaitAwayCast(module, (uint)A
         }
         else
         {
-            hints.Add("Bait away, avoid intersecting wall hitboxes!");
+            hints.Add("把點名引導開，別跟牆的判定重疊！");
         }
     }
 
@@ -340,7 +340,7 @@ class CloudCall(BossModule module) : Components.GenericBaitAway(module, centerAt
         }
         else
         {
-            hints.Add("Bait cloud away, avoid intersecting wall hitboxes!");
+            hints.Add("把毒雲引導開，別跟牆的判定重疊！");
         }
     }
 

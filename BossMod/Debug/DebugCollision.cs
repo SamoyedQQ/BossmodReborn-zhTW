@@ -731,8 +731,8 @@ public sealed unsafe class DebugCollision() : IDisposable
     public void Draw()
     {
         var module = Framework.Instance()->BGCollisionModule;
-        ImGui.TextUnformatted($"Module: {(nint)module:X}->{(nint)module->SceneManager:X} ({module->SceneManager->NumScenes} scenes, {module->LoadInProgressCounter} loads)");
-        ImGui.TextUnformatted($"Streaming: {SphereStr(module->ForcedStreamingSphere)} / {SphereStr(module->SceneManager->StreamingSphere)}");
+        ImGui.TextUnformatted($"模組：{(nint)module:X}->{(nint)module->SceneManager:X}（{module->SceneManager->NumScenes} 個場景，{module->LoadInProgressCounter} 個載入中）");
+        ImGui.TextUnformatted($"串流範圍：{SphereStr(module->ForcedStreamingSphere)} / {SphereStr(module->SceneManager->StreamingSphere)}");
         module->ForcedStreamingSphere.W = _maxDrawDistance;
 
         GatherInfo();
@@ -834,16 +834,16 @@ public sealed unsafe class DebugCollision() : IDisposable
         if (!n.Opened)
             return;
 
-        ImGui.Checkbox("Show objects with zero layer", ref _showZeroLayer);
+        ImGui.Checkbox("顯示圖層為 0 的物件", ref _showZeroLayer);
         {
             var shownLayers = _availableLayers & _shownLayers;
-            using var layers = ImRaii.Combo("Shown layers", shownLayers == _availableLayers ? "All" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
+            using var layers = ImRaii.Combo("顯示的圖層", shownLayers == _availableLayers ? "All" : shownLayers.None() ? "None" : string.Join(", ", shownLayers.SetBits()));
             if (layers)
             {
                 foreach (var i in _availableLayers.SetBits())
                 {
                     var shown = _shownLayers[i];
-                    if (ImGui.Checkbox($"Layer {i}", ref shown))
+                    if (ImGui.Checkbox($"圖層 {i}", ref shown))
                         _shownLayers[i] = shown;
                 }
             }
@@ -851,13 +851,13 @@ public sealed unsafe class DebugCollision() : IDisposable
 
         {
             var matMask = _materialMask & _availableMaterials;
-            using var materials = ImRaii.Combo("Material mask", matMask.None() ? "None" : matMask.Raw.ToString("X"));
+            using var materials = ImRaii.Combo("材質遮罩", matMask.None() ? "None" : matMask.Raw.ToString("X"));
             if (materials)
             {
                 foreach (var i in _availableMaterials.SetBits())
                 {
                     var filter = _materialMask[i];
-                    if (ImGui.Checkbox($"Material {1u << i:X16}", ref filter))
+                    if (ImGui.Checkbox($"材質 {1u << i:X16}", ref filter))
                         _materialMask[i] = filter;
                 }
             }
@@ -865,35 +865,35 @@ public sealed unsafe class DebugCollision() : IDisposable
 
         {
             var matId = _materialId & _availableMaterials;
-            using var materials = ImRaii.Combo("Material id", matId.None() ? "None" : matId.Raw.ToString("X"));
+            using var materials = ImRaii.Combo("材質 ID", matId.None() ? "None" : matId.Raw.ToString("X"));
             if (materials)
             {
                 foreach (var i in _availableMaterials.SetBits())
                 {
                     var filter = _materialId[i];
-                    if (ImGui.Checkbox($"Material {1u << i:X16}", ref filter))
+                    if (ImGui.Checkbox($"材質 {1u << i:X16}", ref filter))
                         _materialId[i] = filter;
                 }
             }
         }
 
         {
-            using var flags = ImRaii.Combo("Flag filter", _showOnlyFlagRaycast ? _showOnlyFlagVisit ? "Only when both flags are set" : "Only if raycast flag is set" : _showOnlyFlagVisit ? "Only if global visit flag is set" : "Show everything");
+            using var flags = ImRaii.Combo("旗標篩選", _showOnlyFlagRaycast ? _showOnlyFlagVisit ? "Only when both flags are set" : "Only if raycast flag is set" : _showOnlyFlagVisit ? "Only if global visit flag is set" : "Show everything");
             if (flags)
             {
-                ImGui.Checkbox("Hide objects without raycast flag (0x1)", ref _showOnlyFlagRaycast);
-                ImGui.Checkbox("Hide objects without global viist flag (0x2)", ref _showOnlyFlagVisit);
+                ImGui.Checkbox("隱藏沒有 raycast 旗標（0x1）的物件", ref _showOnlyFlagRaycast);
+                ImGui.Checkbox("隱藏沒有 global visit 旗標（0x2）的物件", ref _showOnlyFlagVisit);
             }
         }
 
-        ImGui.SliderFloat("Max Draw Distance", ref _maxDrawDistance, 10f, 1000f, "%.0f");
+        ImGui.SliderFloat("最大繪製距離", ref _maxDrawDistance, 10f, 1000f, "%.0f");
 
         using var ex = _tree.Node2("Export / Union settings");
         if (ex.Opened)
         {
             // Material match
             var label = _exportMatchMode.ToString();
-            if (ImGui.BeginCombo("Material match", label))
+            if (ImGui.BeginCombo("材質比對", label))
             {
                 for (var i = 0; i < 4; ++i)
                 {
@@ -912,14 +912,14 @@ public sealed unsafe class DebugCollision() : IDisposable
             }
 
             // radius & strict mode
-            ImGui.SliderFloat("Radius XZ (yalm, 0 = whole)", ref _exportRadiusXZ, 0f, 200f, "%.1f");
-            ImGui.Checkbox("Strict radius (all tri verts inside)", ref _exportStrictRadius);
+            ImGui.SliderFloat("XZ 半徑（yalm，0 ＝全部）", ref _exportRadiusXZ, 0f, 200f, "%.1f");
+            ImGui.Checkbox("嚴格半徑（三角形所有頂點都要在內）", ref _exportStrictRadius);
 
             // snapping epsilon (pre-union)
-            ImGui.SliderFloat("Snap Eps XZ (yalm)", ref _exportSnapEpsXZ, 0f, 0.05f, "%.6f");
+            ImGui.SliderFloat("XZ 吸附誤差（yalm）", ref _exportSnapEpsXZ, 0f, 0.05f, "%.6f");
 
             // drop tiny fragments after union
-            ImGui.SliderFloat("Min area (yalm^2)", ref _exportMinArea, 0f, 0.01f, "%.6f");
+            ImGui.SliderFloat("最小面積（yalm²）", ref _exportMinArea, 0f, 0.01f, "%.6f");
         }
     }
 
@@ -1167,7 +1167,7 @@ public sealed unsafe class DebugCollision() : IDisposable
 
                 if (ImGui.BeginPopupContextItem($"##popup_vertex_{index}"))
                 {
-                    if (ImGui.MenuItem("Copy to Clipboard"))
+                    if (ImGui.MenuItem("複製到剪貼簿"))
                     {
                         ImGui.SetClipboardText(vertexStr);
                     }
@@ -1385,7 +1385,7 @@ public sealed unsafe class DebugCollision() : IDisposable
         foreach (var i in _availableLayers.SetBits())
         {
             var active = activeLayers[i];
-            if (ImGui.Checkbox($"Layer {i}", ref active))
+            if (ImGui.Checkbox($"圖層 {i}", ref active))
             {
                 activeLayers[i] = active;
                 coll->LayerMask = activeLayers.Raw;
@@ -1393,10 +1393,10 @@ public sealed unsafe class DebugCollision() : IDisposable
         }
 
         var raycast = (coll->VisibilityFlags & 1) != 0;
-        if (ImGui.Checkbox("Flag: raycast", ref raycast))
+        if (ImGui.Checkbox("旗標：raycast", ref raycast))
             coll->VisibilityFlags ^= 1;
         var globalVisit = (coll->VisibilityFlags & 2) != 0;
-        if (ImGui.Checkbox("Flag: global visit", ref globalVisit))
+        if (ImGui.Checkbox("旗標：global visit", ref globalVisit))
             coll->VisibilityFlags ^= 2;
 
         // export (Clipper2 union) using settings
@@ -1406,7 +1406,7 @@ public sealed unsafe class DebugCollision() : IDisposable
             if (cm->Mesh != null && !cm->MeshIsSimple)
             {
                 ImGui.Separator();
-                ImGui.TextDisabled("Export outlines (Clipper2 union)");
+                ImGui.TextDisabled("匯出輪廓（Clipper2 聯集）");
 
                 var wantedId = _materialId.Raw;
                 var wantedMask = _materialMask.Raw;
@@ -1416,7 +1416,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                 var centerXZ = new Vector2(p.X, p.Z);
                 var useRadius = _exportRadiusXZ > 0f;
 
-                if (ImGui.MenuItem("Copy polygons (WPos)"))
+                if (ImGui.MenuItem("複製多邊形（WPos）"))
                 {
                     var polys = CollisionOutlinesExtractor.ExtractPolygonsUnion(cm, wantedId, wantedMask,
                         _exportSnapEpsXZ, useRadius ? centerXZ : default, useRadius ? _exportRadiusXZ : 0f,
@@ -1424,7 +1424,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     var text = CollisionOutlinesExtractor.FormatForClipboard(polys, CollisionOutlinesExtractor.ClipboardVectorFormat.Vector2XZ, 5);
                     ImGui.SetClipboardText(text);
                 }
-                if (ImGui.MenuItem("Copy polygons (Vector3)"))
+                if (ImGui.MenuItem("複製多邊形（Vector3）"))
                 {
                     var polys = CollisionOutlinesExtractor.ExtractPolygonsUnion(cm, wantedId, wantedMask,
                         _exportSnapEpsXZ, useRadius ? centerXZ : default, useRadius ? _exportRadiusXZ : 0f,
@@ -1440,7 +1440,7 @@ public sealed unsafe class DebugCollision() : IDisposable
             if (cs->Header != null && cs->Elements != null)
             {
                 ImGui.Separator();
-                ImGui.TextDisabled("Export outlines (Clipper2 union, merged)");
+                ImGui.TextDisabled("匯出輪廓（Clipper2 聯集，已合併）");
 
                 var wantedId = _materialId.Raw;
                 var wantedMask = _materialMask.Raw;
@@ -1449,7 +1449,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                 var centerXZ = new Vector2(p.X, p.Z);
                 var useRadius = _exportRadiusXZ > 0f;
 
-                if (ImGui.MenuItem("Copy polygons (WPos, merged)"))
+                if (ImGui.MenuItem("複製多邊形（WPos，已合併）"))
                 {
                     var polys = CollisionOutlinesExtractor.ExtractPolygonsUnionStreamed(cs, wantedId, wantedMask,
                         _exportSnapEpsXZ, useRadius ? centerXZ : default,
@@ -1458,7 +1458,7 @@ public sealed unsafe class DebugCollision() : IDisposable
                     var text = CollisionOutlinesExtractor.FormatForClipboard(polys, CollisionOutlinesExtractor.ClipboardVectorFormat.Vector2XZ, 5);
                     ImGui.SetClipboardText(text);
                 }
-                if (ImGui.MenuItem("Copy polygons (Vector3, merged)"))
+                if (ImGui.MenuItem("複製多邊形（Vector3，已合併）"))
                 {
                     var polys = CollisionOutlinesExtractor.ExtractPolygonsUnionStreamed(cs, wantedId, wantedMask, _exportSnapEpsXZ,
                         useRadius ? centerXZ : default, useRadius ? _exportRadiusXZ : 0f,

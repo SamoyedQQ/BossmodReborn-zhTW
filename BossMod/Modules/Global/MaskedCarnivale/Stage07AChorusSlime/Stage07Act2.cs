@@ -48,7 +48,7 @@ sealed class SlimeExplosion(BossModule module) : Components.GenericStackSpread(m
         {
             if (actor.Position.InCircle(slimes[i].Position, 7.6f))
             {
-                hints.Add("In slime explosion radius!");
+                hints.Add("在史萊姆爆炸範圍內！");
                 return;
             }
         }
@@ -59,7 +59,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Pull or push the Lava Slimes to the Ice Sprites and then hit the slimes\nfrom a distance to set of the explosions.");
+        hints.Add("把熔岩史萊姆拉近或推到冰元素旁，\n再從遠處攻擊史萊姆引發爆炸。");
     }
 }
 

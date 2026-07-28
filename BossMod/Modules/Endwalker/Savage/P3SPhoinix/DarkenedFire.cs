@@ -20,11 +20,11 @@ class DarkenedFire(BossModule module) : BossComponent(module)
 
         if (haveTooClose)
         {
-            hints.Add("Too close to other players!");
+            hints.Add("離其他玩家太近！");
         }
         else if (numInRange < 2)
         {
-            hints.Add("Too far from other players!");
+            hints.Add("離其他玩家太遠！");
         }
     }
 

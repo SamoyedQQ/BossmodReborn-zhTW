@@ -55,34 +55,34 @@ class EncounterHints : BossComponent
         switch (NumCast)
         {
             case 0:
-                hints.Add("Thunderbolt -> Charybdis x2 -> Thunderbolt -> Trounce from South Wall.");
+                hints.Add("落雷 → 卡律布狄斯 ×2 → 落雷 → 從南牆施放痛擊。");
                 break;
             case 1:
-                hints.Add("Charybdis x2 -> Thunderbolt -> Trounce from South Wall.");
+                hints.Add("卡律布狄斯 ×2 → 落雷 → 從南牆施放痛擊。");
                 break;
             case 2:
-                hints.Add("Charybdis x1 -> Thunderbolt -> Trounce from South Wall!");
+                hints.Add("卡律布狄斯 ×1 → 落雷 → 從南牆施放痛擊！");
                 break;
             case 3:
-                hints.Add("Thunderbolt -> Trounce from South Wall!");
+                hints.Add("落雷 → 從南牆施放痛擊！");
                 break;
             case 4:
-                hints.Add("Boss is running to the South wall to cast Trounce!");
+                hints.Add("王正跑向南牆準備施放「痛擊」！");
                 break;
             case 5:
-                hints.Add("Charybdis x2 -> Thunderbolt -> Charybdis -> Trounce from North Wall.");
+                hints.Add("卡律布狄斯 ×2 → 落雷 → 卡律布狄斯 → 從北牆施放痛擊。");
                 break;
             case 6:
-                hints.Add("Charybdis x1 -> Thunderbolt -> Charybdis -> Trounce from North Wall.");
+                hints.Add("卡律布狄斯 ×1 → 落雷 → 卡律布狄斯 → 從北牆施放痛擊。");
                 break;
             case 7:
-                hints.Add("Thunderbolt -> Charybdis -> Trounce from North Wall!");
+                hints.Add("落雷 → 卡律布狄斯 → 從北牆施放痛擊！");
                 break;
             case 8:
-                hints.Add("Charybdis -> Trounce from North Wall!");
+                hints.Add("卡律布狄斯 → 從北牆施放痛擊！");
                 break;
             case 9:
-                hints.Add("Boss is running to the North wall to cast Trounce!");
+                hints.Add("王正跑向北牆準備施放「痛擊」！");
                 break;
         }
     }
@@ -92,7 +92,7 @@ class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will cast Trounce (Cone AOE) from the South and North wall. \nMake sure to stay near him to dodge the AOE. \n{Module.PrimaryActor.Name} will also cast Ecliptic Meteor at 15% HP, plan accordingly!");
+        hints.Add($"{Module.PrimaryActor.Name} 會從南牆與北牆施放「痛擊」（扇形範圍）。\n記得站在他附近閃避範圍。\n{Module.PrimaryActor.Name} 在 15% 血時還會施放「黃道隕石」，請提前規劃！");
     }
 }
 
@@ -110,7 +110,7 @@ class ManualBurst(BossModule module) : BossComponent(module)
     public override void AddGlobalHints(GlobalHints hints)
     {
         if (HPRatio is > 0.15f and < 0.20f)
-            hints.Add("Autorotation will not attack if boss HP is between 15 and 16% - press buttons manually when ready to start burst");
+            hints.Add("王的血量介於 15% 到 16% 時自動循環不會攻擊－準備好爆發時請手動按技能");
     }
 }
 

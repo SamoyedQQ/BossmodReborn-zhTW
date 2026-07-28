@@ -51,7 +51,7 @@ sealed class SlimeExplosion(BossModule module) : Components.GenericStackSpread(m
         {
             if (actor.Position.InCircle(slimes[i].Position, 7.6f))
             {
-                hints.Add("In slime explosion radius!");
+                hints.Add("在史萊姆爆炸範圍內！");
                 return;
             }
         }
@@ -62,7 +62,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add("Pull or push the Lava Slimes to the towers and then hit the slimes\nfrom a distance to set off the explosions. The towers create a damage\npulse every 12s and a deadly explosion when they die. Take cover.");
+        hints.Add("把熔岩史萊姆拉近或推到塔旁，\n再從遠處攻擊史萊姆引發爆炸。塔每 12 秒會造成一次脈衝傷害，\n被打掉時還會產生致命爆炸，記得找掩護。");
     }
 }
 

@@ -5,16 +5,16 @@ public static class BossModuleInfo
 {
     public enum Maturity
     {
-        [PropertyDisplay("Work in progress; might be incomplete or have severe bugs")]
+        [PropertyDisplay("開發中；可能不完整或有嚴重問題")]
         WIP,
 
-        [PropertyDisplay("Third-party contributed module that wasn't verified by the plugin author; might be working fine, might have any sorts of inconsistencies with other modules - YMMV")]
+        [PropertyDisplay("由第三方貢獻、未經外掛作者驗證的模組；可能運作良好，也可能和其他模組有各種不一致——自行斟酌")]
         Contributed,
 
-        [PropertyDisplay("First-party module created by the plugin author, or a third-party contributed module that was thoroughly verified and effectively taken over by the plugin author")]
+        [PropertyDisplay("由外掛作者親自撰寫的官方模組，或是經過完整驗證、實質上已由外掛作者接手維護的第三方模組")]
         Verified,
 
-        [PropertyDisplay("Module that has been verified to work well with AI enabled.")]
+        [PropertyDisplay("已驗證在啟用 AI 時運作良好的模組。")]
         AISupport
     }
 

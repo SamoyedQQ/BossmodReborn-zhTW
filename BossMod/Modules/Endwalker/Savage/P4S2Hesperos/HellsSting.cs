@@ -14,7 +14,7 @@ class HellsSting(BossModule module) : BossComponent(module)
             return;
 
         if (ConeDirections().Any(x => actor.Position.InCone(Module.PrimaryActor.Position, x, _cone.HalfAngle)))
-            hints.Add("GTFO from cone!");
+            hints.Add("快離開扇形！");
     }
 
     public override void DrawArenaBackground(int pcSlot, Actor pc)

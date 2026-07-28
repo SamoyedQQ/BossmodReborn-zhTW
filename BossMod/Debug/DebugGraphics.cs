@@ -23,7 +23,7 @@ sealed class DebugGraphics
 
     public unsafe void DrawSceneTree()
     {
-        ImGui.Checkbox("Show only leafs of Character type", ref _showGraphicsLeafCharactersOnly);
+        ImGui.Checkbox("只顯示 Character 型別的葉節點", ref _showGraphicsLeafCharactersOnly);
         var root = FindSceneRoot();
         if (root != null)
         {
@@ -75,10 +75,10 @@ sealed class DebugGraphics
 
     public unsafe void DrawWatchedMods()
     {
-        if (ImGui.Button("Clear watch list"))
+        if (ImGui.Button("清除監看清單"))
             _watchedRenderObjects.Clear();
         ImGui.SameLine();
-        if (ImGui.Button("Clear modifications"))
+        if (ImGui.Button("清除修改"))
             foreach (var v in _watchedRenderObjects)
                 v.Value.Modifications.Clear();
 
@@ -103,7 +103,7 @@ sealed class DebugGraphics
 
         ImGui.BeginTable("watched_graphics", 2);
         ImGui.TableSetupColumn("Ptr", ImGuiTableColumnFlags.WidthFixed, 100);
-        ImGui.TableSetupColumn("Data");
+        ImGui.TableSetupColumn("資料");
         ImGui.TableHeadersRow();
         foreach (var v in _watchedRenderObjects)
         {
@@ -240,8 +240,8 @@ sealed class DebugGraphics
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Name");
-        ImGui.TableSetupColumn("Value");
+        ImGui.TableSetupColumn("名稱");
+        ImGui.TableSetupColumn("數值");
         ImGui.TableHeadersRow();
 
         ImGui.TableNextRow();
@@ -277,32 +277,32 @@ sealed class DebugGraphics
         var altitude = MathF.Asin(camera->ViewMatrix.M23);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Camera Altitude");
+        ImGui.TextUnformatted("鏡頭仰角");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(altitude.Radians().ToString());
 
         var azimuth = MathF.Atan2(camera->ViewMatrix.M13, camera->ViewMatrix.M33);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Camera Azimuth");
+        ImGui.TextUnformatted("鏡頭方位角");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(azimuth.Radians().ToString());
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Origin");
+        ImGui.TextUnformatted("原點");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted(Utils.Vec3String(camera->RenderCamera->Origin));
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Near/far/aspect");
+        ImGui.TextUnformatted("近／遠／長寬比");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted($"{camera->RenderCamera->NearPlane} / {camera->RenderCamera->FarPlane} / {camera->RenderCamera->AspectRatio}");
 
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Projection flags");
+        ImGui.TextUnformatted("投影旗標");
         ImGui.TableNextColumn();
         if (ImGui.Button(camera->RenderCamera->IsOrtho ? $"ortho ({camera->RenderCamera->OrthoHeight})" : "perspective"))
             camera->RenderCamera->IsOrtho ^= true;
@@ -319,7 +319,7 @@ sealed class DebugGraphics
         var lz = new Vector3(view.M13, view.M23, view.M33);
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("View handedness");
+        ImGui.TextUnformatted("視圖座標系手性");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted($"{Vector3.Dot(lz, Vector3.Cross(lx, ly))}");
 
@@ -334,7 +334,7 @@ sealed class DebugGraphics
         var device = FFXIVClientStructs.FFXIV.Client.Graphics.Kernel.Device.Instance();
         ImGui.TableNextRow();
         ImGui.TableNextColumn();
-        ImGui.TextUnformatted("Viewport size");
+        ImGui.TextUnformatted("視埠大小");
         ImGui.TableNextColumn();
         ImGui.TextUnformatted($"{device->Width:f6} {device->Height:f6}");
     }
@@ -360,13 +360,13 @@ sealed class DebugGraphics
         if (Camera.Instance == null || Service.ClientState.LocalPlayer == null)
             return;
 
-        ImGui.Checkbox("Circle", ref _overlayCircle);
-        ImGui.DragFloat2("Center", ref _overlayCenter);
-        ImGui.DragFloat2("Step", ref _overlayStep, 0.25f, 1, 10);
-        ImGui.DragFloat2("Max offset", ref _overlayMaxOffset);
+        ImGui.Checkbox("圓形", ref _overlayCircle);
+        ImGui.DragFloat2("中心", ref _overlayCenter);
+        ImGui.DragFloat2("步驟", ref _overlayStep, 0.25f, 1, 10);
+        ImGui.DragFloat2("最大偏移", ref _overlayMaxOffset);
 
         var rotationDegrees = _overlayRotation.Deg;
-        ImGui.SliderFloat("Rotation (Degrees)", ref rotationDegrees, -180, 180, "%.3f");
+        ImGui.SliderFloat("旋轉（角度）", ref rotationDegrees, -180, 180, "%.3f");
         ImGui.SameLine();
         ImGui.InputFloat("##RotationInput", ref rotationDegrees, 0.1f, 1, "%.3f");
         _overlayRotation = new Angle(rotationDegrees * Angle.DegToRad);

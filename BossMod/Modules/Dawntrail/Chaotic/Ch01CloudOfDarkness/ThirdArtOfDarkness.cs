@@ -62,7 +62,7 @@ sealed class ThirdArtOfDarknessCleave(BossModule module) : Components.GenericAOE
                         order += " > ";
                     order += m.mechanic.ToString();
                 }
-                hints.Add($"Order: {order}", false);
+                hints.Add($"順序：{order}", false);
             }
         }
 

@@ -17,11 +17,11 @@ sealed class ShiningBladeKnockback(BossModule module) : Components.SimpleKnockba
         {
             var e = movements[i];
             if (!Arena.InBounds(e.to))
-                hints.Add("About to be knocked into wall!");
+                hints.Add("快被擊退撞牆了！");
             if (_tears.InRadius(e.to, _tearRadius).Any())
-                hints.Add("About to be knocked into tear!");
+                hints.Add("快被擊退撞進裂縫了！");
             if (_dirToAdelphel.Dot(e.to - Arena.Center) > 0)
-                hints.Add("Aim away from boss!");
+                hints.Add("對準遠離王的方向！");
         }
     }
 
@@ -119,12 +119,12 @@ sealed class ShiningBladeExecution(BossModule module) : Components.CastCounter(m
         if (_target == actor)
         {
             if (Raid.WithoutSlot(false, true, true).InRadiusExcluding(_target, _executionRadius).Any())
-                hints.Add("GTFO from raid!");
+                hints.Add("快離開隊伍！");
         }
         else if (_target != null)
         {
             if (actor.Position.InCircle(_target.Position, _executionRadius))
-                hints.Add("GTFO from tank!");
+                hints.Add("快離開坦克！");
         }
     }
 

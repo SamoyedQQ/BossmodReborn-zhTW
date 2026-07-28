@@ -65,7 +65,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"{Module.PrimaryActor.Name} will spawn a cyclops a few seconds into the fight. Make sure\nto kill it before it reaches you. After that you can just slowly take down the\nboss. Use Diamondback to survive the 1111 Tonze Swing. Alternatively\nyou can try the Final Sting combo when he drops to about 75% health.\n(Off-guard->Bristle->Moonflute->Final Sting)");
+        hints.Add($"戰鬥開始幾秒後 {Module.PrimaryActor.Name} 會召喚獨眼巨人，\n務必在牠靠近你之前打掉。之後就可以慢慢磨王。\n用「鑽石背」硬吃「1111 噸鐵鎚」。\n或者在他剩約 75% 血時試著用自爆連段。\n（「弱化」→「厲齒」→「月笛」→「終極針」）");
     }
 }
 

@@ -18,7 +18,7 @@ class VoidAeroII(BossModule module) : BossComponent(module)
             return;
 
         var clippedByGreen = Raid.WithSlot(false, false, true).Exclude(slot).IncludedInMask(_greenTargets).InRadius(actor.Position, _greenRadius).Any();
-        hints.Add($"Spread! (debuff: {(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")})", clippedByGreen);
+        hints.Add($"散開！（減益：{(_greenTargets[slot] ? "green" : _purpleTargets[slot] ? "purple" : "none")}）", clippedByGreen);
     }
 
     public override PlayerPriority CalcPriority(int pcSlot, Actor pc, int playerSlot, Actor player, ref uint customColor)

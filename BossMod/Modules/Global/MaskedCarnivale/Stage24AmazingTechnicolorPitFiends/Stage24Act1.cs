@@ -26,7 +26,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
     {
         if (!Module.PrimaryActor.IsDead)
         {
-            hints.Add($"{Module.PrimaryActor.Name} is immune to magical damage!");
+            hints.Add($"{Module.PrimaryActor.Name} 免疫魔法傷害！");
         }
         var vikings = Module.Enemies((uint)OID.ArenaViking);
         var count = vikings.Count;
@@ -35,7 +35,7 @@ sealed class Hints2(BossModule module) : BossComponent(module)
         var viking = vikings[0];
         if (!viking.IsDead)
         {
-            hints.Add($"{viking.Name} is immune to physical damage!");
+            hints.Add($"{viking.Name} 免疫物理傷害！");
         }
     }
 }
@@ -44,7 +44,7 @@ sealed class Hints(BossModule module) : BossComponent(module)
 {
     public override void AddGlobalHints(GlobalHints hints)
     {
-        hints.Add($"The {Module.PrimaryActor.Name} is immune to magic, the {Module.Enemies((uint)OID.ArenaViking)[0].Name} is immune to\nphysical attacks. For the 2nd act Diamondback is highly recommended.\nFor the 3rd act a ranged physical spell such as Fire Angon\nis highly recommended.");
+        hints.Add($"{Module.PrimaryActor.Name} 免疫魔法，{Module.Enemies((uint)OID.ArenaViking)[0].Name} 免疫物理攻擊。\n第 2 幕強烈建議帶「鑽石背」。\n第 3 幕強烈建議帶遠程物理技能，例如「火矛」。");
     }
 }
 
